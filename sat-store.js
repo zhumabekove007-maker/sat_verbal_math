@@ -11,7 +11,7 @@
 
    ★ НАСТРОЙКА: вставь сюда URL веб-приложения Google Apps Script (заканчивается на /exec).
    ===================================================================== */
-var SHEETS_URL = 'https://script.google.com/macros/s/AKfycbxci3sDUo-2wUk47fKODn-KKc8CYDVup5GZ2O-AUblx9zfgU1K7FOnD5cbelgCzW3GkfQ/exec';
+var SHEETS_URL = 'https://script.google.com/macros/s/AKfycbyn8c-y21384MGWPmgqXf87jYsTZnyWiMSeB-adQuJEFqP2gplnGIZsP46S0aaf_GON2A/exec';
 /* ===================================================================== */
 
 (function () {
