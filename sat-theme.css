@@ -1,0 +1,78 @@
+/* =====================================================================
+   sat-theme.css — общий стиль сайта в духе Bluebook.
+   Подключается ПОСЛЕДНИМ на каждой странице и переопределяет цвета, шрифты и кнопки.
+   ===================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap');
+
+:root {
+  --sans: 'Inter', -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  --bb-blue: #324DC7; --bb-blue-bg: rgba(50,77,199,0.08);
+  --navy: #1E1E1E; --accent: #324DC7; --accent2: #324DC7; --gold: #E1A200;
+  --bg: #F4F6FB; --card-bg: #ffffff; --ink: #1E1E1E; --muted: #5D6678; --line: #DFE3EC; --head: #0F172A;
+  --good: #0E9F6E; --bad: #C13145; --sel-bg: rgba(50,77,199,0.10);
+  --primary: #324DC7; --accent-ink: #324DC7; --soft: #EEF1F8; --accent-bg: rgba(50,77,199,0.07);
+  --shadow: 0 1px 2px rgba(15,23,42,0.04), 0 6px 20px rgba(15,23,42,0.06);
+  --card-back: linear-gradient(150deg, #3A57D6 0%, #1E2F86 80%);
+  --dash: repeating-linear-gradient(90deg, #1E1E1E 0 26px, transparent 26px 32px, #2C6DEB 32px 58px, transparent 58px 64px, #E1A200 64px 90px, transparent 90px 96px, #1F9D74 96px 122px, transparent 122px 128px);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bb-blue: #7C93F5; --bb-blue-bg: rgba(124,147,245,0.16);
+    --navy: #E8ECF4; --accent: #7C93F5; --accent2: #8FA3F7;
+    --bg: #0E1424; --card-bg: #161E33; --ink: #E8ECF4; --muted: #9AA6BF; --line: #2A3550; --head: #ffffff;
+    --sel-bg: rgba(124,147,245,0.18); --primary: #5D78F0; --accent-ink: #A9B8FA; --soft: #1C2540; --accent-bg: rgba(124,147,245,0.12);
+    --shadow: 0 8px 24px rgba(0,0,0,0.28); --card-back: linear-gradient(150deg, #34479A 0%, #151D38 80%);
+    --dash: repeating-linear-gradient(90deg, #E8ECF4 0 26px, transparent 26px 32px, #5B8DF0 32px 58px, transparent 58px 64px, #E1A200 64px 90px, transparent 90px 96px, #2BB387 96px 122px, transparent 122px 128px);
+  }
+}
+:root[data-theme="dark"] {
+  --bb-blue: #7C93F5; --bb-blue-bg: rgba(124,147,245,0.16);
+  --navy: #E8ECF4; --accent: #7C93F5; --accent2: #8FA3F7;
+  --bg: #0E1424; --card-bg: #161E33; --ink: #E8ECF4; --muted: #9AA6BF; --line: #2A3550; --head: #ffffff;
+  --sel-bg: rgba(124,147,245,0.18); --primary: #5D78F0; --accent-ink: #A9B8FA; --soft: #1C2540; --accent-bg: rgba(124,147,245,0.12);
+  --shadow: 0 8px 24px rgba(0,0,0,0.28); --card-back: linear-gradient(150deg, #34479A 0%, #151D38 80%);
+}
+
+html { -webkit-font-smoothing: antialiased; }
+body { font-family: var(--sans) !important; background: var(--bg); color: var(--ink); }
+/* фирменная пунктирная полоска сверху (как в Bluebook) — не показываем во время теста */
+body::before { content: ''; position: fixed; left: 0; right: 0; top: 0; height: 4px; background: var(--dash); z-index: 50; pointer-events: none; }
+body:has(#screen-test:not([hidden]))::before { display: none; }
+h1, h2, h3 { font-family: var(--sans) !important; font-weight: 800 !important; letter-spacing: -0.02em; color: var(--head); }
+h3 { font-weight: 700 !important; letter-spacing: -0.01em; }
+
+/* ---------- кнопки ---------- */
+.btn { background: var(--accent); color: #fff; border-radius: 999px !important; font-weight: 700; box-shadow: 0 1px 0 rgba(0,0,0,.04); }
+.btn:hover:not(:disabled) { filter: brightness(1.06); }
+.btn.ghost { background: transparent !important; color: var(--accent) !important; border: 1.5px solid var(--accent) !important; }
+.btn.danger { background: var(--bad) !important; }
+:root:not([data-theme="light"]) .btn:not(.ghost) { color: #fff; }
+
+/* ---------- карточки и метки ---------- */
+.card { border-radius: 14px; box-shadow: var(--shadow); border-color: var(--line); }
+.kicker { font-weight: 700; color: var(--accent) !important; background: var(--sel-bg); border-color: transparent !important; letter-spacing: 1.4px; }
+.back-link { color: var(--accent) !important; font-weight: 600; }
+.muted { color: var(--muted); }
+
+/* ---------- результаты ---------- */
+.score-big { font-family: var(--sans) !important; font-weight: 800; letter-spacing: -0.04em; color: var(--head); }
+.stat b, .hist td.sc { font-family: var(--sans) !important; font-weight: 800 !important; letter-spacing: -0.02em; }
+.stat { box-shadow: var(--shadow); }
+.bar > i { background: var(--accent) !important; }
+.filters button.on { background: var(--head) !important; border-color: var(--head) !important; color: var(--card-bg) !important; }
+details.rv { box-shadow: var(--shadow); }
+.expl { border-left-color: var(--gold) !important; }
+.pill { background: var(--sel-bg); color: var(--accent); }
+.chip { background: var(--sel-bg); color: var(--accent); }
+.mock-switch a.on, .hw-switch a.on { background: var(--head) !important; border-color: var(--head) !important; color: var(--card-bg) !important; }
+.toast { background: #1E1E1E !important; color: #fff !important; }
+
+/* ---------- поля ввода ---------- */
+input[type=text], input:not([type]), .field { font-family: var(--sans); }
+.radios label { border-radius: 12px; transition: border-color .15s, background .15s; }
+.radios label:has(input:checked) { border-color: var(--accent); background: var(--sel-bg); }
+.radios input { accent-color: var(--accent); }
+
+/* ---------- тексты заданий — с засечками, как в Bluebook ---------- */
+.ptext, .notes, .qtext .serif { font-family: var(--serif); }

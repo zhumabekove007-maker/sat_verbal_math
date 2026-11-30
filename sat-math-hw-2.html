@@ -136,11 +136,12 @@
     .q { scroll-margin-top: 90px; }
   }
 </style>
+<link rel="stylesheet" href="sat-theme.css">
 </head>
 <body>
 <div class="layout">
 <div class="center">
-  <div class="topline"><a class="back-link" href="index.html">← Словарный тренажёр</a><span data-userbar></span></div>
+  <div class="topline"><a class="back-link" href="index.html">← На главную</a><span data-userbar></span></div>
   <div class="hw-switch"><a href="sat-math-hw-1.html">HW 1</a><a href="sat-math-hw-2.html" class="on">HW 2 · Desmos</a><a href="sat-math-hw-3.html">HW 3 · Геометрия</a></div><br>
   <span class="kicker">SAT Math · Домашнее задание · Desmos</span>
   <h1 style="font-size:30px; margin-bottom:6px;">HW 2 · 20 задач на Desmos</h1>
@@ -161,6 +162,7 @@
   <div class="card" id="result-card" hidden>
     <p class="muted" id="res-date" style="text-align:center; font-size:13px; margin:0 0 6px;"></p>
     <div class="scorebox"><div class="score-big" id="res-score">—</div><div class="score-sub" id="res-sub"></div></div>
+    <div id="res-send" style="margin-top:14px;"></div>
     <div id="res-domains"></div>
     <div class="actions">
       <button class="btn" id="btn-redo">Решить заново</button>
@@ -212,9 +214,9 @@ const DOM = { alg: 'Algebra', adv: 'Advanced Math', psda: 'Problem-Solving & Dat
 const ORDER = ['alg', 'adv', 'psda', 'geo'];
 const LETTERS = ['A', 'B', 'C', 'D'];
 
-// Desmos API key. This is Desmos's public demo key (the same one Math Mock 1 uses) — fine for testing.
-// For a public website, request your own free key at https://www.desmos.com/api and paste it here.
-const DESMOS_KEY = 'dcb31709b452b1cf9dc26972add0fda6';
+// Desmos API key (personal key of this site).
+
+const DESMOS_KEY = 'ffa53026c00745869b58532805acbee7';
 const DESMOS_SRC = 'https://www.desmos.com/api/v1.10/calculator.js?apiKey=' + DESMOS_KEY;
 
 /* =====================================================================
@@ -696,6 +698,22 @@ window.addEventListener('pagehide', () => { if (calcG) storeCalc(); });
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && calcG) storeCalc(); });
 function firstOpen() { const k = st.checked.findIndex(c => !c); return k < 0 ? 0 : k; }
 
+/* ---------- отчёт учителю (Google Sheets) ---------- */
+function hwPayload(a) {
+  const items = Q.map((q, i) => {
+    const v = a.ans[i];
+    return { n: i + 1, d: DOM[q.d], s: q.t === 'mc' ? 'Multiple choice' : 'Student-produced response',
+      y: !answered(v) ? '' : (q.t === 'mc' ? LETTERS[v] : String(v)), k: q.t === 'mc' ? LETTERS[q.a] : q.acc[0],
+      ok: isCorrect(q, v) ? 1 : 0, x: SatStore.plain(q.q, 240) };
+  });
+  return {
+    id: SatStore.attemptId(HW_ID, a.id), kind: 'math', test: 'Math HW 2 · Desmos', testId: HW_ID, type: 'HW',
+    score: a.correct + '/' + a.total, correct: a.correct, total: a.total, minutes: null,
+    summary: SatStore.summarize(items), finishedAt: new Date(a.finishedAt).toISOString(),
+    details: { v: 1, items: items, domains: SatStore.domains(items) }
+  };
+}
+
 /* =====================================================================
    SUBMIT / RESULTS / HISTORY
    ===================================================================== */
@@ -711,6 +729,7 @@ function showResult(a, justSubmitted) {
   Q.forEach((q, i) => { s[q.d].n++; if (isCorrect(q, a.ans[i])) s[q.d].c++; });
   $('res-domains').innerHTML = ORDER.map(d => '<div class="drow"><div class="dl"><span>' + DOM[d] + '</span><b>' + s[d].c + ' / ' + s[d].n + '</b></div><div class="bar"><i style="width:' + Math.round(s[d].c / s[d].n * 100) + '%"></i></div></div>').join('');
   $('result-card').hidden = false;
+  SatStore.sendBox($('res-send'), () => hwPayload(a));
   $('btn-redo').textContent = (st.ans.some(answered) || st.checked.some(Boolean)) ? 'Вернуться к текущей попытке' : 'Решить заново';
   filter = a.correct < a.total ? 'wrong' : 'all';
   [...$('filters').children].forEach(x => x.classList.toggle('on', x.dataset.f === filter));
@@ -732,6 +751,7 @@ $('btn-submit').addEventListener('click', () => {
   const att = { id: String(Date.now()), finishedAt: Date.now(), ans: st.ans.slice(), correct: correct, total: N, score: correct + '/' + N };
   clearTimeout(calcT);
   SatStore.addAttempt(HW_ID, att);   // also clears saved progress
+  SatStore.report(hwPayload(att));   // результат — учителю
   st = fresh();
   renderHistory();
   showResult(att, true);

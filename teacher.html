@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Teacher View · SAT Prep</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html, body { margin: 0; }
+  body { min-height: 100vh; padding: 0 0 40px; }
+  button { font-family: inherit; cursor: pointer; color: inherit; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 26px 18px; }
+  .top { display: flex; align-items: center; gap: 12px 18px; flex-wrap: wrap; margin-bottom: 18px; }
+  .top h1 { font-size: 26px; margin: 0; }
+  .top .sp { flex: 1; }
+  .meta { font-size: 13px; color: var(--muted); }
+  .btn { border: none; border-radius: 999px; padding: 10px 20px; font-size: 14px; font-weight: 700; background: var(--accent); color: #fff; }
+  .btn.small { padding: 7px 14px; font-size: 13px; }
+  .btn.ghost { background: transparent; color: var(--accent); border: 1.5px solid var(--accent); }
+  a.back { color: var(--accent); text-decoration: none; font-size: 13px; font-weight: 600; }
+  .card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; margin-bottom: 14px; box-shadow: var(--shadow); }
+  .card h3 { font-size: 16px; margin: 0 0 12px; }
+  .muted { color: var(--muted); }
+
+  /* gate */
+  .gate { max-width: 400px; margin: 12vh auto 0; text-align: center; }
+  .gate .card { padding: 30px 28px; }
+  .gate h1 { font-size: 26px; margin: 0 0 6px; }
+  .gate input { width: 100%; padding: 13px 14px; font-size: 18px; letter-spacing: 3px; text-align: center; border-radius: 10px; border: 1.5px solid var(--line); background: var(--bg); color: var(--ink); font-family: inherit; margin: 14px 0 6px; }
+  .gate input:focus { outline: none; border-color: var(--accent); }
+  .err { color: var(--bad); font-size: 13px; min-height: 18px; }
+
+  /* toolbar + tabs */
+  .bar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 14px; }
+  .bar select, .bar input { padding: 9px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--card-bg); color: var(--ink); font: inherit; font-size: 14px; }
+  .bar input { min-width: 200px; }
+  .tabs { display: inline-flex; background: var(--card-bg); border: 1px solid var(--line); border-radius: 12px; padding: 4px; gap: 4px; }
+  .tabs button { border: none; background: transparent; padding: 8px 14px; border-radius: 9px; font-weight: 700; font-size: 13.5px; color: var(--muted); }
+  .tabs button.on { background: var(--head); color: var(--card-bg); }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 14px; }
+  .kpi { background: var(--card-bg); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; box-shadow: var(--shadow); }
+  .kpi b { display: block; font-size: 26px; font-weight: 800; letter-spacing: -.02em; color: var(--head); }
+  .kpi span { font-size: 12.5px; color: var(--muted); }
+
+  /* tables */
+  table.t { width: 100%; border-collapse: collapse; font-size: 14px; }
+  table.t th { text-align: left; font-size: 11.5px; letter-spacing: .6px; text-transform: uppercase; color: var(--muted); font-weight: 700; padding: 8px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  table.t td { padding: 10px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  table.t tr.click { cursor: pointer; }
+  table.t tr.click:hover td { background: var(--sel-bg); }
+  .tscroll { overflow-x: auto; }
+  .name { font-weight: 700; color: var(--head); }
+  .cls { display: inline-block; font-size: 11px; font-weight: 800; color: var(--accent); background: var(--sel-bg); border-radius: 6px; padding: 2px 7px; margin-left: 6px; }
+  .sc { font-weight: 800; font-size: 15px; color: var(--head); white-space: nowrap; }
+  .pc { display: inline-block; min-width: 46px; text-align: center; font-size: 12px; font-weight: 800; border-radius: 6px; padding: 2px 6px; }
+  .pc.g { background: rgba(14,159,110,.14); color: var(--good); } .pc.m { background: rgba(225,162,0,.16); color: #A87900; } .pc.b { background: rgba(193,49,69,.13); color: var(--bad); }
+  .tag { display: inline-block; font-size: 11px; font-weight: 700; border: 1px solid var(--line); border-radius: 6px; padding: 1px 7px; color: var(--muted); white-space: nowrap; }
+  .tag.verbal { color: #2C6DEB; border-color: rgba(44,109,235,.35); } .tag.math { color: #1F9D74; border-color: rgba(31,157,116,.35); } .tag.words { color: #B07A00; border-color: rgba(225,162,0,.45); }
+  .sum { font-size: 12.5px; color: var(--muted); max-width: 460px; }
+  .spark { vertical-align: middle; }
+
+  /* detail */
+  .dh { display: flex; align-items: flex-start; gap: 16px; flex-wrap: wrap; margin-bottom: 12px; }
+  .dh .big { font-size: 44px; font-weight: 800; letter-spacing: -.03em; color: var(--head); line-height: 1; }
+  .drow { margin: 9px 0; }
+  .drow .dl { display: flex; justify-content: space-between; font-size: 13.5px; margin-bottom: 4px; gap: 10px; }
+  .bar2 { height: 8px; background: var(--line); border-radius: 8px; overflow: hidden; }
+  .bar2 > i { display: block; height: 100%; border-radius: 8px; background: var(--accent); }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 800px) { .grid2 { grid-template-columns: 1fr; } }
+  .qrow td { font-size: 13.5px; }
+  .ok { color: var(--good); font-weight: 800; } .no { color: var(--bad); font-weight: 800; } .sk { color: var(--muted); font-weight: 800; }
+  .full { background: var(--bg); border-radius: 10px; padding: 14px 16px; margin: 4px 0 8px; font-size: 14.5px; line-height: 1.6; }
+  .full .ptext { font-family: var(--serif); font-size: 16px; }
+  .full .ptext p { margin: 0 0 10px; }
+  .full .ro { border: 1.5px solid var(--line); border-radius: 8px; padding: 7px 10px; margin-bottom: 6px; display: flex; gap: 8px; background: var(--card-bg); }
+  .full .ro.correct { border-color: var(--good); } .full .ro.wrong { border-color: var(--bad); }
+  .full .expl { border-left: 3px solid var(--gold); padding-left: 12px; margin-top: 10px; font-size: 13.5px; }
+  .full .expl p { margin: 6px 0 0; }
+  .full svg.fig { max-width: 420px; width: 100%; height: auto; }
+  .full table.data, .full table.mini { border-collapse: collapse; margin: 8px 0; }
+  .full table.data td, .full table.data th, .full table.mini td, .full table.mini th { border: 1px solid var(--line); padding: 4px 9px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { background: var(--sel-bg); color: var(--accent); font-weight: 700; font-size: 12.5px; padding: 4px 11px; border-radius: 20px; }
+  .chip.bad { background: rgba(193,49,69,.12); color: var(--bad); }
+  .heat { display: grid; grid-template-columns: repeat(auto-fill, minmax(38px, 1fr)); gap: 6px; }
+  .heat div { aspect-ratio: 1; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800; color: #fff; cursor: default; }
+  .filters { display: flex; gap: 6px; flex-wrap: wrap; margin: 6px 0 10px; }
+  .filters button { border: 1px solid var(--line); background: var(--card-bg); border-radius: 20px; padding: 6px 13px; font-size: 12.5px; font-weight: 700; }
+  .filters button.on { background: var(--head); color: var(--card-bg); border-color: var(--head); }
+  .empty { text-align: center; padding: 40px 10px; color: var(--muted); }
+  .note { font-size: 13px; background: var(--sel-bg); border-radius: 10px; padding: 10px 14px; margin-bottom: 14px; }
+  .linkish { background: none; border: none; padding: 0; color: var(--accent); font-weight: 700; font-size: 13px; text-decoration: underline; }
+</style>
+<link rel="stylesheet" href="sat-theme.css">
+</head>
+<body data-no-footer>
+
+<!-- PIN -->
+<div class="wrap" id="gate">
+  <div class="gate">
+    <div class="card">
+      <span class="kicker">Только для учителя</span>
+      <h1>Teacher View</h1>
+      <p class="muted" style="margin:0; font-size:14px;">Введи PIN, чтобы увидеть результаты всех учеников.</p>
+      <input type="password" id="pin" autocomplete="off" inputmode="text" placeholder="PIN">
+      <div class="err" id="pin-err"></div>
+      <button class="btn" id="pin-go" style="margin-top:8px; width:100%;">Открыть</button>
+    </div>
+    <a class="back" href="index.html">← На главную</a>
+  </div>
+</div>
+
+<!-- APP -->
+<div class="wrap" id="app" hidden>
+  <div class="top">
+    <a class="back" href="index.html">← Сайт</a>
+    <h1>Teacher View</h1>
+    <span class="sp"></span>
+    <span class="meta" id="updated"></span>
+    <button class="btn small ghost" id="reload">↻ Обновить</button>
+    <button class="btn small ghost" id="logout">Выйти</button>
+  </div>
+
+  <div class="bar">
+    <div class="tabs" id="tabs">
+      <button data-v="students" class="on">Ученики</button>
+      <button data-v="tests">По тестам</button>
+      <button data-v="feed">Лента результатов</button>
+    </div>
+    <select id="f-cls"><option value="">Все классы</option></select>
+    <select id="f-kind"><option value="">Все разделы</option><option value="verbal">Verbal</option><option value="math">Math</option><option value="words">Words</option></select>
+    <input id="f-q" type="search" placeholder="Поиск по имени…">
+  </div>
+
+  <div id="view"></div>
+</div>
+
+<script src="sat-common.js"></script>
+<script src="sat-store.js"></script>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const URL0 = SatStore.sheetsUrl();
+const KIND = { verbal: 'Verbal', math: 'Math', words: 'Words' };
+let ROWS = [], view = 'students', sel = null;   // sel: {type:'student', key} | {type:'attempt', id, back}
+const esc = s => String(s === undefined || s === null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const skey = r => (String(r.student).trim().toLowerCase() + '|' + String(r.cls).trim().toUpperCase());
+const pct = r => r.total ? Math.round(r.correct / r.total * 100) : 0;
+const pcls = p => p >= 80 ? 'g' : p >= 55 ? 'm' : 'b';
+const pcHTML = p => '<span class="pc ' + pcls(p) + '">' + p + '%</span>';
+const fmtD = s => { if (!s) return ''; const d = new Date(s); return isNaN(d) ? '' : d.toLocaleString('ru-RU', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }); };
+const fmtS = s => s === null || s === undefined || s === '' ? '—' : Math.floor(s / 60) + ':' + String(Math.round(s % 60)).padStart(2, '0');
+const when = r => new Date(r.finished || r.received).getTime() || 0;
+function math(el) { if (window.renderMathInElement) renderMathInElement(el, { delimiters: [{ left: '\\[', right: '\\]', display: true }, { left: '\\(', right: '\\)', display: false }], throwOnError: false }); else setTimeout(() => math(el), 300); }
+
+/* ---------------- PIN + загрузка ---------------- */
+function pin() { try { return sessionStorage.getItem('sat:tpin') || ''; } catch (e) { return ''; } }
+function setPin(p) { try { if (p) sessionStorage.setItem('sat:tpin', p); else sessionStorage.removeItem('sat:tpin'); } catch (e) {} }
+async function load(p) {
+  if (!URL0) throw new Error('nourl');
+  const r = await fetch(URL0 + '?action=list&pin=' + encodeURIComponent(p) + '&t=' + Date.now());
+  const j = await r.json();
+  if (!j.ok) throw new Error(j.error || 'error');
+  return j;
+}
+async function open(p) {
+  $('pin-err').textContent = ''; $('pin-go').disabled = true; $('pin-go').textContent = 'Загружаем…';
+  try {
+    const j = await load(p);
+    setPin(p); ROWS = j.rows || [];
+    $('updated').textContent = 'Обновлено ' + fmtD(j.at || new Date());
+    $('gate').hidden = true; $('app').hidden = false;
+    fillClasses(); render();
+  } catch (e) {
+    setPin('');
+    $('pin-err').innerHTML = e.message === 'pin' ? 'Неверный PIN.' : e.message === 'nourl'
+      ? 'Google Таблица ещё не подключена: впиши URL Apps Script в начало файла <b>sat-store.js</b> (см. SETUP.md).'
+      : 'Не удалось загрузить данные. Проверь интернет и что веб-приложение Apps Script развёрнуто с доступом «Все».';
+  }
+  $('pin-go').disabled = false; $('pin-go').textContent = 'Открыть';
+}
+$('pin-go').addEventListener('click', () => open($('pin').value.trim()));
+$('pin').addEventListener('keydown', e => { if (e.key === 'Enter') open($('pin').value.trim()); });
+$('reload').addEventListener('click', () => open(pin()));
+$('logout').addEventListener('click', () => { setPin(''); location.reload(); });
+if (pin()) open(pin());
+
+/* ---------------- фильтры ---------------- */
+function fillClasses() {
+  const cur = $('f-cls').value;
+  const cl = [...new Set(ROWS.map(r => String(r.cls).trim().toUpperCase()).filter(Boolean))].sort();
+  $('f-cls').innerHTML = '<option value="">Все классы</option>' + cl.map(c => '<option' + (c === cur ? ' selected' : '') + '>' + esc(c) + '</option>').join('');
+}
+function filtered() {
+  const c = $('f-cls').value, k = $('f-kind').value, q = $('f-q').value.trim().toLowerCase();
+  return ROWS.filter(r => (!c || String(r.cls).trim().toUpperCase() === c) && (!k || r.kind === k) && (!q || String(r.student).toLowerCase().includes(q)));
+}
+['f-cls', 'f-kind'].forEach(id => $(id).addEventListener('change', () => { sel = null; render(); }));
+$('f-q').addEventListener('input', () => { sel = null; render(); });
+$('tabs').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  view = b.dataset.v; sel = null;
+  [...$('tabs').children].forEach(x => x.classList.toggle('on', x === b));
+  render();
+});
+
+function render() {
+  const v = $('view');
+  if (sel && sel.type === 'attempt') return renderAttempt(v);
+  if (sel && sel.type === 'student') return renderStudent(v);
+  if (view === 'students') renderStudents(v);
+  else if (view === 'tests') renderTests(v);
+  else renderFeed(v);
+  window.scrollTo(0, 0);
+}
+
+/* ---------------- Ученики ---------------- */
+function groupStudents(rows) {
+  const m = new Map();
+  rows.forEach(r => {
+    const k = skey(r);
+    if (!m.has(k)) m.set(k, { key: k, name: r.student, cls: r.cls, rows: [] });
+    m.get(k).rows.push(r);
+  });
+  m.forEach(s => s.rows.sort((a, b) => when(b) - when(a)));
+  return [...m.values()];
+}
+function latest(rows, kind, type) { return rows.find(r => r.kind === kind && (!type || r.type === type)); }
+function renderStudents(v) {
+  const rows = filtered(), st = groupStudents(rows).sort((a, b) => when(b.rows[0]) - when(a.rows[0]));
+  const week = Date.now() - 7 * 864e5;
+  const kpis = '<div class="kpis"><div class="kpi"><b>' + st.length + '</b><span>учеников</span></div>' +
+    '<div class="kpi"><b>' + rows.length + '</b><span>результатов всего</span></div>' +
+    '<div class="kpi"><b>' + rows.filter(r => when(r) > week).length + '</b><span>за последние 7 дней</span></div>' +
+    '<div class="kpi"><b>' + (rows.length ? Math.round(rows.reduce((s, r) => s + pct(r), 0) / rows.length) : 0) + '%</b><span>средний % верных</span></div></div>';
+  if (!st.length) { v.innerHTML = kpis + '<div class="card empty">Пока нет результатов' + (ROWS.length ? ' по этим фильтрам' : '') + '.</div>'; return; }
+  v.innerHTML = kpis + '<div class="card tscroll"><table class="t"><tr><th>Ученик</th><th>Последний Verbal</th><th>Последний Math</th><th>Слова (ср.)</th><th>Попыток</th><th>Активность</th></tr>' +
+    st.map(s => {
+      const lv = latest(s.rows, 'verbal', 'Mock') || latest(s.rows, 'verbal'), lm = latest(s.rows, 'math', 'Mock') || latest(s.rows, 'math');
+      const w = s.rows.filter(r => r.kind === 'words');
+      const cell = r => r ? '<span class="sc">' + esc(r.score) + '</span> ' + pcHTML(pct(r)) + '<div class="muted" style="font-size:12px">' + esc(r.test) + '</div>' : '<span class="muted">—</span>';
+      return '<tr class="click" data-k="' + esc(s.key) + '"><td><span class="name">' + esc(s.name) + '</span>' + (s.cls ? '<span class="cls">' + esc(s.cls) + '</span>' : '') + '</td>' +
+        '<td>' + cell(lv) + '</td><td>' + cell(lm) + '</td><td>' + (w.length ? pcHTML(Math.round(w.reduce((a, r) => a + pct(r), 0) / w.length)) + ' <span class="muted" style="font-size:12px">' + w.length + ' тест.</span>' : '<span class="muted">—</span>') + '</td>' +
+        '<td>' + s.rows.length + '</td><td>' + fmtD(s.rows[0].finished || s.rows[0].received) + '</td></tr>';
+    }).join('') + '</table></div>';
+  v.querySelectorAll('tr[data-k]').forEach(tr => tr.addEventListener('click', () => { sel = { type: 'student', key: tr.dataset.k }; render(); }));
+}
+
+function spark(vals, max) {
+  if (vals.length < 2) return '';
+  const W = 110, H = 28, mn = Math.min.apply(null, vals), mx = Math.max.apply(null, vals.concat(max || 0)) || 1, rng = (mx - mn) || 1;
+  const pts = vals.map((v, i) => (i / (vals.length - 1) * (W - 6) + 3).toFixed(1) + ',' + (H - 3 - (v - mn) / rng * (H - 6)).toFixed(1)).join(' ');
+  return '<svg class="spark" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '"><polyline points="' + pts + '" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--accent)"/></svg>';
+}
+function renderStudent(v) {
+  const s = groupStudents(ROWS.filter(r => skey(r) === sel.key))[0];
+  if (!s) { sel = null; return render(); }
+  // сводка по каждому тесту
+  const byTest = new Map();
+  s.rows.forEach(r => { const k = r.test; if (!byTest.has(k)) byTest.set(k, []); byTest.get(k).push(r); });
+  const tests = [...byTest.entries()].map(([name, rs]) => {
+    const asc = rs.slice().sort((a, b) => when(a) - when(b));
+    const best = rs.reduce((b, r) => pct(r) > pct(b) ? r : b, rs[0]);
+    return { name, rs, asc, best, last: rs[0] };
+  });
+  // самые частые слабые темы по всем попыткам
+  const sk = {};
+  s.rows.forEach(r => ((r.details && r.details.items) || []).forEach(it => { const k = (KIND[r.kind] || '') + ' · ' + (it.s || it.d || '—'); sk[k] = sk[k] || { c: 0, n: 0 }; sk[k].n++; if (it.ok) sk[k].c++; }));
+  const weak = Object.entries(sk).filter(([, x]) => x.n >= 3 && x.c < x.n).sort((a, b) => a[1].c / a[1].n - b[1].c / b[1].n).slice(0, 8);
+  const words = {};
+  s.rows.forEach(r => { if (r.kind === 'words') ((r.details && r.details.items) || []).forEach(it => { if (!it.ok) words[it.s] = (words[it.s] || 0) + 1; }); if (r.details && r.details.words) r.details.words.forEach(w => { words[w] = (words[w] || 0) + 1; }); });
+  const wlist = Object.entries(words).sort((a, b) => b[1] - a[1]).slice(0, 30);
+
+  v.innerHTML = '<p><button class="linkish" id="back">← Все ученики</button></p>' +
+    '<div class="dh"><div><h2 style="margin:0 0 4px; font-size:28px;">' + esc(s.name) + (s.cls ? '<span class="cls" style="font-size:13px; vertical-align:middle;">' + esc(s.cls) + '</span>' : '') + '</h2>' +
+    '<div class="muted" style="font-size:13.5px;">' + s.rows.length + ' результатов · последняя активность ' + fmtD(s.rows[0].finished || s.rows[0].received) + '</div></div></div>' +
+    '<div class="card tscroll"><h3>Тесты</h3><table class="t"><tr><th>Тест</th><th>Последний</th><th>Лучший</th><th>Попыток</th><th>Динамика</th></tr>' +
+    tests.map(t => '<tr><td><span class="tag ' + t.last.kind + '">' + KIND[t.last.kind] + '</span> <b>' + esc(t.name) + '</b></td><td><span class="sc">' + esc(t.last.score) + '</span> ' + pcHTML(pct(t.last)) +
+      '</td><td>' + pcHTML(pct(t.best)) + '</td><td>' + t.rs.length + '</td><td>' + spark(t.asc.map(pct), 100) + '</td></tr>').join('') + '</table></div>' +
+    '<div class="grid2">' +
+      '<div class="card"><h3>Слабые темы <span class="muted" style="font-weight:500; font-size:12.5px;">(по всем попыткам)</span></h3>' +
+        (weak.length ? weak.map(([k, x]) => barRow(k, x.c, x.n)).join('') : '<p class="muted" style="margin:0">Пока недостаточно данных или ошибок нет.</p>') + '</div>' +
+      '<div class="card"><h3>Слова, в которых ошибался</h3>' + (wlist.length ? '<div class="chips">' + wlist.map(([w, n]) => '<span class="chip bad">' + esc(w) + (n > 1 ? ' ×' + n : '') + '</span>').join('') + '</div>' : '<p class="muted" style="margin:0">Нет.</p>') + '</div>' +
+    '</div>' +
+    '<div class="card tscroll"><h3>Все попытки</h3>' + attemptsTable(s.rows, false) + '</div>';
+  $('back').addEventListener('click', () => { sel = null; render(); });
+  wireAttempts(v, { type: 'student', key: sel.key });
+  window.scrollTo(0, 0);
+}
+function barRow(label, c, n) {
+  const p = n ? Math.round(c / n * 100) : 0;
+  return '<div class="drow"><div class="dl"><span>' + esc(label) + '</span><b>' + c + ' / ' + n + '</b></div><div class="bar2"><i style="width:' + p + '%; background:var(--' + (p >= 80 ? 'good' : p >= 55 ? 'gold' : 'bad') + ')"></i></div></div>';
+}
+function attemptsTable(rows, withName) {
+  return '<table class="t"><tr>' + (withName ? '<th>Ученик</th>' : '') + '<th>Дата</th><th>Тест</th><th>Балл</th><th>%</th><th>Мин</th><th>Ошибки / слабые места</th></tr>' +
+    rows.map(r => '<tr class="click" data-id="' + esc(r.id) + '">' + (withName ? '<td><span class="name">' + esc(r.student) + '</span>' + (r.cls ? '<span class="cls">' + esc(r.cls) + '</span>' : '') + '</td>' : '') +
+      '<td style="white-space:nowrap">' + fmtD(r.finished || r.received) + '</td><td><span class="tag ' + r.kind + '">' + KIND[r.kind] + '</span> ' + esc(r.test) + ' <span class="muted" style="font-size:12px">' + esc(r.type) + '</span></td>' +
+      '<td class="sc">' + esc(r.score) + '</td><td>' + pcHTML(pct(r)) + '</td><td>' + (r.minutes === '' ? '—' : esc(r.minutes)) + '</td><td class="sum">' + esc(r.summary) + '</td></tr>').join('') + '</table>';
+}
+function wireAttempts(v, back) {
+  v.querySelectorAll('tr[data-id]').forEach(tr => tr.addEventListener('click', () => { sel = { type: 'attempt', id: tr.dataset.id, back: back }; render(); }));
+}
+
+/* ---------------- Одна попытка — подробно ---------------- */
+const DATA = {};   // кэш файлов с вопросами (Verbal mocks / Grammar)
+async function loadSrc(src) {
+  if (!src) return null;
+  if (DATA[src] !== undefined) return DATA[src];
+  try {
+    const txt = await (await fetch(src)).text();
+    DATA[src] = new Function(txt + '\n;return { M: [MODULE1, MODULE2], E: (typeof EXPL !== "undefined" ? EXPL : null) };')();
+  } catch (e) { DATA[src] = null; }
+  return DATA[src];
+}
+let qFilter = 'wrong';
+function renderAttempt(v) {
+  const r = ROWS.find(x => x.id === sel.id);
+  if (!r) { sel = sel.back || null; return render(); }
+  const d = r.details || {}, items = d.items || [];
+  const isWords = r.kind === 'words';
+  // темы
+  const sk = {}, skO = [];
+  items.forEach(it => { const k = it.s || '—'; if (!sk[k]) { sk[k] = { c: 0, n: 0 }; skO.push(k); } sk[k].n++; if (it.ok) sk[k].c++; });
+  skO.sort((a, b) => sk[a].c / sk[a].n - sk[b].c / sk[b].n);
+  const times = items.map(it => it.t).filter(t => typeof t === 'number');
+  const avgT = times.length ? times.reduce((a, b) => a + b, 0) / times.length : null;
+  const wrongN = items.filter(it => !it.ok).length, skipN = items.filter(it => !it.y).length, flagN = items.filter(it => it.f).length;
+
+  v.innerHTML = '<p><button class="linkish" id="back">← Назад</button></p>' +
+    '<div class="card"><div class="dh"><div><div class="big">' + esc(r.score) + '</div></div><div style="flex:1; min-width:240px;">' +
+    '<h2 style="margin:0 0 4px; font-size:22px;">' + esc(r.test) + ' <span class="tag ' + r.kind + '">' + KIND[r.kind] + '</span></h2>' +
+    '<div><span class="name">' + esc(r.student) + '</span>' + (r.cls ? '<span class="cls">' + esc(r.cls) + '</span>' : '') + '</div>' +
+    '<div class="muted" style="font-size:13px; margin-top:4px;">' + fmtD(r.finished || r.received) + ' · ' + r.correct + ' из ' + r.total + ' верно (' + pct(r) + '%)' +
+    (r.minutes !== '' && r.minutes !== undefined ? ' · ' + esc(r.minutes) + ' мин' : '') + (d.limit ? ' · лимит ' + d.limit + ' мин/модуль' : '') +
+    (d.auto && (d.auto[0] || d.auto[1]) ? ' · <b style="color:var(--bad)">время вышло</b>' : '') + '</div></div></div>' +
+    '<div class="kpis" style="margin:12px 0 0;"><div class="kpi"><b>' + wrongN + '</b><span>ошибок и пропусков</span></div><div class="kpi"><b>' + skipN + '</b><span>без ответа</span></div>' +
+    (isWords ? '' : '<div class="kpi"><b>' + flagN + '</b><span>отмечено ⚑</span></div>') +
+    (avgT !== null ? '<div class="kpi"><b>' + fmtS(avgT) + '</b><span>в среднем на вопрос</span></div>' : '') + '</div></div>' +
+    (isWords ? '' : '<div class="grid2"><div class="card"><h3>По разделам</h3>' + (d.domains || []).map(x => barRow(x.name, x.c, x.n)).join('') + '</div>' +
+      '<div class="card"><h3>По темам <span class="muted" style="font-weight:500; font-size:12.5px;">— сначала слабые</span></h3>' + skO.map(k => barRow(k, sk[k].c, sk[k].n)).join('') + '</div></div>') +
+    (d.words && d.words.length ? '<div class="card"><h3>Слова с сайта в вопросах с ошибками</h3><div class="chips">' + d.words.map(w => '<span class="chip">' + esc(w) + '</span>').join('') + '</div></div>' : '') +
+    '<div class="card tscroll"><h3>' + (isWords ? 'Слова' : 'Вопросы') + '</h3>' +
+    '<div class="filters" id="qf"><button data-f="wrong">Ошибки и пропуски (' + wrongN + ')</button><button data-f="all">Все (' + items.length + ')</button>' + (isWords ? '' : '<button data-f="flag">Отмеченные (' + flagN + ')</button><button data-f="slow">Самые долгие</button>') + '</div>' +
+    '<div id="qtable"></div>' + (d.src ? '<p class="muted" style="font-size:12.5px; margin:10px 0 0;">Нажми на строку, чтобы открыть полный текст вопроса, варианты и разбор.</p>' : '') + '</div>' +
+    '<div class="card"><h3>Кратко</h3><p class="sum" style="max-width:none; margin:0;">' + esc(r.summary) + '</p></div>';
+  $('back').addEventListener('click', () => { sel = sel.back || null; render(); });
+  if (!wrongN && qFilter === 'wrong') qFilter = 'all';
+  const draw = () => {
+    [...$('qf').children].forEach(b => b.classList.toggle('on', b.dataset.f === qFilter));
+    let list = items.slice();
+    if (qFilter === 'wrong') list = list.filter(it => !it.ok);
+    if (qFilter === 'flag') list = list.filter(it => it.f);
+    if (qFilter === 'slow') list = list.filter(it => typeof it.t === 'number').sort((a, b) => b.t - a.t).slice(0, 12);
+    $('qtable').innerHTML = !list.length ? '<p class="muted">Здесь ничего нет.</p>' : isWords
+      ? '<table class="t"><tr><th>#</th><th>Слово</th><th>Ответ ученика</th><th>Верное значение</th></tr>' + list.map(it =>
+        '<tr class="qrow"><td>' + it.n + '</td><td><b>' + esc(it.s) + '</b></td><td class="' + (it.ok ? 'ok' : 'no') + '">' + (it.ok ? '✓ ' : '✕ ') + esc(it.y || '—') + '</td><td>' + esc(it.k) + '</td></tr>').join('') + '</table>'
+      : '<table class="t"><tr><th></th><th>Вопрос</th><th>Тема</th><th>Ответ</th><th>Верно</th><th>Время</th><th>Фрагмент</th></tr>' + list.map((it, k) =>
+        '<tr class="qrow' + (d.src || it.x ? ' click' : '') + '" data-i="' + items.indexOf(it) + '"><td class="' + (it.ok ? 'ok' : it.y ? 'no' : 'sk') + '">' + (it.ok ? '✓' : it.y ? '✕' : '–') + '</td>' +
+        '<td style="white-space:nowrap"><b>' + esc((it.sec ? it.sec + ' · ' : '') + 'Q' + it.n) + '</b>' + (it.f ? ' <span style="color:var(--bad)">⚑</span>' : '') + '</td>' +
+        '<td><div style="font-size:12.5px">' + esc(it.s || '') + '</div><div class="muted" style="font-size:11.5px">' + esc(it.d || '') + '</div></td>' +
+        '<td class="' + (it.ok ? 'ok' : 'no') + '">' + esc(it.y || '—') + '</td><td>' + esc(it.k) + '</td><td style="white-space:nowrap">' + fmtS(it.t) + '</td>' +
+        '<td class="sum" style="font-size:12.5px">' + esc(it.x || '') + '</td></tr>').join('') + '</table>';
+    $('qtable').querySelectorAll('tr.click').forEach(tr => tr.addEventListener('click', () => toggleFull(tr, r, items[+tr.dataset.i])));
+    math($('qtable'));
+  };
+  $('qf').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { qFilter = b.dataset.f; draw(); } });
+  draw();
+  window.scrollTo(0, 0);
+}
+async function toggleFull(tr, r, it) {
+  const nx = tr.nextElementSibling;
+  if (nx && nx.classList.contains('fullrow')) { nx.remove(); return; }
+  const row = document.createElement('tr'); row.className = 'fullrow';
+  row.innerHTML = '<td colspan="7"><div class="full">Загружаем…</div></td>';
+  tr.after(row);
+  const box = row.querySelector('.full');
+  const data = await loadSrc(r.details && r.details.src);
+  const q = data && data.M[it.m] && data.M[it.m][it.n - 1];
+  if (!q) { box.innerHTML = '<div>' + esc(it.x || '') + '</div><p class="muted" style="margin:6px 0 0; font-size:12.5px;">Ответ ученика: <b>' + esc(it.y || '—') + '</b> · верный: <b>' + esc(it.k) + '</b></p>'; math(box); return; }
+  const L = 'ABCD', a = typeof q.a === 'string' ? L.indexOf(q.a) : q.a, y = it.y ? L.indexOf(it.y) : -1;
+  let e = q.e || (data.E && data.E[it.m + 1] && data.E[it.m + 1][it.n]) || '';
+  if (!/<p|<b/.test(e)) e = String(e).split(/ (?=Choice [A-D] is incorrect)/).map(p => '<p>' + esc(p) + '</p>').join('');
+  box.innerHTML = (q.table ? '<table class="data"><tr>' + q.table.head.map(h => '<th>' + esc(h) + '</th>').join('') + '</tr>' + q.table.rows.map(rr => '<tr>' + rr.map(c => '<td>' + esc(c) + '</td>').join('') + '</tr>').join('') + '</table>' : '') +
+    '<div class="ptext">' + q.p + '</div>' + (q.notes ? '<ul>' + q.notes.map(n => '<li>' + n + '</li>').join('') + '</ul>' : '') +
+    '<p><b>' + esc(q.q) + '</b></p>' +
+    q.o.map((o, k) => '<div class="ro' + (k === a ? ' correct' : k === y ? ' wrong' : '') + '"><b>' + L[k] + '</b><span>' + o + (k === y ? ' <em class="muted">(ответ ученика)</em>' : '') + '</span></div>').join('') +
+    '<div class="expl"><b>Разбор</b>' + e + '</div>';
+}
+
+/* ---------------- По тестам ---------------- */
+let testSel = '';
+function renderTests(v) {
+  const rows = filtered();
+  const names = [...new Set(rows.map(r => r.test))].sort();
+  if (!names.length) { v.innerHTML = '<div class="card empty">Пока нет результатов.</div>'; return; }
+  if (!names.includes(testSel)) testSel = names[0];
+  const rs = rows.filter(r => r.test === testSel);
+  const studs = groupStudents(rs);
+  const latestRows = studs.map(s => s.rows[0]);
+  const avg = latestRows.length ? Math.round(latestRows.reduce((a, r) => a + pct(r), 0) / latestRows.length) : 0;
+  // по вопросам: % ошибок среди последних попыток учеников
+  const isWords = rs[0] && rs[0].kind === 'words';
+  const q = new Map();
+  latestRows.forEach(r => ((r.details && r.details.items) || []).forEach(it => {
+    const k = isWords ? it.s : (it.sec || '') + '|' + it.n;
+    if (!q.has(k)) q.set(k, { it, n: 0, w: 0, who: [] });
+    const o = q.get(k); o.n++; if (!it.ok) { o.w++; o.who.push(r.student); }
+  }));
+  const qs = [...q.values()];
+  const dom = {};
+  latestRows.forEach(r => ((r.details && r.details.domains) || []).forEach(x => { dom[x.name] = dom[x.name] || { c: 0, n: 0 }; dom[x.name].c += x.c; dom[x.name].n += x.n; }));
+  const top = qs.filter(o => o.w).sort((a, b) => b.w / b.n - a.w / a.n).slice(0, 12);
+  v.innerHTML = '<div class="bar"><select id="tsel">' + names.map(n => '<option' + (n === testSel ? ' selected' : '') + '>' + esc(n) + '</option>').join('') + '</select>' +
+    '<span class="muted" style="font-size:13px;">Считаются последние попытки каждого ученика</span></div>' +
+    '<div class="kpis"><div class="kpi"><b>' + studs.length + '</b><span>учеников прошли</span></div><div class="kpi"><b>' + avg + '%</b><span>средний результат</span></div>' +
+    '<div class="kpi"><b>' + rs.length + '</b><span>попыток всего</span></div></div>' +
+    '<div class="grid2"><div class="card tscroll"><h3>Ученики</h3><table class="t"><tr><th>Ученик</th><th>Последний</th><th>Лучший</th><th>Попыток</th></tr>' +
+      studs.sort((a, b) => pct(b.rows[0]) - pct(a.rows[0])).map(s => {
+        const best = s.rows.reduce((b, r) => pct(r) > pct(b) ? r : b, s.rows[0]);
+        return '<tr class="click" data-id="' + esc(s.rows[0].id) + '"><td><span class="name">' + esc(s.name) + '</span>' + (s.cls ? '<span class="cls">' + esc(s.cls) + '</span>' : '') + '</td><td><span class="sc">' + esc(s.rows[0].score) + '</span> ' + pcHTML(pct(s.rows[0])) + '</td><td>' + pcHTML(pct(best)) + '</td><td>' + s.rows.length + '</td></tr>';
+      }).join('') + '</table></div>' +
+    (isWords ? '' : '<div class="card"><h3>По разделам (класс)</h3>' + Object.entries(dom).map(([k, x]) => barRow(k, x.c, x.n)).join('') + '</div>') + '</div>' +
+    (isWords ? '' : '<div class="card"><h3>Карта ошибок по вопросам</h3><p class="muted" style="font-size:12.5px; margin:-4px 0 10px;">Цвет — доля учеников, ошибившихся в вопросе (зелёный — все верно, красный — почти все ошиблись). Наведи на клетку, чтобы увидеть кто.</p>' +
+      groupBy(qs, o => o.it.sec || '').map(([sec, arr]) => (sec ? '<div style="font-size:12.5px; font-weight:700; margin:10px 0 6px;">' + esc(sec) + '</div>' : '') +
+        '<div class="heat">' + arr.sort((a, b) => a.it.n - b.it.n).map(o => { const p = o.w / o.n; return '<div style="background:' + heat(p) + '" title="Q' + o.it.n + ': ошибок ' + o.w + ' из ' + o.n + (o.who.length ? ' — ' + esc(o.who.join(', ')) : '') + '">' + o.it.n + '</div>'; }).join('') + '</div>').join('') + '</div>') +
+    '<div class="card tscroll"><h3>' + (isWords ? 'Самые трудные слова' : 'Самые трудные вопросы') + '</h3>' + (top.length ? '<table class="t"><tr><th>' + (isWords ? 'Слово' : 'Вопрос') + '</th><th>Ошибок</th><th>' + (isWords ? 'Значение' : 'Тема') + '</th><th>' + (isWords ? 'Кто ошибся' : 'Фрагмент') + '</th></tr>' +
+      top.map(o => isWords
+        ? '<tr><td><b>' + esc(o.it.s) + '</b></td><td>' + o.w + ' / ' + o.n + '</td><td>' + esc(o.it.k) + '</td><td class="sum">' + esc(o.who.join(', ')) + '</td></tr>'
+        : '<tr><td style="white-space:nowrap"><b>' + esc((o.it.sec ? o.it.sec + ' · ' : '') + 'Q' + o.it.n) + '</b></td><td>' + o.w + ' / ' + o.n + '</td><td style="font-size:12.5px">' + esc(o.it.s || '') + '<div class="muted">' + esc(o.it.d || '') + '</div></td><td class="sum">' + esc(o.it.x || '') + '<div class="muted" style="margin-top:3px">Ошиблись: ' + esc(o.who.join(', ')) + '</div></td></tr>').join('') + '</table>' : '<p class="muted" style="margin:0">Ошибок нет.</p>') + '</div>';
+  $('tsel').addEventListener('change', e => { testSel = e.target.value; render(); });
+  wireAttempts(v, null);
+  math(v);
+}
+function groupBy(arr, f) { const m = new Map(); arr.forEach(x => { const k = f(x); if (!m.has(k)) m.set(k, []); m.get(k).push(x); }); return [...m.entries()]; }
+function heat(p) { const h = Math.round(140 - 140 * p); return 'hsl(' + h + ',62%,' + (44 + (1 - Math.abs(p - .5) * 2) * 4) + '%)'; }
+
+/* ---------------- Лента ---------------- */
+function renderFeed(v) {
+  const rows = filtered().sort((a, b) => when(b) - when(a));
+  v.innerHTML = rows.length ? '<div class="card tscroll">' + attemptsTable(rows, true) + '</div>' : '<div class="card empty">Пока нет результатов.</div>';
+  wireAttempts(v, null);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SAT Grammar · 60 вопросов</title>
+<link rel="stylesheet" href="sat-mock.css">
+<link rel="stylesheet" href="sat-theme.css">
+</head>
+<body>
+
+<!-- ============ INTRO ============ -->
+<div id="screen-intro" class="center" hidden>
+  <div class="topline"><a class="back-link" href="index.html">← На главную</a><span data-userbar></span></div>
+  <div class="mock-switch"><a href="sat-verbal-mock-test.html">Mock 1</a><a href="sat-verbal-mock-test-2.html">Mock 2</a><a href="sat-grammar-test.html" class="on">Grammar 60</a></div>
+  <span class="kicker">SAT Verbal · Standard English Conventions</span>
+  <h1 style="font-size:32px; margin-bottom:8px;">Grammar Test · 60 вопросов</h1>
+  <p class="muted" style="margin:0 0 20px; font-size:15px; line-height:1.55;">60 оригинальных вопросов раздела <b>Standard English Conventions</b> в формате Digital SAT — всё, что проверяет грамматика на экзамене: пунктуация и границы предложений, согласование, местоимения, времена, формы глаголов, модификаторы. Сложность — как на реальном SAT: от лёгких к самым трудным.</p>
+
+  <div class="card">
+    <h3>Формат</h3>
+    <table class="struct">
+      <tr><th>Модуль</th><th>Вопросов</th><th>Время</th></tr>
+      <tr><td>Модуль 1</td><td>30</td><td class="tmod">36 мин</td></tr>
+      <tr><td>Модуль 2</td><td>30</td><td class="tmod">36 мин</td></tr>
+    </table>
+    <p class="muted" id="intro-order" style="margin-top:12px;">Два модуля по 30 вопросов. Темы: <b>Boundaries</b> (точка, запятая, точка с запятой, двоеточие, тире, лишняя пунктуация, уточняющие и неуточняющие обороты) и <b>Form, Structure, and Sense</b> (согласование подлежащего и сказуемого, местоимения, времена, формы глаголов, притяжательные формы, модификаторы, параллелизм). В каждом модуле вопросы идут от лёгких к трудным.</p>
+  </div>
+
+  <div class="card">
+    <h3>Длительность модуля</h3>
+    <div class="radios">
+      <label><input type="radio" name="mins" value="36" checked> <b>36 минут</b> — темп реального SAT (≈ 1 мин 11 с на вопрос)</label>
+      <label><input type="radio" name="mins" value="30"> <b>30 минут</b> — с запасом: на экзамене грамматика должна решаться быстрее, чтобы осталось время на чтение</label>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Как проходить</h3>
+    <ul>
+      <li>Сядь так, чтобы тебя никто не отвлекал. Без словарей и подсказок — иначе результат не будет честным.</li>
+      <li>Интерфейс как в <b>Bluebook</b>: <b>Mark for Review</b> — отметить вопрос; <b>ABC</b> — режим вычёркивания вариантов; кнопка <b>Question 1 of 30</b> внизу открывает карту модуля.</li>
+      <li><b>Highlights &amp; Notes</b>: выдели слова в тексте — появится панель: три цвета, подчёркивание и заметка. <b>Line Reader</b> затемняет всё, кроме строки, которую читаешь.</li>
+      <li><b>Прогресс сохраняется автоматически</b>, вместе с выделениями. Таймер считает только время, когда тест реально открыт.</li>
+      <li>Когда время выходит, модуль отправляется автоматически. Неотвеченные вопросы — ошибки, так что лучше угадывать.</li>
+      <li>Результат <b>сам уйдёт учителю</b> — с тем, где были ошибки и сколько времени ушло на каждый вопрос.</li>
+    </ul>
+  </div>
+
+  <div class="card"><h3>Что будет в конце</h3><p class="muted" style="margin:0;">Процент верных, разбивка <b>по каждой теме</b> (сначала самые слабые) и подробный разбор каждого вопроса на русском: почему верный вариант верный и в чём ловушка остальных.</p></div>
+
+  <div class="card" id="history-card" hidden><h3>Твои попытки</h3><div id="history-body"></div></div>
+
+  <div style="text-align:center; margin-top:22px;"><button class="btn big" id="btn-start">Начать Модуль 1</button></div>
+</div>
+
+<!-- ============ TEST (Bluebook-style) ============ -->
+<div id="screen-test" hidden>
+  <header class="bb-head">
+    <div>
+      <div class="bb-sec" id="sec-title">Section 1, Module 1: Reading and Writing</div>
+      <button class="bb-dir" id="btn-dir">Directions <svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+    </div>
+    <div class="bb-mid">
+      <div class="bb-timer" id="timer"></div>
+      <button class="bb-hide" id="timer-toggle">Hide</button>
+    </div>
+    <div class="bb-right">
+      <button class="bb-tool" id="btn-annot" title="Highlights &amp; Notes: выдели текст слева">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M14.5 4.5l5 5L9 20H4v-5z"/><path d="M12.5 6.5l5 5"/><path d="M3 22h18" stroke-linecap="round"/></svg>
+        <span>Highlights &amp; Notes</span></button>
+      <button class="bb-tool" id="btn-lr" title="Line Reader">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2.5" y="9" width="19" height="6" rx="1"/><path d="M5 5h14M5 19h14" stroke-linecap="round" opacity=".45"/></svg>
+        <span>Line Reader</span></button>
+    </div>
+  </header>
+  <div class="dashline"></div>
+
+  <main class="bb-main">
+    <div class="bb-split" id="split">
+      <section class="bb-lp" id="pane-left"></section>
+      <div class="bb-divider"></div>
+      <section class="bb-rp" id="pane-right"></section>
+    </div>
+    <div class="review-wrap" id="review-view" hidden>
+      <div class="inner">
+        <h2>Check Your Work</h2>
+        <p>На реальном экзамене нельзя перейти к следующему модулю, пока не выйдет время.</p>
+        <p>Здесь можно нажать <b>Next</b>, когда будешь готов отправить модуль.</p>
+        <div class="rv-card">
+          <div class="top"><b id="rv-title">Section 1, Module 1: Reading and Writing Questions</b>
+            <div class="legend" style="border:none; padding:0;"><span><span class="lg-box"></span>Unanswered</span><span><svg width="11" height="14" viewBox="0 0 11 14"><path d="M0 0h11v14L5.5 10 0 14z" fill="#C13145"/></svg>For Review</span></div></div>
+          <div class="grid" id="rv-grid"></div>
+          <p class="muted" style="font-size:13px; margin:0;" id="rv-counts"></p>
+        </div>
+        <p style="margin-top:22px;"><button class="ss-link" id="rv-abort" type="button">Прервать тест без сохранения</button></p>
+      </div>
+    </div>
+  </main>
+
+  <div class="dashline"></div>
+  <footer class="bb-foot">
+    <div class="bb-name" id="foot-name">Student</div>
+    <button class="bb-navbtn" id="btn-nav">Question 1 of 30 <svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 8l4-4 4 4" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+    <div class="bb-fr">
+      <button class="bb-btn" id="btn-back">Back</button>
+      <button class="bb-btn" id="btn-next">Next</button>
+    </div>
+  </footer>
+
+  <div class="pop" id="nav-pop" hidden>
+    <h3 id="pop-title">Section 1, Module 1: Reading and Writing Questions</h3>
+    <div class="legend">
+      <span><svg width="12" height="16" viewBox="0 0 12 16"><path d="M6 0a6 6 0 0 1 6 6c0 4.5-6 10-6 10S0 10.5 0 6a6 6 0 0 1 6-6z" fill="currentColor"/></svg>Current</span>
+      <span><span class="lg-box"></span>Unanswered</span>
+      <span><svg width="11" height="14" viewBox="0 0 11 14"><path d="M0 0h11v14L5.5 10 0 14z" fill="#C13145"/></svg>For Review</span>
+    </div>
+    <div class="grid" id="pop-grid"></div>
+    <div class="pop-actions"><button class="outline-btn" id="pop-review">Go to Review Page</button></div>
+  </div>
+
+  <div class="scrim" id="dir-scrim" hidden></div>
+  <div class="dirpop" id="dir-pop" hidden>
+    <p style="margin-top:0;">The questions in this section address the conventions of Standard English: sentence boundaries, punctuation, and the form, structure, and sense of words and sentences.</p>
+    <p>Each question includes a short passage with a blank. Choose the option that completes the text so that it conforms to the conventions of Standard English. All questions are multiple-choice with four answer choices, and each question has a single best answer.</p>
+    <div class="close-row"><button class="bb-btn" id="dir-close">Close</button></div>
+  </div>
+</div>
+
+<!-- ============ BREAK ============ -->
+<div id="screen-break" class="center" hidden>
+  <div style="text-align:center; padding-top:40px;">
+    <span class="kicker">Модуль 1 завершён</span>
+    <h2 style="font-size:28px; margin-bottom:10px;">Готов к Модулю 2?</h2>
+    <p class="muted" id="break-info" style="font-size:14.5px; max-width:480px; margin:0 auto 8px;"></p>
+    <p class="muted" style="font-size:14px; max-width:480px; margin:0 auto 26px;">Если нужно — сделай глоток воды. Таймер Модуля 2 стартует только после нажатия на кнопку. К Модулю 1 вернуться нельзя.</p>
+    <button class="btn big" id="btn-start2">Начать Модуль 2</button>
+  </div>
+</div>
+
+<!-- ============ RESULTS ============ -->
+<div id="screen-results" class="center" hidden>
+  <div class="topline"><span class="kicker" style="margin:0;">Результат · Grammar Test</span><span data-userbar></span></div>
+  <p class="viewing-note" id="viewing-note"></p>
+  <div class="scorebox">
+    <div class="score-big" id="res-score">—</div>
+    <div class="score-range" id="res-range"></div>
+  </div>
+  <div class="stats">
+    <div class="stat"><b id="res-m1">—</b><span>Модуль 1</span></div>
+    <div class="stat"><b id="res-m2">—</b><span>Модуль 2</span></div>
+    <div class="stat"><b id="res-total">—</b><span>Всего верных</span></div>
+  </div>
+  <div id="res-send"></div>
+  <div class="card"><h3>По разделам</h3><div id="res-domains"></div></div>
+  <div class="card"><h3>По темам <span class="muted" style="font-size:13px; font-weight:500;">— сначала самые слабые</span></h3><div id="res-skills"></div></div>
+  <div class="card" id="res-time-card" hidden><h3>Время</h3><div id="res-time"></div></div>
+  <div class="card" id="res-words-card"><h3>Слова с сайта: что повторить</h3><p class="muted" id="res-words-note" style="margin:0;"></p><div class="chips" id="res-words"></div></div>
+  <div class="card"><p class="muted" style="margin:0; font-size:13px;">На реальном SAT грамматика — это 11–13 вопросов в каждом модуле. Если здесь у тебя 85%+, этот раздел почти наверняка не будет тянуть балл вниз.</p></div>
+
+  <h2 style="font-size:22px; margin-top:26px;">Разбор вопросов</h2>
+  <div class="filters" id="filters">
+    <button data-f="wrong">Ошибки и пропуски</button>
+    <button data-f="all">Все</button>
+    <button data-f="flag">Отмеченные</button>
+  </div>
+  <div id="review-list"></div>
+  <div style="display:flex; gap:10px; justify-content:center; margin-top:24px; flex-wrap:wrap;">
+    <button class="btn" id="btn-again">Пройти заново</button>
+    <button class="btn ghost" id="btn-history">К моим попыткам</button>
+    <a class="btn ghost" href="index.html" style="text-decoration:none; display:inline-block;">На главную</a>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
+<script src="sat-common.js"></script>
+<script src="sat-store.js"></script>
+<script src="grammar-data.js"></script>
+<script src="sat-mock-engine.js"></script>
+<script>
+startMockApp({ testId: 'grammar1', title: 'Grammar Test (60)', kind: 'verbal', type: 'Grammar', modules: [MODULE1, MODULE2], minutes: [36, 30], scoring: 'percent', words: false, explHtml: true, sectionName: 'Grammar', domains: GDOM, order: GORDER, dataSrc: 'grammar-data.js' });
+</script>
+</body>
+</html>

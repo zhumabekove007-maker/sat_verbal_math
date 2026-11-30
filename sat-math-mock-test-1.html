@@ -219,12 +219,13 @@
   .hist .best { font-size: 11px; font-weight: 700; color: var(--good); margin-left: 6px; }
   .btn.small { padding: 7px 14px; font-size: 13px; }
 </style>
+<link rel="stylesheet" href="sat-theme.css">
 </head>
 <body>
 
 <!-- ============ INTRO ============ -->
 <div id="screen-intro" class="center" hidden>
-  <div class="topline"><a class="back-link" href="index.html">← Словарный тренажёр</a><span data-userbar></span></div>
+  <div class="topline"><a class="back-link" href="index.html">← На главную</a><span data-userbar></span></div>
   <span class="kicker">SAT Math · Practice Test 4</span>
   <h1 style="font-size:30px; margin-bottom:6px;">Mock Math Test 1</h1>
   <p class="muted" style="margin:0 0 20px; font-size:14.5px;">Раздел Math в формате Digital SAT: 2 модуля по 27 вопросов. Интерфейс повторяет Bluebook — встроенный калькулятор Desmos, справочный лист формул, отметки «Mark for Review», вычёркивание вариантов и экран проверки.</p>
@@ -387,6 +388,7 @@
     <div class="stat"><b id="res-m2">—</b><span>Модуль 2</span></div>
     <div class="stat"><b id="res-total">—</b><span>Всего верных</span></div>
   </div>
+  <div id="res-send"></div>
   <div class="card"><h3>По разделам</h3><div id="res-domains"></div></div>
   <div class="card" id="res-history-card" hidden><h3>Твои попытки</h3><div id="res-history"></div></div>
   <div class="card"><p class="muted" style="margin:0; font-size:13px;">Оценка ориентировочная: реальный SAT использует закрытую статистическую модель (IRT), а здесь учитывается только число верных ответов из 54. Разброс ±30 баллов — нормальный. Результат сохранён под твоим именем — он останется после перезагрузки страницы.</p></div>
@@ -401,7 +403,7 @@
   <div style="display:flex; gap:10px; justify-content:center; margin-top:24px; flex-wrap:wrap;">
     <button class="btn" id="btn-retake">Пройти заново</button>
     <button class="btn ghost" id="btn-history">К моим попыткам</button>
-    <a class="btn ghost" href="index.html">К словарному тренажёру</a>
+    <a class="btn ghost" href="index.html">На главную</a>
   </div>
 </div>
 
@@ -414,7 +416,7 @@
    ===================================================================== */
 // Desmos API key. This is Desmos's public demo key — fine for testing.
 // For a public website, request your own free key at https://www.desmos.com/api and paste it here.
-const DESMOS_KEY = 'dcb31709b452b1cf9dc26972add0fda6';
+const DESMOS_KEY = 'ffa53026c00745869b58532805acbee7';
 const DESMOS_SRC = 'https://www.desmos.com/api/v1.10/calculator.js?apiKey=' + DESMOS_KEY;
 const TEST_ID = 'math1';                  // key for SatStore (progress + attempts per student)
 const NQ = 27;
@@ -647,7 +649,7 @@ console.assert(MODULE1.length === NQ && MODULE2.length === NQ, 'each module must
    ===================================================================== */
 const $ = id => document.getElementById(id);
 const LETTERS = ['A', 'B', 'C', 'D'];
-function blank() { return { phase: 'intro', minutes: 43, mod: 0, idx: 0, remaining: 0, lastTick: 0, lastSave: 0, ans: [arr(null), arr(null)], flag: [arr(false), arr(false)], elim: [arr2(), arr2()], used: [0, 0], auto: [false, false], calc: null, abc: false }; }
+function blank() { return { phase: 'intro', minutes: 43, mod: 0, idx: 0, remaining: 0, lastTick: 0, lastSave: 0, ans: [arr(null), arr(null)], flag: [arr(false), arr(false)], elim: [arr2(), arr2()], used: [0, 0], auto: [false, false], time: [arr(0), arr(0)], calc: null, abc: false }; }
 function arr(v) { return Array(NQ).fill(v); }
 function arr2() { return Array.from({ length: NQ }, () => []); }
 let S = blank();
@@ -662,7 +664,9 @@ function clockRuns() { return S.phase === 'test' || S.phase === 'review'; }
 function account(force) {
   const now = Date.now();
   if (S.lastTick && clockRuns() && (force || document.visibilityState === 'visible')) {
-    S.remaining = Math.max(0, S.remaining - Math.min(MAX_STEP, Math.max(0, now - S.lastTick)));
+    const d = Math.min(MAX_STEP, Math.max(0, now - S.lastTick));
+    S.remaining = Math.max(0, S.remaining - d);
+    if (S.phase === 'test' && S.time && S.time[S.mod]) S.time[S.mod][S.idx] += d;   // время на каждый вопрос
   }
   S.lastTick = now;
 }
@@ -804,9 +808,11 @@ function enterBreak() {
 }
 function finishTest() {
   const m1 = countCorrect(0, S.ans), m2 = countCorrect(1, S.ans);
-  const attempt = { id: String(Date.now()), finishedAt: Date.now(), minutes: S.minutes, ans: S.ans, flag: S.flag, used: S.used, auto: S.auto, m1: m1, m2: m2, score: estScore(m1 + m2) };
+  const attempt = { id: String(Date.now()), finishedAt: Date.now(), minutes: S.minutes, ans: S.ans, flag: S.flag, used: S.used, auto: S.auto,
+    time: (S.time || [arr(0), arr(0)]).map(a => a.map(Math.round)), m1: m1, m2: m2, score: estScore(m1 + m2) };
   const keepCalc = S.calc, keepMin = S.minutes;
   SatStore.addAttempt(TEST_ID, attempt);   // also clears the saved progress
+  SatStore.report(buildPayload(attempt));  // результат — учителю
   S = blank(); S.calc = keepCalc; S.minutes = keepMin;
   showResults(attempt);
 }
@@ -1049,8 +1055,25 @@ $('ref-close').addEventListener('click', () => { $('ref-panel').hidden = true; $
    ===================================================================== */
 function countCorrect(m, ans) { return MODS[m].reduce((c, q, i) => c + (isCorrect(q, ans[m][i]) ? 1 : 0), 0); }
 function estScore(raw) { const s = Math.round((200 + 600 * Math.pow(raw / (NQ * 2), 0.8)) / 10) * 10; return Math.max(200, Math.min(800, s)); }
+/* ---------- отчёт учителю (Google Sheets) ---------- */
+function buildPayload(a) {
+  const items = [];
+  [0, 1].forEach(m => MODS[m].forEach((q, i) => {
+    const y = a.ans[m][i];
+    items.push({ sec: 'M' + (m + 1), m: m, n: i + 1, d: DOM[q.d], s: q.t === 'mc' ? 'Multiple choice' : 'Student-produced response',
+      y: !answered(y) ? '' : (q.t === 'mc' ? LETTERS[y] : String(y)), k: q.t === 'mc' ? LETTERS[q.a] : q.acc[0], ok: isCorrect(q, y) ? 1 : 0,
+      t: a.time ? Math.round(a.time[m][i] / 1000) : null, f: a.flag[m][i] ? 1 : 0, x: SatStore.plain(q.q, 240) });
+  }));
+  return {
+    id: SatStore.attemptId(TEST_ID, a.id), kind: 'math', test: 'Math Mock 1', testId: TEST_ID, type: 'Mock',
+    score: a.score, correct: a.m1 + a.m2, total: NQ * 2, minutes: ((a.used[0] || 0) + (a.used[1] || 0)) / 60,
+    summary: SatStore.summarize(items), finishedAt: new Date(a.finishedAt).toISOString(),
+    details: { v: 1, items: items, domains: SatStore.domains(items), limit: a.minutes, auto: a.auto, m1: a.m1, m2: a.m2, nq: NQ }
+  };
+}
 function showResults(a) {
   viewing = a;
+  SatStore.sendBox($('res-send'), () => buildPayload(a));
   const m1 = a.m1, m2 = a.m2, raw = m1 + m2, sc = a.score;
   $('res-score').textContent = sc;
   $('res-range').textContent = 'Ориентировочный диапазон: ' + Math.max(200, sc - 30) + '–' + Math.min(800, sc + 30) + ' (Math, шкала 200–800)';
@@ -1082,7 +1105,8 @@ function renderReviewList(filter) {
         '<div class="ro correct"><b>Верно:</b><span>' + q.acc.map(esc).join(' &nbsp;или&nbsp; ') + '</span></div>';
     }
     d.innerHTML = '<summary><span class="mk ' + (ok ? 'ok' : skip ? 'skip' : 'no') + '">' + (ok ? '✓' : skip ? '–' : '✕') + '</span>' +
-      '<span>Module ' + (m + 1) + ' · Question ' + (i + 1) + ' · ' + (q.t === 'mc' ? 'Multiple choice' : 'Student-produced response') + (fl ? ' · ⚑' : '') + '</span></summary>' +
+      '<span>Module ' + (m + 1) + ' · Question ' + (i + 1) + ' · ' + (q.t === 'mc' ? 'Multiple choice' : 'Student-produced response') + (fl ? ' · ⚑' : '') + '</span>' +
+      (A.time ? '<span style="margin-left:auto; font-size:12px; color:var(--muted); white-space:nowrap;">⏱ ' + fmt(A.time[m][i]) + '</span>' : '') + '</summary>' +
       '<div class="rvbody"><div class="tagline">' + DOM[q.d] + '</div>' + stemHTML(q) + body + '<div class="expl"><b>Разбор.</b> ' + q.e + '</div></div>';
     d.addEventListener('toggle', () => { if (d.open && !d._m) { d._m = 1; math(d); } });
     list.appendChild(d);

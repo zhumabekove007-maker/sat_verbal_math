@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>SAT Verbal · Словарный тренажёр</title>
+<title>SAT Prep · Тесты и словарный тренажёр</title>
 <style>
   :root {
     --navy: #0C2340; --navy2: #16335E; --gold: #C9A227; --accent: #7A3FE0; --accent2: #0B5FFF;
@@ -257,24 +257,59 @@
   .miss-item .me { font-size: 13px; font-style: italic; color: var(--muted); margin-top: 6px; line-height: 1.5; }
   .all-good { background: var(--good-bg); border-radius: 12px; padding: 14px 16px; text-align: center; font-size: 14.5px; }
   .result-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 22px; }
+  /* ---------- hero + practice hub (Bluebook style) ---------- */
+  .hero { text-align: left; padding: 8px 0 4px; }
+  .hero-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
+  .hero h1 { font-size: 34px; line-height: 1.1; }
+  .hero .lead { margin-top: 8px; font-size: 15px; }
+  .pgroup { margin-top: 22px; }
+  .ptitle { display: flex; align-items: center; gap: 8px; font-size: 13px !important; font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase; color: var(--muted) !important; margin: 0 0 10px; }
+  .ptitle i { width: 10px; height: 10px; border-radius: 3px; background: var(--c); }
+  .mock-links { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; margin: 0; }
+  .mock-link { position: relative; display: flex; flex-direction: column; gap: 3px; text-decoration: none; background: var(--card-bg); border: 1px solid var(--line); border-radius: 14px;
+    padding: 15px 16px 14px; transition: border-color .15s, transform .15s, box-shadow .15s; box-shadow: var(--shadow); overflow: hidden; }
+  .mock-link::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--c, var(--accent)); }
+  .mock-link:last-child:nth-child(odd) { grid-column: auto; }
+  .mock-link:hover { border-color: var(--c, var(--accent)); transform: translateY(-2px); }
+  .mock-link b { display: block; font-size: 15px; color: var(--head); margin: 0; }
+  .mock-link .sub { font-size: 12.5px; color: var(--muted); }
+  .mock-link .st { margin-top: 6px; font-size: 12px; font-weight: 700; color: var(--muted); }
+  .mock-link .st.go { color: var(--gold); } .mock-link .st.done { color: var(--good); }
+  .mock-link .new { position: absolute; right: 10px; top: 10px; font-size: 10px; font-weight: 800; letter-spacing: .6px; color: #fff; background: var(--c, var(--accent)); border-radius: 6px; padding: 2px 6px; }
+  .section-h { display: flex; align-items: center; gap: 10px; margin: 36px 0 0; font-size: 22px; }
+  .section-h small { font-size: 13px; font-weight: 500; color: var(--muted); letter-spacing: 0; }
+  #quiz-send { margin-top: 16px; }
 </style>
+<link rel="stylesheet" href="sat-theme.css">
 </head>
 <body>
 <div class="wrap">
 
-  <header class="header">
-    <span class="kicker">SAT Verbal · Craft &amp; Structure</span>
-    <h1>Словарный тренажёр</h1>
-    <p class="lead" id="lead"></p>
-    <div class="mock-links">
-      <a class="mock-link" href="sat-verbal-mock-test.html"><b>Verbal Mock 1</b><span data-status="mock1">Reading &amp; Writing · 2 × 33</span></a>
-      <a class="mock-link" href="sat-verbal-mock-test-2.html"><b>Verbal Mock 2</b><span data-status="mock2">Reading &amp; Writing · 2 × 33</span></a>
-      <a class="mock-link" href="sat-math-mock-test-1.html"><b>Math Mock 1</b><span data-status="math1">Math · 2 × 27 · Desmos</span></a>
-      <a class="mock-link" href="sat-math-hw-1.html"><b>Math HW 1</b><span data-status="hw1">Домашка · 20 задач с разбором</span></a>
-      <a class="mock-link" href="sat-math-hw-2.html"><b>Math HW 2</b><span data-status="hw2">Домашка · 20 задач на Desmos</span></a>
-      <a class="mock-link" href="sat-math-hw-3.html"><b>Math HW 3</b><span data-status="hw3">Геометрия · углы и треугольники · 16 задач</span></a>
-    </div>
+  <header class="hero">
+    <div class="hero-top"><span class="kicker" style="margin:0">Digital SAT · Подготовка</span><span data-userbar></span></div>
+    <h1>Готовимся к SAT</h1>
+    <p class="lead">Полные тесты в интерфейсе Bluebook, домашки по математике и словарный тренажёр. Результаты сохраняются под твоим именем и уходят учителю.</p>
   </header>
+
+  <section class="pgroup" style="--c:#2C6DEB">
+    <h2 class="ptitle"><i></i>Reading &amp; Writing</h2>
+    <div class="mock-links">
+      <a class="mock-link" href="sat-verbal-mock-test.html"><b>Verbal Mock 1</b><span class="sub">Полный тест · 2 × 33 вопроса</span><span class="st" data-status="mock1"></span></a>
+      <a class="mock-link" href="sat-verbal-mock-test-2.html"><b>Verbal Mock 2</b><span class="sub">Полный тест · 2 × 33 вопроса</span><span class="st" data-status="mock2"></span></a>
+      <a class="mock-link" href="sat-grammar-test.html"><span class="new">NEW</span><b>Grammar Test</b><span class="sub">60 вопросов · пунктуация и грамматика</span><span class="st" data-status="grammar1"></span></a>
+    </div>
+  </section>
+  <section class="pgroup" style="--c:#1F9D74">
+    <h2 class="ptitle"><i></i>Math</h2>
+    <div class="mock-links">
+      <a class="mock-link" href="sat-math-mock-test-1.html"><b>Math Mock 1</b><span class="sub">Полный тест · 2 × 27 · Desmos</span><span class="st" data-status="math1"></span></a>
+      <a class="mock-link" href="sat-math-hw-1.html"><b>Math HW 1</b><span class="sub">20 задач с разбором</span><span class="st" data-status="hw1"></span></a>
+      <a class="mock-link" href="sat-math-hw-2.html"><b>Math HW 2</b><span class="sub">20 задач на Desmos</span><span class="st" data-status="hw2"></span></a>
+      <a class="mock-link" href="sat-math-hw-3.html"><b>Math HW 3</b><span class="sub">Геометрия · 16 задач</span><span class="st" data-status="hw3"></span></a>
+    </div>
+  </section>
+
+  <h2 class="section-h">Словарный тренажёр <small id="lead"></small></h2>
 
   <nav class="tabs" id="tabs"></nav>
 
@@ -322,13 +357,15 @@
         <button class="btn-secondary" id="quiz-restart">Пройти ещё раз</button>
         <button class="btn-secondary" id="quiz-back">Другой сет</button>
       </div>
+      <div id="quiz-send"></div>
     </div>
   </section>
 
-  <div class="footer-note">Нажимай на карточку, чтобы увидеть перевод и пример. Проверяй себя тестом после нескольких проходов.</div>
+  <div class="footer-note">Нажимай на карточку, чтобы увидеть перевод и пример. Проверяй себя тестом после нескольких проходов — результат теста тоже уйдёт учителю.</div>
 
 </div>
 
+<script src="sat-store.js"></script>
 <script>
   const set1Words = [
     { word: "ambivalent", pos: "adjective", def: "противоречивый, испытывающий смешанные чувства", example: "\"She felt ambivalent about the promotion, excited but wary of the added stress.\"" },
@@ -749,6 +786,178 @@
     ]}
   ];
 
+
+  const set8Words = [
+    { word: "unprecedented", pos: "adjective", def: "беспрецедентный, небывалый, не имевший примеров раньше", example: "\"The drought caused unprecedented losses for farmers across the region.\"" },
+    { word: "catalyst", pos: "noun", def: "катализатор; то, что запускает или ускоряет перемены", example: "\"The invention of the printing press was a catalyst for the spread of literacy.\"" },
+    { word: "ideology", pos: "noun", def: "идеология, система взглядов и убеждений", example: "\"The pamphlet laid out the party's ideology in plain language.\"" },
+    { word: "autonomy", pos: "noun", def: "автономия, самостоятельность, право самому принимать решения", example: "\"The region gained greater autonomy over its schools and taxes.\"" },
+    { word: "sovereignty", pos: "noun", def: "суверенитет, верховная власть, независимость государства", example: "\"The treaty recognized the island nation's sovereignty.\"" },
+    { word: "egalitarian", pos: "adjective", def: "эгалитарный, основанный на равенстве людей", example: "\"The cooperative was organized on egalitarian principles: every member had one vote.\"" },
+    { word: "disenfranchise", pos: "verb", def: "лишать права голоса или других гражданских прав", example: "\"Literacy tests were used to disenfranchise many eligible voters.\"" },
+    { word: "bureaucracy", pos: "noun", def: "бюрократия; громоздкая система чиновников и процедур", example: "\"Layers of bureaucracy slowed the delivery of aid.\"" },
+    { word: "coalition", pos: "noun", def: "коалиция, союз групп ради общей цели", example: "\"A coalition of farmers and scientists lobbied for cleaner rivers.\"" },
+    { word: "ratify", pos: "verb", def: "ратифицировать, официально утвердить (договор, закон)", example: "\"Nine states had to ratify the Constitution before it took effect.\"" },
+    { word: "emancipate", pos: "verb", def: "освобождать (от зависимости, рабства, ограничений)", example: "\"Many reformers worked to emancipate workers from unsafe conditions.\"" },
+    { word: "consensus", pos: "noun", def: "консенсус, общее согласие большинства", example: "\"There is broad scientific consensus that the climate is warming.\"" },
+    { word: "hegemony", pos: "noun", def: "гегемония, господство одной страны или группы над другими", example: "\"The empire's naval hegemony lasted for nearly a century.\"" },
+    { word: "subsidize", pos: "verb", def: "субсидировать, частично оплачивать за счёт государства или организации", example: "\"The city subsidizes bus fares for students.\"" },
+    { word: "provincial", pos: "adjective", def: "провинциальный; (неодобр.) узкий во взглядах, ограниченный", example: "\"Critics dismissed the painter as provincial, but her work later found a global audience.\"" }
+  ];
+
+  const set9Words = [
+    { word: "poignant", pos: "adjective", def: "трогательный до боли, щемящий, вызывающий сильное чувство", example: "\"The letter ends with a poignant farewell to her childhood home.\"" },
+    { word: "ominous", pos: "adjective", def: "зловещий, предвещающий беду", example: "\"An ominous silence fell over the village before the storm.\"" },
+    { word: "idyllic", pos: "adjective", def: "идиллический, мирный и безмятежно счастливый", example: "\"The novel opens with an idyllic picture of summer on the farm.\"" },
+    { word: "wistful", pos: "adjective", def: "задумчиво-грустный, с тихой тоской о чём-то недостижимом", example: "\"He gave a wistful look at the train leaving without him.\"" },
+    { word: "aloof", pos: "adjective", def: "отчуждённый, держащийся в стороне, холодно-сдержанный", example: "\"The new neighbor seemed aloof, rarely speaking to anyone.\"" },
+    { word: "exasperated", pos: "adjective", def: "раздражённый до предела, выведенный из себя", example: "\"Exasperated by the delays, the captain finally set sail without the cargo.\"" },
+    { word: "jubilant", pos: "adjective", def: "ликующий, торжествующий", example: "\"Jubilant crowds filled the streets after the announcement.\"" },
+    { word: "pensive", pos: "adjective", def: "задумчивый, погружённый в размышления (часто с грустью)", example: "\"She grew pensive as she reread her grandfather's diary.\"" },
+    { word: "haughty", pos: "adjective", def: "надменный, высокомерный", example: "\"The duke's haughty manner offended everyone at the dinner.\"" },
+    { word: "melancholy", pos: "noun / adjective", def: "меланхолия, тихая печаль; меланхоличный", example: "\"A gentle melancholy runs through the poet's late work.\"" },
+    { word: "reverie", pos: "noun", def: "мечтательность, грёзы, задумчивость наяву", example: "\"The knock at the door startled him out of his reverie.\"" },
+    { word: "resigned", pos: "adjective", def: "смирившийся, покорно принявший неизбежное", example: "\"With a resigned sigh, she agreed to start the project over.\"" },
+    { word: "indignant", pos: "adjective", def: "возмущённый (несправедливостью), негодующий", example: "\"The workers were indignant at being blamed for the manager's mistake.\"" },
+    { word: "elusive", pos: "adjective", def: "неуловимый, ускользающий, трудно поддающийся пониманию", example: "\"The meaning of the poem's final line remains elusive.\"" },
+    { word: "conciliatory", pos: "adjective", def: "примирительный, стремящийся уладить конфликт", example: "\"After the argument, he sent a conciliatory note and an apology.\"" }
+  ];
+
+  const set10Words = [
+    { word: "affect / effect", pos: "verb / noun", def: "affect — влиять (глагол); effect — результат, эффект (сущ.)", example: "\"Rising temperatures affect coral reefs; one effect is bleaching.\"" },
+    { word: "eminent / imminent", pos: "adjective", def: "eminent — выдающийся, известный; imminent — неминуемый, надвигающийся", example: "\"The eminent geologist warned that an eruption was imminent.\"" },
+    { word: "elicit / illicit", pos: "verb / adjective", def: "elicit — вызывать, выпытывать (реакцию, ответ); illicit — незаконный", example: "\"The reporter's question elicited a long silence about the illicit payments.\"" },
+    { word: "complement / compliment", pos: "verb / noun", def: "complement — дополнять; compliment — комплимент, похвала", example: "\"The sauce complements the fish, the chef said, accepting the compliment.\"" },
+    { word: "principle / principal", pos: "noun / adj.", def: "principle — принцип; principal — главный; директор школы", example: "\"The principal explained the principle behind the new schedule.\"" },
+    { word: "discreet / discrete", pos: "adjective", def: "discreet — тактичный, осторожный; discrete — отдельный, обособленный", example: "\"The data fall into discrete groups, so please be discreet about who is in each.\"" },
+    { word: "adverse / averse", pos: "adjective", def: "adverse — неблагоприятный, вредный; averse — питающий неприязнь, не склонный (to)", example: "\"Not averse to risk, the crew sailed despite adverse winds.\"" },
+    { word: "credible / credulous", pos: "adjective", def: "credible — заслуживающий доверия; credulous — легковерный, наивный", example: "\"Only a credulous reader would find that story credible.\"" },
+    { word: "precede / proceed", pos: "verb", def: "precede — предшествовать; proceed — продолжать, приступать", example: "\"A short lecture preceded the lab; then the students proceeded to the experiment.\"" },
+    { word: "allusion / illusion", pos: "noun", def: "allusion — намёк, отсылка; illusion — иллюзия, обман восприятия", example: "\"The title is an allusion to a myth about the illusion of control.\"" },
+    { word: "disinterested / uninterested", pos: "adjective", def: "disinterested — беспристрастный, незаинтересованный (лично); uninterested — равнодушный, скучающий", example: "\"A disinterested judge is fair; an uninterested judge is simply bored.\"" },
+    { word: "censor / censure", pos: "verb", def: "censor — подвергать цензуре, вырезать; censure — официально осуждать, порицать", example: "\"The council censured the official who tried to censor the newspaper.\"" },
+    { word: "prescribe / proscribe", pos: "verb", def: "prescribe — предписывать, назначать; proscribe — запрещать", example: "\"The rules prescribe safety goggles and proscribe open flames.\"" },
+    { word: "ingenious / ingenuous", pos: "adjective", def: "ingenious — изобретательный, хитроумный; ingenuous — простодушный, наивный", example: "\"The ingenious plan fooled even the most ingenuous guests.\"" },
+    { word: "imply / infer", pos: "verb", def: "imply — подразумевать, намекать (говорящий); infer — делать вывод (слушающий)", example: "\"The author implies that the war was avoidable; readers infer that she blames the generals.\"" }
+  ];
+
+  const roots8 = [
+    { root: "CRAT / CRACY", meaning: "власть, правление (греч. kratos)", examples: [
+      { word: "bureaucracy", gloss: "бюрократия — «власть канцелярий» (bureau + kratos)", src: "Сет 8" },
+      { word: "democracy", gloss: "демократия — «власть народа»" },
+      { word: "autocrat", gloss: "самодержец" },
+      { word: "aristocracy", gloss: "аристократия — «власть лучших»" }
+    ]},
+    { root: "AUTO + NOM", meaning: "сам + закон (греч.)", examples: [
+      { word: "autonomy", gloss: "автономия — «сам себе закон»", src: "Сет 8" },
+      { word: "automatic", gloss: "автоматический — «сам по себе действующий»" },
+      { word: "economy", gloss: "экономика — «закон дома» (oikos + nomos)" },
+      { word: "taxonomy", gloss: "таксономия — «закон порядка»" }
+    ]},
+    { root: "CATA-", meaning: "вниз, полностью (греч.)", examples: [
+      { word: "catalyst", gloss: "катализатор — «полностью растворяющий» (cata + lysis)", src: "Сет 8" },
+      { word: "catastrophe", gloss: "катастрофа — «переворот вниз»" },
+      { word: "cataclysm", gloss: "катаклизм — «смывающий потоп»" },
+      { word: "catalog", gloss: "каталог — «полный перечень»" }
+    ]},
+    { root: "EQU / EGAL", meaning: "равный", examples: [
+      { word: "egalitarian", gloss: "эгалитарный — за равенство (фр. égal)", src: "Сет 8" },
+      { word: "equitable", gloss: "справедливый, равноправный" },
+      { word: "equilibrium", gloss: "равновесие" },
+      { word: "equivocal", gloss: "двусмысленный — «равноголосый»" }
+    ]},
+    { root: "SENS / SENT", meaning: "чувствовать, ощущать", examples: [
+      { word: "consensus", gloss: "консенсус — «чувствовать вместе»", src: "Сет 8" },
+      { word: "consent", gloss: "согласие" },
+      { word: "sentiment", gloss: "чувство, настроение" },
+      { word: "dissent", gloss: "несогласие — «чувствовать иначе»" }
+    ]},
+    { root: "MAN / MANU", meaning: "рука", examples: [
+      { word: "emancipate", gloss: "освобождать — «выпустить из руки» (e + manus + capere)", src: "Сет 8" },
+      { word: "manual", gloss: "ручной; руководство" },
+      { word: "manuscript", gloss: "рукопись" },
+      { word: "manipulate", gloss: "манипулировать — «управлять руками»" }
+    ]}
+  ];
+
+  const roots9 = [
+    { root: "PUNG / POIGN", meaning: "колоть, жалить", examples: [
+      { word: "poignant", gloss: "щемящий — «колющий» в самое сердце", src: "Сет 9" },
+      { word: "pungent", gloss: "едкий, острый (запах, вкус)" },
+      { word: "puncture", gloss: "прокол" },
+      { word: "punctual", gloss: "пунктуальный — «точно в точку»" }
+    ]},
+    { root: "MELAN", meaning: "чёрный (греч.)", examples: [
+      { word: "melancholy", gloss: "меланхолия — «чёрная желчь» (melan + chole)", src: "Сет 9" },
+      { word: "melanin", gloss: "меланин — тёмный пигмент" },
+      { word: "melanoma", gloss: "меланома — опухоль пигментных клеток" },
+      { word: "Melanesia", gloss: "Меланезия — «чёрные острова»" }
+    ]},
+    { root: "LUD / LUS", meaning: "играть (лат. ludere)", examples: [
+      { word: "elusive", gloss: "неуловимый — «ускользающий из игры» (e + ludere)", src: "Сет 9" },
+      { word: "allusion", gloss: "намёк — «игра в сторону» (родств. слово из Сета 10)" },
+      { word: "illusion", gloss: "иллюзия — «игра» с восприятием (Сет 10)" },
+      { word: "ludicrous", gloss: "нелепый, смехотворный" }
+    ]},
+    { root: "JUBIL", meaning: "ликовать (лат. iubilare — кричать от радости)", examples: [
+      { word: "jubilant", gloss: "ликующий", src: "Сет 9" },
+      { word: "jubilation", gloss: "ликование" },
+      { word: "jubilee", gloss: "юбилей, праздник" },
+      { word: "jubilate", gloss: "торжествовать" }
+    ]},
+    { root: "CONCIL", meaning: "собирать вместе, примирять", examples: [
+      { word: "conciliatory", gloss: "примирительный", src: "Сет 9" },
+      { word: "reconcile", gloss: "примирять; согласовывать" },
+      { word: "council", gloss: "совет (собрание)" },
+      { word: "irreconcilable", gloss: "непримиримый" }
+    ]},
+    { root: "PEND / PENS", meaning: "вешать, взвешивать (повтор из Сета 3)", examples: [
+      { word: "pensive", gloss: "задумчивый — «взвешивающий» мысли", src: "Сет 9" },
+      { word: "ponder", gloss: "обдумывать (родств. слово из Сета 3)" },
+      { word: "suspense", gloss: "напряжённое ожидание — «подвешенность»" },
+      { word: "compensate", gloss: "возмещать — «уравновешивать»" }
+    ]}
+  ];
+
+  const roots10 = [
+    { root: "PRE- / PRO-", meaning: "pre — до, перед; pro — вперёд, за", examples: [
+      { word: "precede / proceed", gloss: "«идти перед» / «идти вперёд»", src: "Сет 10" },
+      { word: "prescribe / proscribe", gloss: "«написать заранее» (предписать) / «объявить публично» (запретить)", src: "Сет 10" },
+      { word: "predict", gloss: "предсказывать" },
+      { word: "propel", gloss: "толкать вперёд" }
+    ]},
+    { root: "AD- (af-, al-)", meaning: "к, по направлению к", examples: [
+      { word: "affect", gloss: "влиять — «делать по отношению к» (ad + facere)", src: "Сет 10" },
+      { word: "allusion", gloss: "намёк — «игра в сторону чего-то»", src: "Сет 10" },
+      { word: "averse / adverse", gloss: "обе от vertere «поворачивать»: averse — «отвернувшийся», adverse — «повёрнутый против»", src: "Сет 10" },
+      { word: "accelerate", gloss: "ускорять" }
+    ]},
+    { root: "E- / EX-", meaning: "из, наружу", examples: [
+      { word: "effect", gloss: "результат — «сделанное наружу» (ex + facere)", src: "Сет 10" },
+      { word: "elicit", gloss: "вызывать — «выманить наружу»", src: "Сет 10" },
+      { word: "eminent", gloss: "выдающийся — «выступающий наружу»", src: "Сет 10" },
+      { word: "emancipate", gloss: "освобождать (Сет 8)" }
+    ]},
+    { root: "IN- / IL- / IM-", meaning: "в, внутрь — или «не»", examples: [
+      { word: "imminent", gloss: "неминуемый — «нависающий над» (in + minere)", src: "Сет 10" },
+      { word: "illicit", gloss: "незаконный — «не разрешённый» (in + licitus)", src: "Сет 10" },
+      { word: "infer", gloss: "делать вывод — «вносить внутрь» (in + ferre)", src: "Сет 10" },
+      { word: "imply", gloss: "подразумевать — «вкладывать внутрь» (in + plicare)", src: "Сет 10" }
+    ]},
+    { root: "GEN", meaning: "рождать, род", examples: [
+      { word: "ingenious", gloss: "изобретательный — «с врождённым даром»", src: "Сет 10" },
+      { word: "ingenuous", gloss: "простодушный — «свободнорождённый», бесхитростный", src: "Сет 10" },
+      { word: "genuine", gloss: "подлинный" },
+      { word: "generate", gloss: "порождать" }
+    ]},
+    { root: "CRED", meaning: "верить (повтор из Сета 6)", examples: [
+      { word: "credible", gloss: "заслуживающий доверия — «которому можно верить»", src: "Сет 10" },
+      { word: "credulous", gloss: "легковерный — «верящий всему»", src: "Сет 10" },
+      { word: "incredulous", gloss: "недоверчивый (Сет 6)" },
+      { word: "credo", gloss: "кредо, убеждения — «верую»" }
+    ]}
+  ];
+
   /* =====================================================================
      SETS — чтобы добавить новый сет, допиши слова/корни выше и строку сюда
      ===================================================================== */
@@ -759,7 +968,10 @@
     { id: 'set4', name: 'Сет 4', title: 'Аргументы и доказательства', color: '#C9A227', words: set4Words, roots: roots4 },
     { id: 'set5', name: 'Сет 5', title: 'Тон, характер и описание', color: '#D9480F', words: set5Words, roots: roots5 },
     { id: 'set6', name: 'Сет 6', title: 'Позиция и отношение автора', color: '#0891B2', words: set6Words, roots: roots6 },
-    { id: 'set7', name: 'Сет 7', title: 'Наука, данные и процессы', color: '#DB2777', words: set7Words, roots: roots7 }
+    { id: 'set7', name: 'Сет 7', title: 'Наука, данные и процессы', color: '#DB2777', words: set7Words, roots: roots7 },
+    { id: 'set8', name: 'Сет 8', title: 'История, общество и власть', color: '#4F46E5', words: set8Words, roots: roots8 },
+    { id: 'set9', name: 'Сет 9', title: 'Литература: настроение и характер', color: '#B45309', words: set9Words, roots: roots9 },
+    { id: 'set10', name: 'Сет 10', title: 'Слова-двойники: что легко перепутать', color: '#0F766E', words: set10Words, roots: roots10 }
   ];
   SETS.forEach((s, i) => { s.no = i + 1; s.words.forEach(w => { w.setNo = s.no; w.color = s.color; }); });
   const allWords = SETS.reduce((a, s) => a.concat(s.words), []);
@@ -874,7 +1086,7 @@
 
   /* ---------- quiz ---------- */
   const LET = ['A', 'B', 'C', 'D'];
-  const quiz = { scope: 'all', pool: [], queue: [], idx: 0, score: 0, misses: [], answered: false, opts: [], correct: -1, retry: false };
+  const quiz = { scope: 'all', pool: [], queue: [], idx: 0, score: 0, misses: [], answered: false, opts: [], correct: -1, retry: false, log: [] };
 
   $('scope-grid').innerHTML = SETS.map(s =>
     '<button class="scope-btn" data-scope="' + s.id + '" style="--c:' + s.color + '"><span class="ic">' + s.no + '</span><span>' +
@@ -898,7 +1110,7 @@
     quiz.pool = s ? s.words : allWords;
     quiz.retry = !!onlyWords;
     quiz.queue = shuffle(onlyWords || quiz.pool);
-    quiz.idx = 0; quiz.score = 0; quiz.misses = [];
+    quiz.idx = 0; quiz.score = 0; quiz.misses = []; quiz.log = [];
     $('quiz-scope-name').textContent = scopeName();
     quizScreen('run');
     renderQuestion();
@@ -940,6 +1152,7 @@
       else b.classList.add('dim');
     });
     if (ok) quiz.score++; else quiz.misses.push(w);
+    quiz.log.push({ n: quiz.idx + 1, d: 'Сет ' + w.setNo, s: w.word, y: quiz.opts[k], k: w.def, ok: ok ? 1 : 0 });
     $('quiz-score').textContent = '✓ ' + quiz.score;
     $('pf-quiz').style.width = ((quiz.idx + 1) / quiz.queue.length * 100) + '%';
     $('quiz-feedback').innerHTML = '<div class="q-feedback' + (ok ? '' : ' no') + '"><b>' + (ok ? 'Верно!' : 'Не совсем.') + '</b> ' +
@@ -977,6 +1190,20 @@
     const rm = $('quiz-retry-miss');
     rm.hidden = !quiz.misses.length;
     rm.textContent = 'Повторить ошибки (' + quiz.misses.length + ')';
+    // сохраняем попытку и отправляем учителю
+    const s = SETS.find(x => x.id === quiz.scope);
+    const att = { id: String(Date.now()), finishedAt: Date.now(), scope: quiz.scope, retry: quiz.retry, score: quiz.score, total: total, log: quiz.log.slice() };
+    const payload = () => ({
+      id: SatStore.attemptId('quiz', att.id), kind: 'words', test: 'Слова · ' + (s ? s.name : 'Все сеты'), testId: 'quiz:' + att.scope,
+      type: att.retry ? 'Работа над ошибками' : 'Тест слов', score: att.score + '/' + att.total, correct: att.score, total: att.total, minutes: null,
+      summary: att.log.filter(x => !x.ok).length ? 'Ошибки: ' + att.log.filter(x => !x.ok).map(x => x.s).join(', ') : 'Без ошибок',
+      finishedAt: new Date(att.finishedAt).toISOString(), details: { v: 1, items: att.log, domains: SatStore.domains(att.log) }
+    });
+    if (SatStore.user()) {
+      SatStore.addAttempt('quiz', att);
+      SatStore.report(payload());
+      SatStore.sendBox($('quiz-send'), payload);
+    }
     quizScreen('result');
   }
   $('quiz-retry-miss').addEventListener('click', () => startQuiz(quiz.scope, quiz.misses.slice()));
@@ -1003,17 +1230,20 @@
   });
 
   /* ---------- Mock test status (reads what sat-store.js saved for the logged-in student) ---------- */
-  try {
-    const NS = 'satprep:v1:';
-    const cur = localStorage.getItem(NS + 'current');
-    const doc = cur ? JSON.parse(localStorage.getItem(NS + 'user:' + encodeURIComponent(cur)) || 'null') : null;
-    if (doc && doc.tests) document.querySelectorAll('[data-status]').forEach(el => {
-      const t = doc.tests[el.dataset.status];
-      if (!t) return;
-      if (t.progress) el.textContent = 'Не закончен — продолжить';
-      else if (t.attempts && t.attempts.length) el.textContent = 'Последний балл: ' + t.attempts[t.attempts.length - 1].score + ' · попыток: ' + t.attempts.length;
+  SatStore.requireLogin().then(() => {
+    document.querySelectorAll('[data-status]').forEach(el => {
+      const id = el.dataset.status;
+      let p = null, at = [];
+      try { p = SatStore.getProgress(id); at = SatStore.getAttempts(id); } catch (e) {}
+      el.className = 'st';
+      if (p) { el.textContent = '● Не закончен — продолжить'; el.classList.add('go'); }
+      else if (at.length) {
+        const a = at[at.length - 1];
+        const sc = id === 'grammar1' ? (a.m1 + a.m2) + '/60' : a.score;
+        el.textContent = '✓ Последний результат: ' + sc + ' · попыток: ' + at.length; el.classList.add('done');
+      } else el.textContent = 'Ещё не начат';
     });
-  } catch (e) {}
+  });
 </script>
 </body>
 </html>

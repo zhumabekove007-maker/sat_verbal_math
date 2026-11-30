@@ -10,4 +10,7 @@ const SITE_WORDS = ['ambivalent','discern','candid','skeptical','meticulous','pl
   'undermine','bolster','mitigate','advocate','refute','assert','contend','underscore','scrutinize','speculate','tentative','arbitrary','empirical','anomaly','prevalent',
   'pragmatic','diligent','ephemeral','benevolent','conspicuous','indifferent','nostalgic','profound','intricate','resilient','frugal','lucid','disdain','reverence','whimsical',
   'concede','qualify','dismissive','sardonic','earnest','ardent','apprehensive','condescending','impartial','incredulous','laudatory','censure','derisive','implicit','explicit',
-  'facilitate','inhibit','precipitate','diminish','proliferate','dormant','robust','viable','inherent','discrepancy','negligible','comprehensive','constrain','replicate','attribute'];
+  'facilitate','inhibit','precipitate','diminish','proliferate','dormant','robust','viable','inherent','discrepancy','negligible','comprehensive','constrain','replicate','attribute',
+  'unprecedented','catalyst','ideology','autonomy','sovereignty','egalitarian','disenfranchise','bureaucracy','coalition','ratify','emancipate','consensus','hegemony','subsidize','provincial',
+  'poignant','ominous','idyllic','wistful','aloof','exasperated','jubilant','pensive','haughty','melancholy','reverie','resigned','indignant','elusive','conciliatory',
+  'eminent','imminent','elicit','illicit','complement','compliment','discreet','discrete','adverse','averse','credible','credulous','precede','proceed','allusion','illusion','disinterested','uninterested','censor','prescribe','proscribe','ingenious','ingenuous','imply','infer'];
