@@ -296,7 +296,8 @@
     <div class="mock-links">
       <a class="mock-link" href="sat-verbal-mock-test.html"><b>Verbal Mock 1</b><span class="sub">Полный тест · 2 × 33 вопроса</span><span class="st" data-status="mock1"></span></a>
       <a class="mock-link" href="sat-verbal-mock-test-2.html"><b>Verbal Mock 2</b><span class="sub">Полный тест · 2 × 33 вопроса</span><span class="st" data-status="mock2"></span></a>
-      <a class="mock-link" href="sat-grammar-test.html"><span class="new">NEW</span><b>Grammar Test</b><span class="sub">60 вопросов · пунктуация и грамматика</span><span class="st" data-status="grammar1"></span></a>
+      <a class="mock-link" href="sat-grammar-test.html"><b>Grammar Test 1</b><span class="sub">60 вопросов · пунктуация и грамматика</span><span class="st" data-status="grammar1"></span></a>
+      <a class="mock-link" href="sat-grammar-test-2.html"><span class="new">NEW</span><b>Grammar Test 2</b><span class="sub">66 вопросов · уровень Hard</span><span class="st" data-status="grammar2"></span></a>
     </div>
   </section>
   <section class="pgroup" style="--c:#1F9D74">
@@ -1239,7 +1240,8 @@
       if (p) { el.textContent = '● Не закончен — продолжить'; el.classList.add('go'); }
       else if (at.length) {
         const a = at[at.length - 1];
-        const sc = id === 'grammar1' ? (a.m1 + a.m2) + '/60' : a.score;
+        const GQ = { grammar1: 60, grammar2: 66 };
+        const sc = GQ[id] ? (a.m1 + a.m2) + '/' + GQ[id] : a.score;
         el.textContent = '✓ Последний результат: ' + sc + ' · попыток: ' + at.length; el.classList.add('done');
       } else el.textContent = 'Ещё не начат';
     });
