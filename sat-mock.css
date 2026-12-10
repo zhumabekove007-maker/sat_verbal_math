@@ -247,7 +247,7 @@
 
   .topline { display: flex; justify-content: space-between; align-items: center; gap: 10px 16px; flex-wrap: wrap; margin-bottom: 14px; }
   .topline .back-link { margin-bottom: 0; }
-  .mock-switch { display: inline-flex; gap: 6px; margin: 4px 0 14px; }
+  .mock-switch { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 14px; }
   .mock-switch a { font-size: 13px; font-weight: 700; padding: 6px 14px; border-radius: 20px; border: 1px solid var(--line); color: var(--head); text-decoration: none; background: var(--card-bg); }
   .mock-switch a.on { background: var(--accent); border-color: var(--accent); color: #fff; }
 

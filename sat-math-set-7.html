@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SAT Math · Set 7 · 30 задач</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+  :root {
+    --navy: #0C2340; --accent: #7A3FE0; --accent2: #0B5FFF; --gold: #C9A227;
+    --bg: #F6F7F9; --card-bg: #ffffff; --ink: #1B2430; --muted: #5A6577; --line: #DCE1E9; --head: #0C2340;
+    --good: #0E9F6E; --bad: #C0392B; --sel-bg: rgba(122,63,224,0.10);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { --bg: #0B1220; --card-bg: #16203A; --ink: #E7ECF5; --muted: #9AA7C0; --line: #2A3654; --head: #ffffff; --sel-bg: rgba(122,63,224,0.25); }
+  }
+  :root[data-theme="dark"] { --bg: #0B1220; --card-bg: #16203A; --ink: #E7ECF5; --muted: #9AA7C0; --line: #2A3654; --head: #ffffff; --sel-bg: rgba(122,63,224,0.25); }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html, body { margin: 0; }
+  body { background: var(--bg); color: var(--ink); font-family: 'Helvetica Neue', Arial, sans-serif; min-height: 100vh; padding-top: env(safe-area-inset-top, 0px); }
+  h1, h2, h3 { font-family: Georgia, serif; font-weight: 400; color: var(--head); margin: 0; }
+  button { font-family: inherit; cursor: pointer; color: inherit; }
+  .center { width: 100%; max-width: 760px; margin: 0 auto; padding: 28px 16px 80px; }
+  .topline { display: flex; justify-content: space-between; align-items: center; gap: 10px 16px; flex-wrap: wrap; margin-bottom: 14px; }
+  .back-link { font-size: 13px; color: var(--accent2); text-decoration: none; }
+  .kicker { display: inline-block; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); border: 1px solid var(--line); border-radius: 20px; padding: 4px 12px; margin-bottom: 12px; }
+  .card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 16px; padding: 20px 22px; margin-bottom: 14px; }
+  .card h3 { font-size: 17px; margin-bottom: 10px; }
+  .card p, .card li { font-size: 14.5px; line-height: 1.6; }
+  .card ul { margin: 6px 0 0; padding-left: 20px; }
+  .muted { color: var(--muted); }
+  a.inl { color: var(--accent2); }
+  .btn { border: none; border-radius: 12px; padding: 12px 20px; font-size: 14.5px; font-weight: 700; background: var(--navy); color: #fff; transition: opacity .15s, transform .1s; }
+  .btn:active { transform: scale(0.97); }
+  .btn:disabled { opacity: .35; cursor: default; }
+  .btn.ghost { background: var(--card-bg); color: var(--head); border: 1px solid var(--line); }
+  .btn.small { padding: 8px 14px; font-size: 13px; }
+
+  /* sticky progress */
+  .sticky { position: sticky; top: 0; z-index: 5; background: var(--bg); padding: 10px 0 8px; margin: 0 0 6px; }
+  .prog-row { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); margin-bottom: 6px; gap: 10px; flex-wrap: wrap; }
+  .prog-row b { color: var(--head); }
+  .track { height: 6px; background: var(--line); border-radius: 6px; overflow: hidden; display: flex; }
+  .track i { display: block; height: 100%; }
+  .track .ok { background: var(--good); } .track .no { background: var(--bad); }
+  .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  .filters button { border: 1px solid var(--line); background: var(--card-bg); color: var(--head); border-radius: 20px; padding: 6px 13px; font-size: 12.5px; font-weight: 700; }
+  .filters button.on { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+  /* questions */
+  .q { background: var(--card-bg); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; margin-bottom: 14px; scroll-margin-top: 110px; }
+  .q.done-ok { border-left: 4px solid var(--good); }
+  .q.done-no { border-left: 4px solid var(--bad); }
+  .qhead { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
+  .qno { background: var(--navy); color: #fff; font-weight: 800; font-size: 14px; border-radius: 6px; padding: 4px 10px; }
+  .qtag { font-size: 11.5px; color: var(--muted); letter-spacing: .3px; }
+  .qkind { margin-left: auto; font-size: 11px; font-weight: 700; color: var(--accent); border: 1px solid var(--accent); border-radius: 20px; padding: 2px 9px; }
+  .qtext { font-size: 16px; line-height: 1.6; margin: 0 0 14px; }
+  .qtext p { margin: 0 0 10px; }
+  .opt { display: flex; width: 100%; align-items: center; gap: 12px; text-align: left; border: 1.5px solid var(--line); border-radius: 12px; background: var(--card-bg); color: var(--ink); padding: 11px 14px; font-size: 15.5px; line-height: 1.45; margin-bottom: 9px; min-height: 48px; }
+  .opt .l { flex: none; width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid var(--muted); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px; color: var(--muted); }
+  .opt.sel { border-color: var(--accent); background: var(--sel-bg); }
+  .opt.sel .l { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .opt.correct { border-color: var(--good); background: rgba(14,159,110,.12); }
+  .opt.correct .l { background: var(--good); border-color: var(--good); color: #fff; }
+  .opt.wrong { border-color: var(--bad); background: rgba(192,57,43,.12); }
+  .opt.wrong .l { background: var(--bad); border-color: var(--bad); color: #fff; }
+  .opt:disabled { cursor: default; }
+  .spr { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .spr input { width: 170px; font-size: 19px; padding: 9px 11px; border: 1.5px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--ink); font-family: inherit; }
+  .spr input:focus { outline: none; border-color: var(--accent); }
+  .spr input:disabled { opacity: .8; }
+  .spr .pv { font-size: 15px; color: var(--muted); }
+  .spr-hint { font-size: 12px; color: var(--muted); margin-top: 6px; }
+  .qfoot { display: flex; align-items: center; gap: 12px; margin-top: 12px; flex-wrap: wrap; }
+  .verdict { font-size: 14px; font-weight: 700; }
+  .verdict.ok { color: var(--good); } .verdict.no { color: var(--bad); }
+  .expl { margin-top: 12px; font-size: 14.5px; line-height: 1.65; border-left: 3px solid var(--gold); padding: 2px 0 2px 12px; }
+  .expl p { margin: 6px 0 0; }
+  table.mini { border-collapse: collapse; font-size: 14.5px; margin: 6px 0 14px; }
+  table.mini th, table.mini td { border: 1px solid var(--line); padding: 5px 12px; text-align: center; }
+  table.mini th { background: var(--bg); }
+  .hw-switch { display: inline-flex; gap: 6px; margin: 0 0 14px; flex-wrap: wrap; }
+  .hw-switch a { font-size: 13px; font-weight: 700; padding: 6px 14px; border-radius: 20px; border: 1px solid var(--line); color: var(--head); text-decoration: none; background: var(--card-bg); }
+  .hw-switch a.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+  /* results */
+  .scorebox { text-align: center; padding: 6px 0 10px; }
+  .score-big { font-family: Georgia, serif; font-size: 64px; color: var(--head); line-height: 1; }
+  .score-sub { font-size: 14px; color: var(--muted); margin-top: 6px; }
+  .drow { margin: 10px 0; }
+  .drow .dl { display: flex; justify-content: space-between; font-size: 13.5px; margin-bottom: 5px; }
+  .bar { height: 8px; background: var(--line); border-radius: 8px; overflow: hidden; }
+  .bar > i { display: block; height: 100%; background: var(--accent); border-radius: 8px; }
+  .hist { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .hist th { text-align: left; font-size: 12px; color: var(--muted); font-weight: 600; padding: 4px 6px 8px; }
+  .hist td { padding: 9px 6px; border-top: 1px solid var(--line); vertical-align: middle; }
+  .hist td.sc { font-family: Georgia, serif; font-size: 20px; color: var(--head); }
+  .hist td.go { text-align: right; }
+  .actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 18px; }
+  .toast { position: fixed; top: 70px; left: 50%; transform: translateX(-50%); background: var(--navy); color: #fff; padding: 10px 18px; border-radius: 20px; font-size: 13.5px; z-index: 20; box-shadow: 0 8px 24px rgba(0,0,0,.25); }
+</style>
+<link rel="stylesheet" href="sat-theme.css">
+</head>
+<body>
+<div class="center">
+  <div class="topline"><a class="back-link" href="index.html">← На главную</a><span data-userbar></span></div>
+  <div class="hw-switch"><a href="sat-math-set-1.html">Set 1</a><a href="sat-math-set-2.html">Set 2</a><a href="sat-math-set-3.html">Set 3</a><a href="sat-math-set-4.html">Set 4</a><a href="sat-math-set-5.html">Set 5</a><a href="sat-math-set-6.html">Set 6</a><a href="sat-math-set-7.html" class="on">Set 7</a><a href="sat-math-set-8.html">Set 8</a><a href="sat-math-set-9.html">Set 9</a><a href="sat-math-set-10.html">Set 10</a></div><br>
+  <span class="kicker">SAT Math · Тренировочный сет</span>
+  <h1 style="font-size:30px; margin-bottom:6px;">Math Set 7 · 30 задач</h1>
+  <p class="muted" style="margin:0 0 18px; font-size:14.5px;">Смешанный сет по всем разделам SAT Math: <b>Algebra</b> (9), <b>Advanced Math</b> (9), <b>Problem-Solving &amp; Data Analysis</b> (6), <b>Geometry &amp; Trigonometry</b> (6). Внутри каждого раздела — от простого к сложному. Без таймера; ориентир — около 40 минут.</p>
+
+  <div class="card" id="intro-card">
+    <h3>Как делать</h3>
+    <ul>
+      <li>Сначала реши задачу сам — на бумаге или в <a class="inl" href="https://www.desmos.com/calculator" target="_blank" rel="noopener">калькуляторе Desmos</a> (на SAT он разрешён на всех вопросах).</li>
+      <li>Выбери вариант или впиши ответ и нажми <b>«Проверить»</b>. Ответ фиксируется, и появляется подробный разбор — поменять его уже нельзя, так что не торопись.</li>
+      <li>В задачах с полем для ответа можно писать целое число, десятичную дробь (<b>2.5</b>) или обычную дробь (<b>5/2</b>).</li>
+      <li><b>Прогресс сохраняется</b> под твоим именем — можно закрыть страницу и продолжить позже.</li>
+      <li>Когда закончишь, нажми <b>«Сдать сет»</b> внизу — результат сохранится и появится на главной странице.</li>
+    </ul>
+  </div>
+
+  <div class="card" id="result-card" hidden>
+    <p class="muted" id="res-date" style="text-align:center; font-size:13px; margin:0 0 6px;"></p>
+    <div class="scorebox"><div class="score-big" id="res-score">—</div><div class="score-sub" id="res-sub"></div></div>
+    <div id="res-send" style="margin-top:14px;"></div>
+    <div id="res-domains"></div>
+    <div class="actions">
+      <button class="btn" id="btn-redo">Решить заново</button>
+      <a class="btn ghost" href="index.html" style="text-decoration:none;">На главную</a>
+    </div>
+  </div>
+
+  <div class="sticky">
+    <div class="prog-row"><span id="prog-left"></span><span id="prog-right"></span></div>
+    <div class="track"><i class="ok" id="tr-ok"></i><i class="no" id="tr-no"></i></div>
+    <div class="filters" id="filters">
+      <button data-f="all" class="on">Все</button>
+      <button data-f="open">Не проверены</button>
+      <button data-f="wrong">Ошибки</button>
+    </div>
+  </div>
+
+  <div id="qlist"></div>
+  <p class="muted" id="empty-note" hidden>Здесь ничего нет.</p>
+
+  <div class="actions" id="submit-row">
+    <button class="btn" id="btn-submit">Сдать сет</button>
+    <button class="btn ghost" id="btn-reset">Начать заново</button>
+  </div>
+
+  <div class="card" id="history-card" style="margin-top:26px;" hidden><h3>Твои попытки</h3><div id="history-body"></div></div>
+</div>
+<div class="toast" id="toast" hidden></div>
+
+<script src="sat-store.js"></script>
+<script>
+const HW_ID = 'mset7';
+const DOM = { alg: 'Algebra', adv: 'Advanced Math', psda: 'Problem-Solving & Data Analysis', geo: 'Geometry & Trigonometry' };
+const ORDER = ['alg', 'adv', 'psda', 'geo'];
+const LETTERS = ['A', 'B', 'C', 'D'];
+
+/* =====================================================================
+   QUESTIONS · d: domain · t: mc | spr · q: stem (HTML + KaTeX)
+   o: options · a: correct index · acc: accepted SPR answers · e: explanation
+   ===================================================================== */
+const Q = [
+ /* ---------- Algebra ---------- */
+ { d:"alg", t:"mc", a:1, q:"If \\(2x-3=1\\), what is the value of \\(6x-9\\)?", o:["6", "3", "1", "2"], e:"Не нужно искать \\(x\\): \\(6x-9=3(2x-3)\\). Значит, ответ \\(3\\cdot1=3\\).<p>Ловушки: 2 — это сам \\(x\\), а 1 — значение \\(2x-3\\). Читай, <b>что именно</b> спрашивают.</p>" },
+ { d:"alg", t:"mc", a:2, q:"A line in the \\(xy\\)-plane passes through the points \\((2,0)\\) and \\((5,-9)\\). What is the slope of the line?", o:["\\(\\frac{1}{3}\\)", "\\(-\\frac{1}{3}\\)", "\\(-3\\)", "\\(3\\)"], e:"\\(m=\\dfrac{y_2-y_1}{x_2-x_1}=\\dfrac{-9-(0)}{5-(2)}=\\dfrac{-9}{3}=-3\\).<p>Ловушка \\(-\\frac{1}{3}\\) — перевёрнутая дробь (Δx/Δy). Наклон — «изменение \\(y\\) на изменение \\(x\\)».</p>" },
+ { d:"alg", t:"mc", a:1, q:"A savings account balance \\(B\\), in dollars, \\(n\\) weeks after it was opened is modeled by \\(B=21+3n\\). What is the best interpretation of \\(3\\) in this context?", o:["the balance, in dollars, when the account was opened", "the amount, in dollars, deposited each week", "the balance, in dollars, after 1 week", "the number of weeks the account has been open"], e:"В линейной модели \\(B=21+3n\\) коэффициент при переменной (3) — это изменение за одну единицу (\\(n\\)), а свободный член (21) — начальное значение при \\(n=0\\). Поэтому число 3 — это «the amount, in dollars, deposited each week»." },
+ { d:"alg", t:"spr", acc:["-1"], q:"\\[\\begin{aligned}5x+5y&=-25\\\\ 2x+y&=-6\\end{aligned}\\] The solution to the given system of equations is \\((x,y)\\). What is the value of \\(x\\)?", e:"Решение системы: \\(x=-1\\), \\(y=-4\\) (подстановкой или сложением уравнений; в Desmos — точка пересечения двух прямых). Проверка: \\(5\\cdot(-1)+5\\cdot(-4)=-25\\). Ответ: \\(x=-1\\)." },
+ { d:"alg", t:"spr", acc:["13"], q:"Lena has at most $170 to spend at a craft fair. She pays a $10 entrance fee and wants to buy bracelets that cost $12 each. What is the maximum number of bracelets she can buy?", e:"\\(10+12b\\le 170\\) → \\(12b\\le 160\\) → \\(b\\le \\frac{40}{3}\\approx 13.33\\). Число браслетов — целое, округляем <b>вниз</b>: 13.<p>Ловушка — округлить вверх до 14: тогда денег не хватит.</p>" },
+ { d:"alg", t:"spr", acc:["22"], q:"The table shows three values of \\(x\\) and their corresponding values of \\(f(x)\\), where \\(f\\) is a linear function.<table class=\"mini\"><tr><th>\\(x\\)</th><th>\\(f(x)\\)</th></tr><tr><td>-3</td><td>-22</td></tr><tr><td>-1</td><td>-14</td></tr><tr><td>3</td><td>2</td></tr></table>What is the value of \\(f(8)\\)?", e:"Наклон: \\(\\dfrac{-14-(-22)}{-1-(-3)}=4\\). Тогда \\(f(x)=4x-10\\) (подставь любую точку, чтобы найти \\(-10\\)). \\(f(8)=4\\cdot8-10=22\\)." },
+ { d:"alg", t:"spr", acc:["74"], q:"A theater sold 95 tickets for a show. Adult tickets cost $12 each and student tickets cost $6 each. The total revenue from ticket sales was $1,014. How many adult tickets were sold?", e:"\\(a+s=95\\), \\(12a+6s=1014\\). Из первого \\(s=95-a\\); подставляем: \\(12a+6(95-a)=1014\\) → \\(6a=444\\) → \\(a=74\\)." },
+ { d:"alg", t:"spr", acc:["10"], q:"\\[2(5x-1)=cx-2\\] In the given equation, \\(c\\) is a constant. The equation has infinitely many solutions. What is the value of \\(c\\)?", e:"Раскроем скобки: \\(10x-2=cx-2\\). Бесконечно много решений — когда обе части совпадают полностью, т.е. коэффициенты при \\(x\\) равны: \\(c=10\\).<p>Запомни: бесконечно много решений — одинаковые и \\(x\\), и числа; нет решений — \\(x\\) одинаковые, числа разные.</p>" },
+ { d:"alg", t:"spr", acc:["-20"], q:"\\[\\begin{aligned}4x-5y&=15\\\\ 16x+py&=30\\end{aligned}\\] In the given system of equations, \\(p\\) is a constant. If the system has no solution, what is the value of \\(p\\)?", e:"Система не имеет решений, когда прямые параллельны: коэффициенты пропорциональны, а свободные члены — нет. Коэффициент при \\(x\\) во втором уравнении в 4 раза больше (\\(16=4\\cdot4\\)), значит \\(p=4\\cdot(-5)=-20\\). Свободные члены 15·4=60 ≠ 30, поэтому прямые не совпадают — решений нет." },
+ /* ---------- Advanced Math ---------- */
+ { d:"adv", t:"mc", a:3, q:"Which expression is equivalent to \\((4x-7)^2\\)?", o:["\\(4x^2-56x+49\\)", "\\(16x^2-28x+49\\)", "\\(16x^2+49\\)", "\\(16x^2-56x+49\\)"], e:"\\((p+q)^2=p^2+2pq+q^2\\): \\((4x)^2+2\\cdot4x\\cdot(-7)+(-7)^2=16x^2-56x+49\\).<p>Частая ошибка — \\(16x^2+49\\): квадрат суммы не равен сумме квадратов, средний член \\(2pq\\) обязателен.</p>" },
+ { d:"adv", t:"spr", acc:["46"], q:"The function \\(g\\) is defined by \\(g(x)=4x^2-2x+4\\). What is the value of \\(g(-3)\\)?", e:"Подставляем \\(x=-3\\): \\(4\\cdot(-3)^2-2\\cdot(-3)+4=46\\).<p>Осторожно со знаком: квадрат отрицательного числа положителен.</p>" },
+ { d:"adv", t:"spr", acc:["7"], q:"For \\(x>0\\), the expression \\(\\dfrac{x^{5}\\cdot x^{6}}{x^{4}}\\) is equivalent to \\(x^n\\). What is the value of \\(n\\)?", e:"При умножении степени складываются, при делении — вычитаются: \\(5+6-4=7\\).<p>Ловушка: 26 — степени не перемножают при умножении \\(x^a\\cdot x^b\\).</p>" },
+ { d:"adv", t:"mc", a:1, q:"The value of a collectible card was 600 at the start of a study and increased by 3% each year after that. Which function \\(P\\) best models this quantity \\(t\\) years after the start of the study?", o:["\\(P(t)=600(0.03)^t\\)", "\\(P(t)=600(1.03)^t\\)", "\\(P(t)=600+3t\\)", "\\(P(t)=600(0.97)^t\\)"], e:"Изменение на 3% за период → умножение на \\(1+0.03=1.03\\) каждый период: экспоненциальная модель \\(P(t)=600(1.03)^t\\).<p>Линейная модель (\\(P(t)=600+3t\\)) прибавляет одно и то же число, а процентное изменение — это умножение.</p>" },
+ { d:"adv", t:"mc", a:1, q:"Which of the following is a factor of \\(x^2+4x-32\\)?", o:["\\(x+4\\)", "\\(x+8\\)", "\\(x-8\\)", "\\(x+32\\)"], e:"Корни уравнения \\(x^2+4x-32=0\\) — числа -8 и 4 (их сумма -4, произведение -32), поэтому \\(x^2+4x-32=(x+8)(x-4)\\). Подходит \\(x+8\\).<p>Проверь знаки: \\(x-8\\) дал бы корень \\(8\\).</p>" },
+ { d:"adv", t:"spr", acc:["30"], q:"If \\(a+b=10\\) and \\(a-b=3\\), what is the value of \\(a^2-b^2\\)?", e:"\\(a^2-b^2=(a+b)(a-b)=10\\cdot3=30\\). Находить \\(a\\) и \\(b\\) по отдельности не нужно." },
+ { d:"adv", t:"mc", a:2, q:"The function \\(p\\) is defined by \\(p(x)=(x-3)(x+6)(x-5)\\). Which of the following is an \\(x\\)-intercept of the graph of \\(y=p(x)\\)?", o:["\\((6,0)\\)", "\\((-3,0)\\)", "\\((3,0)\\)", "\\((0,3)\\)"], e:"\\(x\\)-пересечения — нули функции: каждый множитель \\((x-r)\\) обращается в ноль при \\(x=r\\). Нули: 3, -6, 5. Подходит \\((3,0)\\).<p>Ловушка — сменить знак: множитель \\((x+3)\\) даёт нуль \\(x=-3\\), а не 3.</p>" },
+ { d:"adv", t:"spr", acc:["0"], q:"\\[\\frac{1}{x+1}=1\\] What is the solution to the given equation?", e:"Умножим обе части на \\(x+1\\): \\(1=1(x+1)\\) → \\(x+1=1\\) → \\(x=0\\). Проверка: знаменатель 1 ≠ 0." },
+ { d:"adv", t:"spr", acc:["25"], q:"\\[x^2+10x+c=0\\] In the given equation, \\(c\\) is a constant. The equation has exactly one real solution. What is the value of \\(c\\)?", e:"Ровно одно решение ⇔ дискриминант равен нулю: \\(D=b^2-4ac=(10)^2-4c=0\\) → \\(c=100/4=25\\).<p>Проверка: \\(x^2+10x+25=(x+5)^2\\).</p>" },
+ /* ---------- Problem-Solving & Data Analysis ---------- */
+ { d:"psda", t:"spr", acc:["4"], q:"A cyclist rides at a constant speed of 24 kilometers per hour. How many kilometers does the cyclist travel in 10 minutes?", e:"10 минут = \\(\\frac{1}{6}\\text{ ч}\\). Расстояние = скорость × время: \\(24\\cdot\\frac{1}{6}=4\\) км.<p>Ловушка: умножить 24 на 10 — забыть перевести минуты в часы.</p>" },
+ { d:"psda", t:"mc", a:2, q:"What is the median of the data set: 14, 30, 26, 20, 33, 25?", o:["\\(20\\)", "\\(30\\)", "\\(\\frac{51}{2}\\)", "\\(\\frac{74}{3}\\)"], e:"Упорядочим: 14, 20, 25, 26, 30, 33. Значений 6 (чётно) — медиана = среднее двух средних: \\(\\frac{25+26}{2}=\\frac{51}{2}\\).<p>Ловушка — взять середину <b>неупорядоченного</b> списка.</p>" },
+ { d:"psda", t:"mc", a:1, q:"A bag contains 5 red, 2 blue, and 9 green marbles. If one marble is chosen at random, what is the probability that it is <u>not</u> blue?", o:["\\(\\frac{1}{8}\\)", "\\(\\frac{7}{8}\\)", "\\(\\frac{5}{16}\\)", "\\(7\\)"], e:"Всего 16 шариков, «не синих» — 5+9=14. Вероятность \\(\\dfrac{14}{16}=\\frac{7}{8}\\).<p>Или \\(1-P(\\text{blue})=1-\\frac{1}{8}\\).</p>" },
+ { d:"psda", t:"spr", acc:["10"], q:"The number of visitors to a museum changed from 70 in March to 77 in April. By what percent did the number of visitors increase? (Disregard the % sign when entering your answer.)", e:"Процентное изменение = \\(\\dfrac{|\\text{новое}-\\text{старое}|}{\\text{старое}}\\cdot100\\) = \\(\\dfrac{7}{70}\\cdot100=10\\).<p>Делим на <b>исходное</b> значение (70), а не на новое.</p>" },
+ { d:"psda", t:"spr", acc:["80"], q:"The mean of 6 test scores is 73. When a 7th score is added, the mean of all 7 scores becomes 74. What is the 7th score?", e:"Сумма 6 баллов: \\(6\\cdot73=438\\). Сумма 7 баллов: \\(7\\cdot74=518\\). Новый балл — разность: \\(518-438=80\\)." },
+ { d:"psda", t:"mc", a:1, q:"The table summarizes the responses of 65 students in a survey.<table class=\"mini\"><tr><th></th><th>Fiction</th><th>Nonfiction</th></tr><tr><td>Morning</td><td>11</td><td>11</td></tr><tr><td>Evening</td><td>22</td><td>21</td></tr></table>If one of the students who chose <b>Fiction</b> is selected at random, what is the probability that the student is in the <b>Evening</b> row?", o:["\\(\\frac{1}{3}\\)", "\\(\\frac{2}{3}\\)", "\\(\\frac{22}{65}\\)", "\\(\\frac{22}{43}\\)"], e:"Ключ — «from those who chose Fiction»: выбираем только из столбца Fiction, там 11+22=33 учеников. Из них в строке Evening — 22. Вероятность \\(\\dfrac{22}{33}=\\frac{2}{3}\\).<p>Ловушка \\(\\frac{22}{65}\\) — деление на всех 65 учеников.</p>" },
+ /* ---------- Geometry & Trigonometry ---------- */
+ { d:"geo", t:"spr", acc:["44"], q:"The length of a rectangle is 7 more than its width. The perimeter of the rectangle is 30. What is the area of the rectangle?", e:"\\(2(w+w+7)=30\\) → \\(4w=16\\) → \\(w=4\\), длина 11. Площадь \\(4\\cdot11=44\\)." },
+ { d:"geo", t:"spr", acc:["143"], q:"In triangle \\(PQR\\), the measure of angle \\(P\\) is \\(78^\\circ\\) and the measure of angle \\(Q\\) is \\(65^\\circ\\). What is the measure, in degrees, of the exterior angle at vertex \\(R\\)?", e:"Внешний угол треугольника равен сумме двух внутренних, не смежных с ним: \\(78+65=143\\). (Внутренний угол \\(R\\) = 37°, а 180−37 = 143.)" },
+ { d:"geo", t:"mc", a:2, q:"What is the measure of an angle of \\(150^\\circ\\) in radians?", o:["\\(\\frac{5\\pi}{3}\\)", "\\(\\frac{6\\pi}{5}\\)", "\\(\\frac{5\\pi}{6}\\)", "\\(\\frac{5\\pi}{12}\\)"], e:"\\(180^\\circ=\\pi\\) рад, поэтому умножаем на \\(\\frac{\\pi}{180}\\): \\(150\\cdot\\frac{\\pi}{180}=\\)\\(\\frac{5\\pi}{6}\\)." },
+ { d:"geo", t:"mc", a:2, q:"In a 30°-60°-90° right triangle, the side opposite the 30° angle has length 9. What is the length of the side opposite the 60° angle?", o:["\\(\\frac{9}{2}\\sqrt{3}\\)", "\\(18\\)", "\\(9\\sqrt{3}\\)", "\\(9\\sqrt{2}\\)"], e:"Стороны 30°-60°-90° относятся как \\(1:\\sqrt3:2\\). Короткий катет 9, значит катет против 60° равен \\(9\\sqrt{3}\\), гипотенуза 18." },
+ { d:"geo", t:"mc", a:1, q:"Triangle \\(ABC\\) is similar to triangle \\(DEF\\), where side \\(AB\\) corresponds to side \\(DE\\). If \\(AB=3\\), \\(DE=9\\), and the area of triangle \\(ABC\\) is 16 square units, what is the area of triangle \\(DEF\\), in square units?", o:["432", "144", "48", "22"], e:"Коэффициент подобия \\(k=3\\). Площади подобных фигур относятся как \\(k^2\\): \\(16\\cdot(3)^2=144\\).<p>Ловушка 48 — умножить площадь на \\(k\\), а не на \\(k^2\\).</p>" },
+ { d:"geo", t:"spr", acc:["250"], q:"A right circular cylinder has a radius of 5 centimeters and a height of 10 centimeters. The volume of the cylinder is \\(k\\pi\\) cubic centimeters. What is the value of \\(k\\)?", e:"\\(V=\\pi r^2h=\\pi\\cdot5^2\\cdot10=250\\pi\\), значит \\(k=250\\)." }
+];
+const N = Q.length;
+console.assert(N === 30, 'each math set must have 30 problems');
+
+/* =====================================================================
+   STATE
+   ===================================================================== */
+const $ = id => document.getElementById(id);
+let st = fresh();
+let viewing = null;     // finished attempt shown read-only
+let filter = 'all';
+function fresh() { return { v: 1, ans: Array(N).fill(null), checked: Array(N).fill(false) }; }
+function valid(p) {
+  return p && p.v === 1 && Array.isArray(p.ans) && p.ans.length === N && Array.isArray(p.checked) && p.checked.length === N;
+}
+function save() {
+  if (viewing) return;
+  const any = st.ans.some(answered) || st.checked.some(Boolean);
+  SatStore.setProgress(HW_ID, any ? Object.assign({ savedAt: Date.now() }, st) : null);
+}
+
+/* =====================================================================
+   HELPERS
+   ===================================================================== */
+function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+function math(el) {
+  if (window.renderMathInElement) renderMathInElement(el, { delimiters: [{ left: '\\[', right: '\\]', display: true }, { left: '\\(', right: '\\)', display: false }], throwOnError: false });
+  else setTimeout(() => math(el), 250);
+}
+function answered(v) { return v !== null && v !== undefined && v !== ''; }
+function parseNum(s) {
+  s = String(s || '').trim();
+  if (/^-?(\d+\.?\d*|\.\d+)$/.test(s)) return parseFloat(s);
+  const m = s.match(/^(-?)(\d+\.?\d*|\.\d+)\/(\d+\.?\d*|\.\d+)$/);
+  if (m && parseFloat(m[3]) !== 0) return (m[1] ? -1 : 1) * parseFloat(m[2]) / parseFloat(m[3]);
+  return NaN;
+}
+function isCorrect(q, v) {
+  if (!answered(v)) return false;
+  if (q.t === 'mc') return v === q.a;
+  const n = parseNum(v); if (isNaN(n)) return false;
+  return q.acc.some(a => Math.abs(parseNum(a) - n) < 1e-9);
+}
+function toast(msg) { const t = $('toast'); t.textContent = msg; t.hidden = false; clearTimeout(toast._t); toast._t = setTimeout(() => { t.hidden = true; }, 3500); }
+function fmtDate(ts) { try { return new Date(ts).toLocaleString('ru-RU', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }); } catch (e) { return new Date(ts).toISOString().slice(0, 16).replace('T', ' '); } }
+function curAns(i) { return viewing ? viewing.ans[i] : st.ans[i]; }
+function isLocked(i) { return viewing ? true : st.checked[i]; }
+
+/* =====================================================================
+   RENDER
+   ===================================================================== */
+function cardHTML(i) {
+  const q = Q[i], a = curAns(i), locked = isLocked(i), ok = isCorrect(q, a);
+  let body = '';
+  if (q.t === 'mc') {
+    body = q.o.map((t, k) => {
+      let cls = 'opt';
+      if (locked) { if (k === q.a) cls += ' correct'; else if (k === a) cls += ' wrong'; }
+      else if (k === a) cls += ' sel';
+      return '<button class="' + cls + '" data-k="' + k + '"' + (locked ? ' disabled' : '') + '><span class="l">' + LETTERS[k] + '</span><span>' + t + '</span></button>';
+    }).join('');
+  } else {
+    body = '<div class="spr"><input inputmode="decimal" autocomplete="off" spellcheck="false" aria-label="Ответ" value="' + esc(a || '') + '"' + (locked ? ' disabled' : '') + '><span class="pv"></span></div>' +
+      (locked ? '' : '<div class="spr-hint">Целое число, десятичная дробь (2.5) или дробь (5/2)</div>');
+  }
+  let foot = '';
+  if (locked) {
+    const skip = !answered(a);
+    const right = q.t === 'mc' ? LETTERS[q.a] : q.acc[0];
+    foot = '<div class="qfoot"><span class="verdict ' + (ok ? 'ok' : 'no') + '">' +
+      (ok ? '✓ Верно' : (skip ? '– Нет ответа' : '✕ Неверно') + ' · правильный ответ: ' + esc(right)) + '</span></div>' +
+      '<div class="expl"><b>Разбор.</b> ' + q.e + '</div>';
+  } else {
+    foot = '<div class="qfoot"><button class="btn small" data-check' + (answered(a) ? '' : ' disabled') + '>Проверить</button></div>';
+  }
+  return '<div class="qhead"><span class="qno">' + (i + 1) + '</span><span class="qtag">' + DOM[q.d] + '</span>' +
+    '<span class="qkind">' + (q.t === 'mc' ? 'выбор ответа' : 'свой ответ') + '</span></div>' +
+    '<div class="qtext">' + q.q + '</div>' + body + foot;
+}
+function renderCard(i) {
+  const el = $('q' + i);
+  const locked = isLocked(i), ok = isCorrect(Q[i], curAns(i));
+  el.className = 'q' + (locked ? (ok ? ' done-ok' : ' done-no') : '');
+  el.innerHTML = cardHTML(i);
+  wireCard(i);
+  math(el);
+  applyFilter();
+}
+function wireCard(i) {
+  const el = $('q' + i), q = Q[i];
+  if (isLocked(i)) return;
+  if (q.t === 'mc') {
+    el.querySelectorAll('.opt').forEach(b => b.addEventListener('click', () => {
+      const k = +b.dataset.k;
+      st.ans[i] = st.ans[i] === k ? null : k;
+      save(); renderCard(i);
+    }));
+  } else {
+    const inp = el.querySelector('input'), pv = el.querySelector('.pv'), chk = el.querySelector('[data-check]');
+    const upd = () => {
+      const f = inp.value.match(/^(-?)([\d.]+)\/([\d.]+)$/);
+      pv.innerHTML = f ? '= \\(' + f[1] + '\\frac{' + f[2] + '}{' + f[3] + '}\\)' : '';
+      math(pv);
+    };
+    inp.addEventListener('input', () => {
+      let v = inp.value.replace(/[^0-9./-]/g, '').replace(/(?!^)-/g, '').replace(/\/(?=.*\/)/g, '');
+      v = v.slice(0, v.startsWith('-') ? 6 : 5);
+      inp.value = v; st.ans[i] = v || null; save(); upd();
+      chk.disabled = !v || isNaN(parseNum(v));
+    });
+    inp.addEventListener('keydown', e => { if (e.key === 'Enter' && !chk.disabled) chk.click(); });
+    upd();
+    if (answered(st.ans[i]) && isNaN(parseNum(st.ans[i]))) chk.disabled = true;
+  }
+  const chk = el.querySelector('[data-check]');
+  if (chk) chk.addEventListener('click', () => {
+    if (!answered(st.ans[i])) return;
+    st.checked[i] = true; save(); renderCard(i); updProgress();
+  });
+}
+function renderAll() {
+  const list = $('qlist'); list.innerHTML = '';
+  for (let i = 0; i < N; i++) {
+    const d = document.createElement('div'); d.id = 'q' + i; list.appendChild(d);
+    renderCard(i);
+  }
+  $('submit-row').hidden = !!viewing;
+  $('intro-card').hidden = !!viewing;
+  updProgress();
+}
+function updProgress() {
+  const checked = i => viewing ? true : st.checked[i];
+  let done = 0, ok = 0;
+  for (let i = 0; i < N; i++) if (checked(i)) { done++; if (isCorrect(Q[i], curAns(i))) ok++; }
+  $('prog-left').innerHTML = viewing ? 'Просмотр сданной попытки' : 'Проверено: <b>' + done + ' / ' + N + '</b>';
+  $('prog-right').innerHTML = 'Верно: <b>' + ok + '</b>' + (done - ok ? ' · ошибок: <b>' + (done - ok) + '</b>' : '');
+  $('tr-ok').style.width = (ok / N * 100) + '%';
+  $('tr-no').style.width = ((done - ok) / N * 100) + '%';
+}
+function applyFilter() {
+  let shown = 0;
+  for (let i = 0; i < N; i++) {
+    const el = $('q' + i); if (!el) continue;
+    const locked = isLocked(i), ok = isCorrect(Q[i], curAns(i));
+    const vis = filter === 'all' || (filter === 'open' && !locked) || (filter === 'wrong' && locked && !ok);
+    el.hidden = !vis; if (vis) shown++;
+  }
+  $('empty-note').hidden = shown > 0;
+}
+$('filters').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  filter = b.dataset.f;
+  [...$('filters').children].forEach(x => x.classList.toggle('on', x === b));
+  applyFilter();
+});
+
+/* ---------- отчёт учителю (Google Sheets) ---------- */
+function hwPayload(a) {
+  const items = Q.map((q, i) => {
+    const v = a.ans[i];
+    return { n: i + 1, d: DOM[q.d], s: q.t === 'mc' ? 'Multiple choice' : 'Student-produced response',
+      y: !answered(v) ? '' : (q.t === 'mc' ? LETTERS[v] : String(v)), k: q.t === 'mc' ? LETTERS[q.a] : q.acc[0],
+      ok: isCorrect(q, v) ? 1 : 0, x: SatStore.plain(q.q, 240) };
+  });
+  return {
+    id: SatStore.attemptId(HW_ID, a.id), kind: 'math', test: 'Math Set 7', testId: HW_ID, type: 'HW',
+    score: a.correct + '/' + a.total, correct: a.correct, total: a.total, minutes: null,
+    summary: SatStore.summarize(items), finishedAt: new Date(a.finishedAt).toISOString(),
+    details: { v: 1, items: items, domains: SatStore.domains(items) }
+  };
+}
+
+/* =====================================================================
+   SUBMIT / RESULTS / HISTORY
+   ===================================================================== */
+function showResult(a) {
+  viewing = a;
+  const pct = Math.round(a.correct / a.total * 100);
+  $('res-date').textContent = 'Сдано ' + fmtDate(a.finishedAt);
+  $('res-score').textContent = a.correct + '/' + a.total;
+  $('res-sub').textContent = pct + '% · ' + (pct >= 85 ? 'Отличная работа!' : pct >= 60 ? 'Хорошо — разбери ошибки ниже.' : 'Стоит разобрать ошибки и решить ещё раз.');
+  const s = {}; ORDER.forEach(d => s[d] = { c: 0, n: 0 });
+  Q.forEach((q, i) => { s[q.d].n++; if (isCorrect(q, a.ans[i])) s[q.d].c++; });
+  $('res-domains').innerHTML = ORDER.map(d => '<div class="drow"><div class="dl"><span>' + DOM[d] + '</span><b>' + s[d].c + ' / ' + s[d].n + '</b></div><div class="bar"><i style="width:' + Math.round(s[d].c / s[d].n * 100) + '%"></i></div></div>').join('');
+  $('result-card').hidden = false;
+  SatStore.sendBox($('res-send'), () => hwPayload(a));
+  $('btn-redo').textContent = (st.ans.some(answered) || st.checked.some(Boolean)) ? 'Вернуться к текущей попытке' : 'Решить заново';
+  filter = a.correct < a.total ? 'wrong' : 'all';
+  [...$('filters').children].forEach(x => x.classList.toggle('on', x.dataset.f === filter));
+  renderAll();
+  window.scrollTo(0, 0);
+}
+function backToWork() {
+  viewing = null; $('result-card').hidden = true;
+  filter = 'all'; [...$('filters').children].forEach(x => x.classList.toggle('on', x.dataset.f === 'all'));
+  renderAll(); renderHistory();
+}
+$('btn-submit').addEventListener('click', () => {
+  const open = st.checked.filter(c => !c).length;
+  const msg = (open ? 'Не проверено задач: ' + open + '. Они будут проверены сейчас (без ответа — считается ошибкой).\n\n' : '') + 'Сдать сет?';
+  if (!confirm(msg)) return;
+  const correct = Q.reduce((c, q, i) => c + (isCorrect(q, st.ans[i]) ? 1 : 0), 0);
+  const att = { id: String(Date.now()), finishedAt: Date.now(), ans: st.ans.slice(), correct: correct, total: N, score: correct + '/' + N };
+  SatStore.addAttempt(HW_ID, att);   // also clears saved progress
+  SatStore.report(hwPayload(att));   // результат — учителю
+  st = fresh();
+  renderHistory();
+  showResult(att);
+});
+$('btn-reset').addEventListener('click', () => {
+  if (!confirm('Стереть все ответы этой попытки и начать заново?')) return;
+  st = fresh(); SatStore.clearProgress(HW_ID); renderAll(); window.scrollTo(0, 0);
+});
+$('btn-redo').addEventListener('click', () => { backToWork(); window.scrollTo(0, 0); });
+function renderHistory() {
+  const at = SatStore.getAttempts(HW_ID).slice().reverse();
+  $('history-card').hidden = !at.length;
+  if (!at.length) return;
+  $('history-body').innerHTML = '<table class="hist"><tr><th>Дата</th><th>Результат</th><th></th></tr>' +
+    at.map(a => '<tr><td>' + esc(fmtDate(a.finishedAt)) + '</td><td class="sc">' + a.correct + '/' + a.total + '</td>' +
+      '<td class="go"><button class="btn ghost small" data-open="' + esc(a.id) + '">Смотреть</button></td></tr>').join('') + '</table>';
+  $('history-body').querySelectorAll('[data-open]').forEach(b => b.addEventListener('click', () => {
+    const a = SatStore.getAttempts(HW_ID).find(x => x.id === b.dataset.open);
+    if (a) showResult(a);
+  }));
+}
+
+/* =====================================================================
+   LOGIN + RESTORE
+   ===================================================================== */
+SatStore.requireLogin().then(() => {
+  const p = SatStore.getProgress(HW_ID);
+  if (valid(p)) {
+    st = { v: 1, ans: p.ans, checked: p.checked.map(Boolean) };
+    const n = st.checked.filter(Boolean).length;
+    if (n) toast('Прогресс восстановлен: проверено ' + n + ' из ' + N);
+  } else if (p) SatStore.clearProgress(HW_ID);
+  renderAll();
+  renderHistory();
+});
+</script>
+</body>
+</html>
