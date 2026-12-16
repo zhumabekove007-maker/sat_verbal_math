@@ -5,79 +5,37 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>SAT Prep · Тесты и словарный тренажёр</title>
 <style>
-  :root {
-    --navy: #0C2340; --navy2: #16335E; --gold: #C9A227; --accent: #7A3FE0; --accent2: #0B5FFF;
-    --bg: #F4F5F8; --card-bg: #ffffff; --soft: #F1EFF8; --ink: #1B2430; --muted: #5A6577; --line: #E1E5EC;
-    --head: #0C2340; --accent-ink: #6A2FD0; --primary: #0C2340;
-    --good: #0E9F6E; --bad: #D14343;
-    --good-bg: rgba(14,159,110,0.10); --bad-bg: rgba(209,67,67,0.08); --accent-bg: rgba(122,63,224,0.07);
-    --shadow: 0 1px 2px rgba(12,35,64,0.04), 0 8px 24px rgba(12,35,64,0.06);
-    --card-back: linear-gradient(150deg, #1B3B6B 0%, #0C2340 75%);
-  }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --bg: #0B1220; --card-bg: #141D33; --soft: #1A2440; --ink: #E7ECF5; --muted: #9AA7C0; --line: #26324D;
-      --head: #ffffff; --accent-ink: #B69CF7; --primary: #7A3FE0;
-      --good-bg: rgba(14,159,110,0.18); --bad-bg: rgba(209,67,67,0.18); --accent-bg: rgba(155,110,240,0.14);
-      --shadow: 0 8px 24px rgba(0,0,0,0.25);
-      --card-back: linear-gradient(150deg, #2A3A6E 0%, #121B33 80%);
-    }
-  }
-  :root[data-theme="dark"] {
-    --bg: #0B1220; --card-bg: #141D33; --soft: #1A2440; --ink: #E7ECF5; --muted: #9AA7C0; --line: #26324D;
-    --head: #ffffff; --accent-ink: #B69CF7; --primary: #7A3FE0;
-    --good-bg: rgba(14,159,110,0.18); --bad-bg: rgba(209,67,67,0.18); --accent-bg: rgba(155,110,240,0.14);
-    --shadow: 0 8px 24px rgba(0,0,0,0.25);
-    --card-back: linear-gradient(150deg, #2A3A6E 0%, #121B33 80%);
-  }
+  /* цвета и шрифты — в sat-theme.css */
   * { box-sizing: border-box; }
   [hidden] { display: none !important; }
   html { -webkit-text-size-adjust: 100%; }
   body {
     margin: 0; background: var(--bg); color: var(--ink);
-    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-family: var(--sans);
     padding: calc(24px + env(safe-area-inset-top, 0px)) 16px calc(56px + env(safe-area-inset-bottom, 0px));
     min-height: 100vh;
   }
-  .wrap { width: 100%; max-width: 720px; margin: 0 auto; }
+  .wrap { width: 100%; max-width: 760px; margin: 0 auto; }
+  main:focus { outline: none; }
   button { font-family: inherit; }
 
-  /* ---------- header ---------- */
-  .header { text-align: center; margin-bottom: 4px; }
-  .kicker {
-    display: inline-block; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted);
-    border: 1px solid var(--line); border-radius: 20px; padding: 4px 12px; margin-bottom: 12px;
-  }
-  h1 { font-family: Georgia, serif; font-size: 30px; font-weight: 400; color: var(--head); margin: 0; }
-  .lead { margin: 6px 0 0; font-size: 14px; color: var(--muted); }
-  .mock-links { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 20px; }
-  .mock-link {
-    display: block; text-decoration: none; background: var(--card-bg); border: 1px solid var(--line); border-radius: 14px;
-    padding: 13px 16px; text-align: left; transition: border-color .15s, transform .15s;
-  }
-  .mock-link:last-child:nth-child(odd) { grid-column: 1 / -1; }
-  .mock-link:hover { border-color: var(--accent); transform: translateY(-1px); }
-  .mock-link b { display: block; font-size: 14.5px; color: var(--head); margin-bottom: 2px; }
-  .mock-link span { font-size: 12.5px; color: var(--muted); }
-  @media (max-width: 520px) { .mock-links { grid-template-columns: 1fr; } }
+  h1 { font-size: 30px; color: var(--head); margin: 0; }
+  .lead { margin: 6px 0 0; font-size: 15px; color: var(--muted); }
+  @media (max-width: 520px) { .hero h1 { font-size: 30px; } }
 
   /* ---------- tabs ---------- */
   nav.tabs {
     display: grid; grid-template-columns: repeat(auto-fit, minmax(66px, 1fr)); gap: 4px;
-    background: var(--card-bg); border: 1px solid var(--line); border-radius: 14px; padding: 4px;
-    margin: 22px 0 26px; box-shadow: var(--shadow);
+    background: var(--card-bg); border: 1px solid var(--line); border-radius: 6px; padding: 4px;
+    margin: 16px 0 26px;
   }
   nav.tabs button {
     display: flex; align-items: center; justify-content: center; gap: 6px; white-space: nowrap;
-    font-size: 13px; font-weight: 700; padding: 10px 6px; border: none; border-radius: 10px;
+    font-size: 14px; font-weight: 600; padding: 10px 6px; border: none; border-radius: 4px;
     background: transparent; color: var(--muted); cursor: pointer; transition: background .15s, color .15s;
   }
-  nav.tabs button .d { width: 7px; height: 7px; border-radius: 50%; background: var(--c, var(--muted)); flex: none; }
   nav.tabs button:hover { background: var(--soft); color: var(--head); }
-  nav.tabs button.active { background: var(--primary); color: #fff; }
-  nav.tabs button.active .d { background: #fff; }
-  nav.tabs button.quiz-tab { color: var(--accent-ink); }
-  nav.tabs button.quiz-tab.active { background: var(--accent); color: #fff; }
+  nav.tabs button.active { background: var(--head); color: var(--card-bg); }
   @media (max-width: 600px) {
     nav.tabs { display: flex; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
     nav.tabs::-webkit-scrollbar { display: none; }
@@ -86,18 +44,18 @@
 
   section.view { display: none; animation: fade .25s ease; }
   section.view.active { display: block; }
-  @keyframes fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+  @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
 
-  .set-heading { display: flex; align-items: flex-start; gap: 12px; margin: 4px 0 16px; }
-  .set-heading .dot { width: 12px; height: 12px; border-radius: 50%; background: var(--set, var(--accent)); margin-top: 6px; flex: none; }
-  .set-heading h2 { font-family: Georgia, serif; font-size: 21px; font-weight: 400; color: var(--head); margin: 0; line-height: 1.3; }
+  .set-heading { margin: 4px 0 16px; }
+  .set-heading .dot { display: none; }
+  .set-heading h2 { font-size: 21px; color: var(--head); margin: 0; line-height: 1.3; }
   .set-sub { margin: 3px 0 0; font-size: 13px; color: var(--muted); }
 
   /* ---------- flashcards ---------- */
   .progress-wrap { margin: 10px 0 18px; }
   .progress-track { height: 6px; background: var(--line); border-radius: 6px; overflow: hidden; }
-  .progress-fill { height: 100%; background: var(--set, var(--accent)); border-radius: 6px; transition: width .3s ease; }
-  .progress-label { text-align: center; font-size: 12.5px; color: var(--muted); margin-top: 7px; font-variant-numeric: tabular-nums; }
+  .progress-fill { height: 100%; background: var(--accent); border-radius: 6px; transition: width .3s ease; }
+  .progress-label { text-align: center; font-size: 13px; color: var(--muted); margin-top: 7px; font-variant-numeric: tabular-nums; }
 
   .stage { perspective: 1600px; }
   .card {
@@ -106,103 +64,97 @@
   }
   .card.flipped { transform: rotateY(180deg); }
   .face {
-    position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 20px;
+    position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 8px;
     display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 30px; text-align: center; overflow: hidden;
   }
-  .face.front { background: var(--card-bg); border: 1px solid var(--line); box-shadow: var(--shadow); }
-  .face.front::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 4px; background: var(--set, var(--accent)); }
+  .face.front { background: var(--card-bg); border: 1px solid var(--line-strong); }
   .face.back { background: var(--card-back); color: #fff; transform: rotateY(180deg); }
   .tag-pos {
-    display: inline-block; font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: var(--muted);
-    background: var(--soft); border-radius: 20px; padding: 4px 11px; margin-bottom: 16px;
+    display: inline-block; font-size: 14px; font-style: italic; color: var(--muted); margin-bottom: 14px;
   }
   .tag-set {
-    position: absolute; top: 16px; right: 16px; font-size: 10.5px; font-weight: 800; letter-spacing: .5px;
-    padding: 3px 9px; border-radius: 8px; color: #fff;
+    position: absolute; top: 16px; right: 18px; font-size: 13px; font-weight: 600; color: var(--muted);
   }
-  .word { font-family: Georgia, serif; font-size: 38px; font-weight: 400; color: var(--head); line-height: 1.15; }
-  .hint { margin-top: 18px; font-size: 12.5px; color: var(--muted); }
-  .def-label { font-size: 11px; letter-spacing: 1.6px; text-transform: uppercase; color: var(--gold); margin-bottom: 10px; }
+  .word { font-family: var(--serif); font-size: 40px; font-weight: 600; color: var(--head); line-height: 1.15; }
+  .hint { margin-top: 18px; font-size: 13px; color: var(--muted); }
+  .def-label { font-size: 13px; font-weight: 600; color: #C9D6EA; margin-bottom: 10px; }
   .def { font-size: 18px; line-height: 1.5; margin-bottom: 18px; max-width: 520px; }
   .example { font-size: 14.5px; line-height: 1.55; font-style: italic; color: #D5DFF7; border-top: 1px solid rgba(255,255,255,0.18); padding-top: 14px; max-width: 520px; }
 
   .controls { display: flex; align-items: center; gap: 12px; margin-top: 20px; justify-content: center; }
   button.ctrl {
-    font-size: 14px; font-weight: 700; border-radius: 12px; border: none; padding: 13px 18px; cursor: pointer;
+    font-size: 15px; font-weight: 600; border-radius: 6px; border: none; padding: 13px 18px; cursor: pointer;
     transition: opacity .15s, transform .1s, border-color .15s;
   }
-  button.ctrl:active { transform: scale(0.97); }
-  .btn-nav { background: var(--card-bg); color: var(--head); border: 1px solid var(--line) !important; min-width: 54px; }
-  .btn-nav:hover:not(:disabled) { border-color: var(--set, var(--accent)) !important; }
+  .btn-nav { background: var(--card-bg); color: var(--head); border: 1px solid var(--line-strong) !important; min-width: 54px; }
+  .btn-nav:hover:not(:disabled) { border-color: var(--head) !important; }
   .btn-flip { background: var(--primary); color: #fff; flex: 1; max-width: 220px; }
   .btn-nav:disabled { opacity: .35; cursor: default; }
-  .kbd-hint { text-align: center; font-size: 12px; color: var(--muted); margin-top: 10px; }
+  .kbd-hint { text-align: center; font-size: 13px; color: var(--muted); margin-top: 10px; }
   @media (hover: none) { .kbd-hint, .q-hint { display: none; } }
 
   .dots { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; margin-top: 18px; }
   .dot-i { width: 8px; height: 8px; border-radius: 50%; background: var(--line); cursor: pointer; transition: transform .15s; }
   .dot-i:hover { transform: scale(1.4); }
-  .dot-i.done { background: color-mix(in srgb, var(--set, var(--accent)) 45%, var(--line)); }
-  .dot-i.active { background: var(--set, var(--accent)); transform: scale(1.3); }
+  .dot-i.done { background: var(--line-strong); }
+  .dot-i.active { background: var(--accent); transform: scale(1.3); }
 
   /* ---------- roots ---------- */
   .roots-block { margin-top: 40px; }
-  .roots-title { font-size: 12px; font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase; color: var(--muted); margin: 0 0 12px; }
+  .roots-title { font-family: var(--serif); font-size: 18px; font-weight: 600; color: var(--head); margin: 0 0 12px; }
   .roots-title.sp { margin-top: 28px; }
   .roots-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
   @media (max-width: 600px) { .roots-grid { grid-template-columns: 1fr; } }
-  .root-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; }
+  .root-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 6px; padding: 16px 18px; }
   .root-top { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; margin-bottom: 10px; }
-  .root-name { font-family: Georgia, serif; font-size: 19px; color: var(--rc, var(--accent-ink)); }
+  .root-name { font-family: var(--serif); font-size: 19px; font-weight: 600; color: var(--accent-ink); }
   .root-meaning { font-size: 13px; color: var(--muted); }
   .root-examples { display: flex; flex-direction: column; gap: 6px; }
-  .root-ex { font-size: 13.5px; line-height: 1.45; }
+  .root-ex { font-size: 14px; line-height: 1.45; }
   .root-ex b { color: var(--head); }
-  .root-ex .src-tag { font-size: 10.5px; color: var(--gold); font-weight: 700; margin-left: 6px; white-space: nowrap; }
+  .root-ex .src-tag { font-size: 12px; color: var(--muted); font-weight: 600; margin-left: 6px; white-space: nowrap; }
 
-  .footer-note { margin-top: 30px; font-size: 12px; color: var(--muted); text-align: center; }
+  .footer-note { margin-top: 30px; font-size: 13px; color: var(--muted); text-align: center; }
 
   /* ---------- quiz: choose a set ---------- */
   .scope-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
   @media (max-width: 560px) { .scope-grid { grid-template-columns: 1fr; } }
   .scope-btn {
-    display: flex; align-items: center; gap: 14px; text-align: left; padding: 15px 16px; border-radius: 14px;
-    border: 1px solid var(--line); background: var(--card-bg); color: var(--ink); cursor: pointer; box-shadow: var(--shadow);
-    transition: border-color .15s, transform .15s;
+    display: flex; align-items: center; gap: 14px; text-align: left; padding: 14px 16px; border-radius: 6px;
+    border: 1px solid var(--line-strong); background: var(--card-bg); color: var(--ink); cursor: pointer;
+    transition: border-color .15s;
   }
-  .scope-btn:hover { border-color: var(--c); transform: translateY(-1px); }
+  .scope-btn:hover { border-color: var(--head); }
   .scope-btn.wide { grid-column: 1 / -1; }
   .scope-btn .ic {
-    flex: none; width: 40px; height: 40px; border-radius: 11px; display: flex; align-items: center; justify-content: center;
-    font-family: Georgia, serif; font-size: 18px; color: var(--c); background: color-mix(in srgb, var(--c) 13%, transparent);
+    flex: none; width: 36px; text-align: center;
+    font-family: var(--serif); font-size: 22px; font-weight: 600; color: var(--head);
   }
   .scope-btn b { display: block; font-size: 14.5px; color: var(--head); margin-bottom: 2px; }
-  .scope-btn .sub { display: block; font-size: 12.5px; color: var(--muted); line-height: 1.4; }
+  .scope-btn .sub { display: block; font-size: 13px; color: var(--muted); line-height: 1.4; }
 
   /* ---------- quiz: question ---------- */
   .q-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
-  .q-exit { background: none; border: none; color: var(--muted); font-size: 13px; cursor: pointer; padding: 6px 0; }
+  .q-exit { background: none; border: none; color: var(--accent); text-decoration: underline; text-underline-offset: 2px; font-size: 14px; cursor: pointer; padding: 6px 0; }
   .q-exit:hover { color: var(--head); }
-  .q-pill { font-size: 12.5px; font-weight: 800; color: var(--good); background: var(--good-bg); padding: 5px 11px; border-radius: 20px; font-variant-numeric: tabular-nums; }
-  .q-meta { display: flex; justify-content: space-between; font-size: 12.5px; color: var(--muted); margin-bottom: 7px; font-variant-numeric: tabular-nums; }
+  .q-pill { font-size: 12.5px; font-weight: 800; color: var(--good); background: var(--good-bg); padding: 5px 11px; border-radius: 4px; font-variant-numeric: tabular-nums; }
+  .q-meta { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); margin-bottom: 7px; font-variant-numeric: tabular-nums; }
   .q-track { height: 6px; background: var(--line); border-radius: 6px; overflow: hidden; margin-bottom: 20px; }
   .q-track i { display: block; height: 100%; background: var(--accent); border-radius: 6px; transition: width .35s ease; }
   .q-card {
-    position: relative; overflow: hidden; background: var(--card-bg); border: 1px solid var(--line); border-radius: 20px;
-    padding: 30px 24px 26px; text-align: center; box-shadow: var(--shadow); margin-bottom: 16px;
+    position: relative; overflow: hidden; background: var(--card-bg); border: 1px solid var(--line-strong); border-radius: 8px;
+    padding: 30px 24px 26px; text-align: center; margin-bottom: 16px;
   }
-  .q-card::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 4px; background: var(--c, var(--accent)); }
-  .q-card .lbl { font-size: 11px; letter-spacing: 1.6px; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; }
-  .q-card .w { font-family: Georgia, serif; font-size: 38px; color: var(--head); line-height: 1.15; word-break: break-word; }
-  .q-card .pos { display: inline-block; margin-top: 12px; font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); background: var(--soft); border-radius: 20px; padding: 4px 11px; }
+  .q-card .lbl { font-size: 14px; color: var(--muted); margin-bottom: 12px; }
+  .q-card .w { font-family: var(--serif); font-size: 40px; font-weight: 600; color: var(--head); line-height: 1.15; word-break: break-word; }
+  .q-card .pos { display: inline-block; margin-top: 10px; font-size: 14px; font-style: italic; color: var(--muted); }
   .q-opts { display: grid; gap: 10px; }
   .q-opt {
-    display: flex; align-items: center; gap: 14px; width: 100%; text-align: left; padding: 13px 16px; border-radius: 14px;
-    border: 1.5px solid var(--line); background: var(--card-bg); font-size: 15px; line-height: 1.45; color: var(--ink); cursor: pointer;
+    display: flex; align-items: center; gap: 14px; width: 100%; text-align: left; padding: 13px 16px; border-radius: 6px;
+    border: 1px solid var(--line-strong); background: var(--card-bg); font-size: 15px; line-height: 1.45; color: var(--ink); cursor: pointer;
     transition: border-color .15s, background .15s, opacity .25s, transform .1s;
   }
   .q-opt:hover:not(:disabled) { border-color: var(--accent); background: var(--accent-bg); }
-  .q-opt:active:not(:disabled) { transform: scale(0.99); }
   .q-opt:disabled { cursor: default; }
   .q-key {
     flex: none; width: 30px; height: 30px; border-radius: 50%; border: 1.5px solid var(--line);
@@ -216,7 +168,7 @@
   .q-opt.wrong .q-key { background: var(--bad); border-color: var(--bad); color: #fff; }
   .q-opt.dim { opacity: .45; }
   .q-feedback {
-    margin-top: 14px; border-radius: 14px; padding: 13px 16px; font-size: 14px; line-height: 1.55;
+    margin-top: 14px; border-radius: 6px; padding: 13px 16px; font-size: 14px; line-height: 1.55;
     background: var(--soft); border-left: 4px solid var(--good); animation: fade .25s ease;
   }
   .q-feedback.no { border-left-color: var(--bad); }
@@ -224,10 +176,10 @@
   .q-feedback.no b { color: var(--bad); }
   .q-feedback .ex { font-style: italic; color: var(--muted); margin-top: 4px; }
   .q-footer { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 18px; }
-  .q-hint { font-size: 12px; color: var(--muted); }
+  .q-hint { font-size: 13px; color: var(--muted); }
 
   .btn-primary, .btn-secondary {
-    border-radius: 12px; padding: 13px 22px; font-size: 14.5px; font-weight: 700; cursor: pointer; transition: opacity .15s, transform .1s;
+    border-radius: 6px; padding: 13px 22px; font-size: 15px; font-weight: 600; cursor: pointer; transition: opacity .15s;
   }
   .btn-primary { background: var(--primary); color: #fff; border: none; }
   .btn-secondary { background: var(--card-bg); color: var(--head); border: 1px solid var(--line); }
@@ -242,78 +194,108 @@
     background: conic-gradient(var(--rc, var(--good)) calc(var(--p, 0) * 1%), var(--line) 0);
   }
   .ring > div { width: 124px; height: 124px; border-radius: 50%; background: var(--bg); display: flex; flex-direction: column; align-items: center; justify-content: center; }
-  .ring b { font-family: Georgia, serif; font-size: 34px; font-weight: 400; color: var(--head); line-height: 1.1; }
+  .ring b { font-family: var(--serif); font-size: 34px; font-weight: 600; color: var(--head); line-height: 1.1; }
   .ring span { font-size: 12.5px; color: var(--muted); }
-  .result-title { font-family: Georgia, serif; font-size: 23px; color: var(--head); }
+  .result-title { font-family: var(--serif); font-size: 24px; font-weight: 600; color: var(--head); }
   .result-sub { font-size: 14px; color: var(--muted); margin-top: 4px; }
-  .miss-head { font-size: 12px; font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase; color: var(--muted); margin: 6px 0 12px; }
+  .miss-head { font-family: var(--serif); font-size: 18px; font-weight: 600; color: var(--head); margin: 6px 0 12px; }
   .miss-item {
-    background: var(--card-bg); border: 1px solid var(--line); border-left: 4px solid var(--bad);
-    border-radius: 12px; padding: 13px 16px; margin-bottom: 10px;
+    background: var(--card-bg); border: 1px solid var(--line); border-left: 3px solid var(--bad);
+    border-radius: 6px; padding: 13px 16px; margin-bottom: 10px;
   }
-  .miss-item .mw { font-family: Georgia, serif; font-size: 19px; color: var(--head); }
-  .miss-item .mp { font-size: 11px; letter-spacing: .8px; text-transform: uppercase; color: var(--muted); margin-left: 8px; }
+  .miss-item .mw { font-family: var(--serif); font-size: 19px; font-weight: 600; color: var(--head); }
+  .miss-item .mp { font-size: 13px; font-style: italic; color: var(--muted); margin-left: 8px; }
   .miss-item .md { font-size: 14px; margin-top: 4px; line-height: 1.5; }
   .miss-item .me { font-size: 13px; font-style: italic; color: var(--muted); margin-top: 6px; line-height: 1.5; }
-  .all-good { background: var(--good-bg); border-radius: 12px; padding: 14px 16px; text-align: center; font-size: 14.5px; }
+  .all-good { background: var(--good-bg); border-radius: 6px; padding: 14px 16px; text-align: center; font-size: 14.5px; }
   .result-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 22px; }
-  /* ---------- hero + practice hub (Bluebook style) ---------- */
-  .hero { text-align: left; padding: 8px 0 4px; }
-  .hero-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
-  .hero h1 { font-size: 34px; line-height: 1.1; }
-  .hero .lead { margin-top: 8px; font-size: 15px; }
-  .pgroup { margin-top: 22px; }
-  .ptitle { display: flex; align-items: center; gap: 8px; font-size: 13px !important; font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase; color: var(--muted) !important; margin: 0 0 10px; }
-  .ptitle i { width: 10px; height: 10px; border-radius: 3px; background: var(--c); }
-  .mock-links { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; margin: 0; }
-  .mock-link { position: relative; display: flex; flex-direction: column; gap: 3px; text-decoration: none; background: var(--card-bg); border: 1px solid var(--line); border-radius: 14px;
-    padding: 15px 16px 14px; transition: border-color .15s, transform .15s, box-shadow .15s; box-shadow: var(--shadow); overflow: hidden; }
-  .mock-link::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--c, var(--accent)); }
-  .mock-link:last-child:nth-child(odd) { grid-column: auto; }
-  .mock-link:hover { border-color: var(--c, var(--accent)); transform: translateY(-2px); }
-  .mock-link b { display: block; font-size: 15px; color: var(--head); margin: 0; }
-  .mock-link .sub { font-size: 12.5px; color: var(--muted); }
-  .mock-link .st { margin-top: 6px; font-size: 12px; font-weight: 700; color: var(--muted); }
+  /* ---------- шапка и список тестов ---------- */
+  .hero { text-align: left; padding: 0 0 8px; border-bottom: 1px solid var(--line); }
+  .hero-top { display: flex; justify-content: space-between; align-items: center; gap: 10px 18px; flex-wrap: wrap; margin-bottom: 22px; font-size: 14px; }
+  .site-name { font-weight: 600; color: var(--muted); }
+  .hero-nav { display: inline-flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .hero-nav > a { font-weight: 600; color: var(--accent); }
+  .hero h1 { font-size: 38px; line-height: 1.1; margin: 0; }
+  .hero .lead { margin: 10px 0 18px; font-size: 16px; line-height: 1.55; max-width: 60ch; color: var(--ink); }
+  .pgroup { margin-top: 36px; }
+  .ptitle { font-size: 22px !important; margin: 0 0 6px; }
+  .pdesc { margin: 0 0 12px; font-size: 15px; color: var(--muted); max-width: 66ch; }
+  .mock-links { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px; margin: 12px 0 0; }
+  .mock-link { display: flex; flex-direction: column; gap: 3px; text-decoration: none; background: var(--card-bg); border: 1px solid var(--line); border-radius: 6px;
+    padding: 13px 15px; transition: border-color .15s; }
+  .mock-link:hover { border-color: var(--head); }
+  .mock-link:hover b { text-decoration: underline; text-underline-offset: 2px; }
+  .mock-link b { display: block; font-size: 15.5px; font-weight: 600; color: var(--head); margin: 0; }
+  .mock-link .sub { font-size: 13.5px; color: var(--muted); }
+  .mock-link .st { margin-top: 6px; font-size: 13px; font-weight: 600; color: var(--muted); }
   .mock-link .st.go { color: var(--gold); } .mock-link .st.done { color: var(--good); }
-  .mock-link .new { position: absolute; right: 10px; top: 10px; font-size: 10px; font-weight: 800; letter-spacing: .6px; color: #fff; background: var(--c, var(--accent)); border-radius: 6px; padding: 2px 6px; }
-  .section-h { display: flex; align-items: center; gap: 10px; margin: 36px 0 0; font-size: 22px; }
-  .section-h small { font-size: 13px; font-weight: 500; color: var(--muted); letter-spacing: 0; }
+  .section-h { margin: 48px 0 0; font-size: 26px; padding-top: 24px; border-top: 1px solid var(--line); }
+  .section-h small { display: block; margin-top: 4px; font-family: var(--sans); font-size: 14px; font-weight: 400; color: var(--muted); letter-spacing: 0; }
   #quiz-send { margin-top: 16px; }
 </style>
 <link rel="stylesheet" href="sat-theme.css">
 </head>
 <body>
+<a class="skip-link" href="#main">Перейти к тестам</a>
 <div class="wrap">
 
   <header class="hero">
-    <div class="hero-top"><span class="kicker" style="margin:0">Digital SAT · Подготовка</span><span style="display:inline-flex;align-items:center;gap:14px;flex-wrap:wrap"><a href="progress.html" style="font-size:13px;font-weight:700;color:var(--accent);text-decoration:none">📈 Мой прогресс</a><span data-userbar></span></span></div>
+    <div class="hero-top"><span class="site-name">Digital SAT · Подготовка</span><nav class="hero-nav" aria-label="Мой аккаунт"><a href="progress.html">Мой прогресс</a><span data-userbar></span></nav></div>
     <h1>Готовимся к SAT</h1>
     <p class="lead">Полные тесты в интерфейсе Bluebook, домашки по математике и словарный тренажёр. Результаты сохраняются под твоим именем и уходят учителю.</p>
   </header>
+  <main id="main" tabindex="-1">
 
-  <section class="pgroup" style="--c:#2C6DEB">
-    <h2 class="ptitle"><i></i>Reading &amp; Writing</h2>
+  <section class="pgroup">
+    <h2 class="ptitle">CollegeBoard Practice</h2>
+    <p class="pdesc">Официальные практические тесты College Board: вопросы, графики и разборы из оригинальных PDF. Каждый тест — два раздела: Reading &amp; Writing и Math.</p>
     <div class="mock-links">
-      <a class="mock-link" href="sat-verbal-mock-test.html"><b>Verbal Mock 1</b><span class="sub">Полный тест · 2 × 33 вопроса</span><span class="st" data-status="mock1"></span></a>
-      <a class="mock-link" href="sat-verbal-mock-test-2.html"><b>Verbal Mock 2</b><span class="sub">Полный тест · 2 × 33 вопроса</span><span class="st" data-status="mock2"></span></a>
-      <a class="mock-link" href="sat-grammar-test.html"><b>Grammar Test 1</b><span class="sub">60 вопросов · пунктуация и грамматика</span><span class="st" data-status="grammar1"></span></a>
-      <a class="mock-link" href="sat-grammar-test-2.html"><span class="new">NEW</span><b>Grammar Test 2</b><span class="sub">66 вопросов · уровень Hard</span><span class="st" data-status="grammar2"></span></a>
+      <a class="mock-link" href="sat-verbal-mock-test.html"><b>Verbal Mock 1</b><span class="sub">Reading &amp; Writing · 2 × 33</span><span class="st" data-status="mock1"></span></a>
+      <a class="mock-link" href="sat-math-mock-test-1.html"><b>Practice Test 4 · Math</b><span class="sub">бывший Math Mock 1 · 2 × 27 · Desmos</span><span class="st" data-status="math1"></span></a>
+      <a class="mock-link" href="sat-cb-test-5-rw.html"><b>Practice Test 5 · Reading &amp; Writing</b><span class="sub">2 × 33 вопроса · разборы College Board</span><span class="st" data-status="cb5rw"></span></a>
+      <a class="mock-link" href="sat-cb-test-5-math.html"><b>Practice Test 5 · Math</b><span class="sub">2 × 27 · Desmos · разборы College Board</span><span class="st" data-status="cb5math"></span></a>
+      <a class="mock-link" href="sat-cb-test-6-rw.html"><b>Practice Test 6 · Reading &amp; Writing</b><span class="sub">2 × 33 вопроса · разборы College Board</span><span class="st" data-status="cb6rw"></span></a>
+      <a class="mock-link" href="sat-cb-test-6-math.html"><b>Practice Test 6 · Math</b><span class="sub">2 × 27 · Desmos · разборы College Board</span><span class="st" data-status="cb6math"></span></a>
+      <a class="mock-link" href="sat-cb-test-7-rw.html"><b>Practice Test 7 · Reading &amp; Writing</b><span class="sub">2 × 33 вопроса · разборы College Board</span><span class="st" data-status="cb7rw"></span></a>
+      <a class="mock-link" href="sat-cb-test-7-math.html"><b>Practice Test 7 · Math</b><span class="sub">2 × 27 · Desmos · разборы College Board</span><span class="st" data-status="cb7math"></span></a>
+      <a class="mock-link" href="sat-verbal-mock-test-2.html"><b>Verbal Mock 2</b><span class="sub">те же вопросы, что Practice Test 7 · R&amp;W</span><span class="st" data-status="mock2"></span></a>
+      <a class="mock-link" href="sat-cb-test-8-rw.html"><b>Practice Test 8 · Reading &amp; Writing</b><span class="sub">2 × 33 вопроса · разборы College Board</span><span class="st" data-status="cb8rw"></span></a>
+      <a class="mock-link" href="sat-cb-test-8-math.html"><b>Practice Test 8 · Math</b><span class="sub">2 × 27 · Desmos · разборы College Board</span><span class="st" data-status="cb8math"></span></a>
+      <a class="mock-link" href="sat-cb-test-9-rw.html"><b>Practice Test 9 · Reading &amp; Writing</b><span class="sub">2 × 33 вопроса · разборы College Board</span><span class="st" data-status="cb9rw"></span></a>
+      <a class="mock-link" href="sat-cb-test-9-math.html"><b>Practice Test 9 · Math</b><span class="sub">2 × 27 · Desmos · разборы College Board</span><span class="st" data-status="cb9math"></span></a>
+      <a class="mock-link" href="sat-cb-test-10-rw.html"><b>Practice Test 10 · Reading &amp; Writing</b><span class="sub">2 × 33 вопроса · разборы College Board</span><span class="st" data-status="cb10rw"></span></a>
+      <a class="mock-link" href="sat-cb-test-10-math.html"><b>Practice Test 10 · Math</b><span class="sub">2 × 27 · Desmos · разборы College Board</span><span class="st" data-status="cb10math"></span></a>
     </div>
   </section>
-  <section class="pgroup" style="--c:#1F9D74">
-    <h2 class="ptitle"><i></i>Math</h2>
+  <section class="pgroup">
+    <h2 class="ptitle">Reading &amp; Writing</h2>
     <div class="mock-links">
-      <a class="mock-link" href="sat-math-mock-test-1.html"><b>Math Mock 1</b><span class="sub">Полный тест · 2 × 27 · Desmos</span><span class="st" data-status="math1"></span></a>
+      <a class="mock-link" href="sat-grammar-test.html"><b>Grammar Test 1</b><span class="sub">60 вопросов · пунктуация и грамматика</span><span class="st" data-status="grammar1"></span></a>
+      <a class="mock-link" href="sat-grammar-test-2.html"><b>Grammar Test 2</b><span class="sub">66 вопросов · уровень Hard</span><span class="st" data-status="grammar2"></span></a>
+    </div>
+  </section>
+  <section class="pgroup">
+    <h2 class="ptitle">Math</h2>
+    <div class="mock-links">
       <a class="mock-link" href="sat-math-hw-1.html"><b>Math HW 1</b><span class="sub">20 задач с разбором</span><span class="st" data-status="hw1"></span></a>
       <a class="mock-link" href="sat-math-hw-2.html"><b>Math HW 2</b><span class="sub">20 задач на Desmos</span><span class="st" data-status="hw2"></span></a>
       <a class="mock-link" href="sat-math-hw-3.html"><b>Math HW 3</b><span class="sub">Геометрия · 16 задач</span><span class="st" data-status="hw3"></span></a>
     </div>
   </section>
 
-  <section class="pgroup" style="--c:#2C6DEB">
-    <h2 class="ptitle"><i></i>Reading &amp; Writing · Mock-тесты по 30 вопросов</h2>
+  <section class="pgroup">
+    <h2 class="ptitle">Desmos Sets</h2>
     <div class="mock-links">
-      <a class="mock-link" href="sat-verbal-mock-test-3.html"><span class="new">NEW</span><b>Verbal Mock 3</b><span class="sub">2 × 15 вопросов · все разделы</span><span class="st" data-status="mock3"></span></a>
+      <a class="mock-link" href="sat-math-desmos-1.html"><b>Desmos Set 1</b><span class="sub">20 задач на Desmos</span><span class="st" data-status="dset1"></span></a>
+      <a class="mock-link" href="sat-math-desmos-2.html"><b>Desmos Set 2</b><span class="sub">20 задач на Desmos</span><span class="st" data-status="dset2"></span></a>
+      <a class="mock-link" href="sat-math-desmos-3.html"><b>Desmos Set 3</b><span class="sub">20 задач на Desmos</span><span class="st" data-status="dset3"></span></a>
+    </div>
+  </section>
+
+  <section class="pgroup">
+    <h2 class="ptitle">Reading &amp; Writing · Mock-тесты по 30 вопросов</h2>
+    <div class="mock-links">
+      <a class="mock-link" href="sat-verbal-mock-test-3.html"><b>Verbal Mock 3</b><span class="sub">2 × 15 вопросов · все разделы</span><span class="st" data-status="mock3"></span></a>
       <a class="mock-link" href="sat-verbal-mock-test-4.html"><b>Verbal Mock 4</b><span class="sub">2 × 15 вопросов · все разделы</span><span class="st" data-status="mock4"></span></a>
       <a class="mock-link" href="sat-verbal-mock-test-5.html"><b>Verbal Mock 5</b><span class="sub">2 × 15 вопросов · все разделы</span><span class="st" data-status="mock5"></span></a>
       <a class="mock-link" href="sat-verbal-mock-test-6.html"><b>Verbal Mock 6</b><span class="sub">2 × 15 вопросов · все разделы</span><span class="st" data-status="mock6"></span></a>
@@ -325,10 +307,10 @@
       <a class="mock-link" href="sat-verbal-mock-test-12.html"><b>Verbal Mock 12</b><span class="sub">2 × 15 вопросов · все разделы</span><span class="st" data-status="mock12"></span></a>
     </div>
   </section>
-  <section class="pgroup" style="--c:#1F9D74">
-    <h2 class="ptitle"><i></i>Math · Тренировочные сеты по 30 задач</h2>
+  <section class="pgroup">
+    <h2 class="ptitle">Math · Тренировочные сеты по 30 задач</h2>
     <div class="mock-links">
-      <a class="mock-link" href="sat-math-set-1.html"><span class="new">NEW</span><b>Math Set 1</b><span class="sub">30 задач · 4 раздела</span><span class="st" data-status="mset1"></span></a>
+      <a class="mock-link" href="sat-math-set-1.html"><b>Math Set 1</b><span class="sub">30 задач · 4 раздела</span><span class="st" data-status="mset1"></span></a>
       <a class="mock-link" href="sat-math-set-2.html"><b>Math Set 2</b><span class="sub">30 задач · 4 раздела</span><span class="st" data-status="mset2"></span></a>
       <a class="mock-link" href="sat-math-set-3.html"><b>Math Set 3</b><span class="sub">30 задач · 4 раздела</span><span class="st" data-status="mset3"></span></a>
       <a class="mock-link" href="sat-math-set-4.html"><b>Math Set 4</b><span class="sub">30 задач · 4 раздела</span><span class="st" data-status="mset4"></span></a>
@@ -342,14 +324,14 @@
   </section>
   <h2 class="section-h">Словарный тренажёр <small id="lead"></small></h2>
 
-  <nav class="tabs" id="tabs"></nav>
+  <nav class="tabs" id="tabs" aria-label="Сеты слов"></nav>
 
   <div id="views"></div>
 
   <!-- QUIZ VIEW -->
   <section class="view" id="view-quiz">
     <div id="quiz-scope-screen">
-      <div class="set-heading" style="--set: var(--bad)"><div class="dot"></div><div>
+      <div class="set-heading"><div>
         <h2>Тест на знание слов</h2>
         <p class="set-sub">На каждое слово — 4 варианта значения. В конце можно отдельно прогнать слова, в которых ошибся.</p>
       </div></div>
@@ -369,7 +351,7 @@
         <div class="pos" id="quiz-pos"></div>
       </div>
       <div class="q-opts" id="quiz-options"></div>
-      <div id="quiz-feedback"></div>
+      <div id="quiz-feedback" aria-live="polite"></div>
       <div class="q-footer">
         <span class="q-hint">Клавиши 1–4 или A–D — выбор, Enter — дальше</span>
         <button class="btn-primary" id="quiz-next" disabled>Далее →</button>
@@ -392,6 +374,7 @@
     </div>
   </section>
 
+  </main>
   <div class="footer-note">Нажимай на карточку, чтобы увидеть перевод и пример. Проверяй себя тестом после нескольких проходов — результат теста тоже уйдёт учителю.</div>
 
 </div>
@@ -993,16 +976,16 @@
      SETS — чтобы добавить новый сет, допиши слова/корни выше и строку сюда
      ===================================================================== */
   const SETS = [
-    { id: 'set1', name: 'Сет 1 · Урок 8', title: 'Words in Context — контекстные подсказки', color: '#7A3FE0', words: set1Words, roots: roots1 },
-    { id: 'set2', name: 'Сет 2 · Урок 9', title: 'Words in Context — многозначные слова и тон', color: '#0B5FFF', words: set2Words, roots: roots2 },
-    { id: 'set3', name: 'Сет 3', title: 'Words in Context — слова из текста', color: '#0E9F6E', words: set3Words, roots: roots3 },
-    { id: 'set4', name: 'Сет 4', title: 'Аргументы и доказательства', color: '#C9A227', words: set4Words, roots: roots4 },
-    { id: 'set5', name: 'Сет 5', title: 'Тон, характер и описание', color: '#D9480F', words: set5Words, roots: roots5 },
-    { id: 'set6', name: 'Сет 6', title: 'Позиция и отношение автора', color: '#0891B2', words: set6Words, roots: roots6 },
-    { id: 'set7', name: 'Сет 7', title: 'Наука, данные и процессы', color: '#DB2777', words: set7Words, roots: roots7 },
-    { id: 'set8', name: 'Сет 8', title: 'История, общество и власть', color: '#4F46E5', words: set8Words, roots: roots8 },
-    { id: 'set9', name: 'Сет 9', title: 'Литература: настроение и характер', color: '#B45309', words: set9Words, roots: roots9 },
-    { id: 'set10', name: 'Сет 10', title: 'Слова-двойники: что легко перепутать', color: '#0F766E', words: set10Words, roots: roots10 }
+    { id: 'set1', name: 'Сет 1 · Урок 8', title: 'Words in Context — контекстные подсказки', color: 'var(--accent)', words: set1Words, roots: roots1 },
+    { id: 'set2', name: 'Сет 2 · Урок 9', title: 'Words in Context — многозначные слова и тон', color: 'var(--accent)', words: set2Words, roots: roots2 },
+    { id: 'set3', name: 'Сет 3', title: 'Words in Context — слова из текста', color: 'var(--accent)', words: set3Words, roots: roots3 },
+    { id: 'set4', name: 'Сет 4', title: 'Аргументы и доказательства', color: 'var(--accent)', words: set4Words, roots: roots4 },
+    { id: 'set5', name: 'Сет 5', title: 'Тон, характер и описание', color: 'var(--accent)', words: set5Words, roots: roots5 },
+    { id: 'set6', name: 'Сет 6', title: 'Позиция и отношение автора', color: 'var(--accent)', words: set6Words, roots: roots6 },
+    { id: 'set7', name: 'Сет 7', title: 'Наука, данные и процессы', color: 'var(--accent)', words: set7Words, roots: roots7 },
+    { id: 'set8', name: 'Сет 8', title: 'История, общество и власть', color: 'var(--accent)', words: set8Words, roots: roots8 },
+    { id: 'set9', name: 'Сет 9', title: 'Литература: настроение и характер', color: 'var(--accent)', words: set9Words, roots: roots9 },
+    { id: 'set10', name: 'Сет 10', title: 'Слова-двойники: что легко перепутать', color: 'var(--accent)', words: set10Words, roots: roots10 }
   ];
   SETS.forEach((s, i) => { s.no = i + 1; s.words.forEach(w => { w.setNo = s.no; w.color = s.color; }); });
   const allWords = SETS.reduce((a, s) => a.concat(s.words), []);
@@ -1025,10 +1008,10 @@
 
   /* ---------- tabs + views ---------- */
   $('tabs').innerHTML = SETS.map(s =>
-    '<button data-tab="' + s.id + '" style="--c:' + s.color + '" title="' + esc(s.name + ' · ' + s.title) + '"><i class="d"></i>Сет ' + s.no + '</button>'
+    '<button type="button" data-tab="' + s.id + '" aria-pressed="false" title="' + esc(s.name + ' · ' + s.title) + '">Сет ' + s.no + '</button>'
   ).join('') +
-    '<button data-tab="all" style="--c:var(--head)"><i class="d"></i>Все</button>' +
-    '<button data-tab="quiz" class="quiz-tab">Тест</button>';
+    '<button type="button" data-tab="all" aria-pressed="false">Все</button>' +
+    '<button type="button" data-tab="quiz" aria-pressed="false" class="quiz-tab">Тест</button>';
 
   function rootsHTML(roots, color) {
     return '<div class="roots-grid">' + roots.map(r =>
@@ -1046,7 +1029,7 @@
       '<button class="ctrl btn-flip" data-act="flip">Перевернуть</button>' +
       '<button class="ctrl btn-nav" data-act="next" aria-label="Следующее слово">→</button></div>' +
       '<div class="kbd-hint">← → — листать, пробел — перевернуть</div>' +
-      '<div class="dots"></div>' +
+      '<div class="dots" aria-hidden="true"></div>' +
       '<div class="roots-block">' + roots + '</div></section>';
   }
   $('views').innerHTML = SETS.map(s =>
@@ -1076,7 +1059,7 @@
       const w = words[index];
       q('.tag-pos').textContent = w.pos; q('.word').textContent = w.word;
       q('.def').textContent = w.def; q('.example').textContent = w.example;
-      if (showSetTag) { const t = q('.tag-set'); t.textContent = 'СЕТ ' + w.setNo; t.style.background = w.color; q('.face.front').style.setProperty('--set', w.color); }
+      if (showSetTag) { const t = q('.tag-set'); t.textContent = 'Сет ' + w.setNo; }
       card.classList.toggle('flipped', flipped);
       pf.style.width = ((index + 1) / words.length * 100) + '%';
       pl.textContent = (index + 1) + ' / ' + words.length;
@@ -1104,7 +1087,7 @@
   function openTab(id) {
     if (!$('view-' + id)) id = 'set1';
     activeTab = id;
-    document.querySelectorAll('nav.tabs button').forEach(b => b.classList.toggle('active', b.dataset.tab === id));
+    document.querySelectorAll('nav.tabs button').forEach(b => { const on = b.dataset.tab === id; b.classList.toggle('active', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
     document.querySelectorAll('section.view').forEach(v => v.classList.toggle('active', v.id === 'view-' + id));
     const btn = document.querySelector('nav.tabs button[data-tab="' + id + '"]');
     if (btn && btn.scrollIntoView) btn.scrollIntoView({ block: 'nearest', inline: 'nearest' });
@@ -1120,10 +1103,10 @@
   const quiz = { scope: 'all', pool: [], queue: [], idx: 0, score: 0, misses: [], answered: false, opts: [], correct: -1, retry: false, log: [] };
 
   $('scope-grid').innerHTML = SETS.map(s =>
-    '<button class="scope-btn" data-scope="' + s.id + '" style="--c:' + s.color + '"><span class="ic">' + s.no + '</span><span>' +
+    '<button type="button" class="scope-btn" data-scope="' + s.id + '"><span class="ic" aria-hidden="true">' + s.no + '</span><span>' +
     '<b>' + s.name + '</b><span class="sub">' + s.title + ' · ' + s.words.length + ' ' + plural(s.words.length, 'вопрос', 'вопроса', 'вопросов') + '</span></span></button>'
   ).join('') +
-    '<button class="scope-btn wide" data-scope="all" style="--c:var(--accent)"><span class="ic">∑</span><span><b>Все сеты</b>' +
+    '<button type="button" class="scope-btn wide" data-scope="all"><span class="ic" aria-hidden="true">∑</span><span><b>Все сеты</b>' +
     '<span class="sub">' + allWords.length + ' ' + plural(allWords.length, 'вопрос', 'вопроса', 'вопросов') + ' вперемешку из всех сетов</span></span></button>';
   $('scope-grid').addEventListener('click', e => { const b = e.target.closest('[data-scope]'); if (b) startQuiz(b.dataset.scope); });
 
@@ -1152,7 +1135,6 @@
     $('pf-quiz').style.width = (quiz.idx / total * 100) + '%';
     $('pl-quiz').textContent = (quiz.idx + 1) + ' / ' + total;
     $('quiz-score').textContent = '✓ ' + quiz.score;
-    $('quiz-card').style.setProperty('--c', w.color);
     $('quiz-word').textContent = w.word;
     $('quiz-pos').textContent = w.pos;
     const distract = shuffle(quiz.pool.filter(x => x.def !== w.def)).slice(0, 3).map(x => x.def);
@@ -1212,10 +1194,10 @@
     $('result-sub').textContent = scopeName() + ' · ' + (pct >= 80 ? 'Можно переходить к следующему сету.' : pct >= 50 ? 'Пара слов ещё требует повторения.' : 'Стоит повторить карточки ещё раз.');
     const mw = $('result-misses');
     if (!quiz.misses.length) {
-      mw.innerHTML = '<div class="all-good">Все ответы верные — ни одной ошибки 🎉</div>';
+      mw.innerHTML = '<div class="all-good">Все ответы верные — ни одной ошибки.</div>';
     } else {
       mw.innerHTML = '<div class="miss-head">Повтори эти слова · ' + quiz.misses.length + '</div>' + quiz.misses.map(w =>
-        '<div class="miss-item" style="border-left-color:' + w.color + '"><span class="mw">' + esc(w.word) + '</span><span class="mp">' + esc(w.pos) + ' · сет ' + w.setNo + '</span>' +
+        '<div class="miss-item"><span class="mw">' + esc(w.word) + '</span><span class="mp">' + esc(w.pos) + ' · сет ' + w.setNo + '</span>' +
         '<div class="md">' + esc(w.def) + '</div><div class="me">' + esc(w.example) + '</div></div>').join('');
     }
     const rm = $('quiz-retry-miss');
@@ -1244,6 +1226,8 @@
   /* ---------- keyboard ---------- */
   document.addEventListener('keydown', e => {
     if (e.metaKey || e.ctrlKey || e.altKey) return;
+    const tg = e.target;
+    if (tg && (/^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName) || tg.isContentEditable)) return;  // не мешаем вводу текста
     if (e.target && e.target.tagName === 'BUTTON' && (e.key === ' ' || e.key === 'Enter')) return;  // обычный клик по кнопке
     if (activeTab === 'quiz') {
       if ($('quiz-run-screen').hidden) return;
@@ -1267,7 +1251,7 @@
       let p = null, at = [];
       try { p = SatStore.getProgress(id); at = SatStore.getAttempts(id); } catch (e) {}
       el.className = 'st';
-      if (p) { el.textContent = '● Не закончен — продолжить'; el.classList.add('go'); }
+      if (p) { el.textContent = 'Не закончен — продолжить'; el.classList.add('go'); }
       else if (at.length) {
         const a = at[at.length - 1];
         const GQ = { grammar1: 60, grammar2: 66 };

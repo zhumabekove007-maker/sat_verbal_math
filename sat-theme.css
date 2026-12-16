@@ -1,78 +1,175 @@
 /* =====================================================================
-   sat-theme.css — общий стиль сайта в духе Bluebook.
+   sat-theme.css — общий стиль сайта.
    Подключается ПОСЛЕДНИМ на каждой странице и переопределяет цвета, шрифты и кнопки.
+
+   Принципы (декабрь 2026):
+   - «бумага и чернила»: тёплый светлый фон, почти чёрный текст, ОДИН акцентный цвет (синие чернила);
+     зелёный и красный — только для «верно / неверно», тёмно-жёлтый — только для «не закончен»;
+   - без градиентов, теней, «стекла», цветных полосок и декоративных точек;
+   - без эмодзи в интерфейсе; скругления небольшие (6px), кнопки — не «таблетки»;
+   - доступность: контраст текста не ниже WCAG AA (4.5:1), заметный фокус с клавиатуры,
+     уважение к prefers-reduced-motion, читаемый размер шрифта.
    ===================================================================== */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap');
 
 :root {
-  --sans: 'Inter', -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   --serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
-  --bb-blue: #324DC7; --bb-blue-bg: rgba(50,77,199,0.08);
-  --navy: #1E1E1E; --accent: #324DC7; --accent2: #324DC7; --gold: #E1A200;
-  --bg: #F4F6FB; --card-bg: #ffffff; --ink: #1E1E1E; --muted: #5D6678; --line: #DFE3EC; --head: #0F172A;
-  --good: #0E9F6E; --bad: #C13145; --sel-bg: rgba(50,77,199,0.10);
-  --primary: #324DC7; --accent-ink: #324DC7; --soft: #EEF1F8; --accent-bg: rgba(50,77,199,0.07);
-  --shadow: 0 1px 2px rgba(15,23,42,0.04), 0 6px 20px rgba(15,23,42,0.06);
-  --card-back: linear-gradient(150deg, #3A57D6 0%, #1E2F86 80%);
-  --dash: repeating-linear-gradient(90deg, #1E1E1E 0 26px, transparent 26px 32px, #2C6DEB 32px 58px, transparent 58px 64px, #E1A200 64px 90px, transparent 90px 96px, #1F9D74 96px 122px, transparent 122px 128px);
+
+  /* бумага и чернила */
+  --bg: #F7F6F2; --card-bg: #FFFFFF; --soft: #EFEDE7;
+  --ink: #1A1A1A; --head: #111111; --muted: #565656; --line: #D6D3CB; --line-strong: #8A877F;
+
+  /* один акцент — синие чернила (контраст с белым ≈ 8:1) */
+  --accent: #1F4E8C; --accent2: #1F4E8C; --accent-ink: #1F4E8C; --bb-blue: #1F4E8C;
+  --primary: #1F4E8C; --navy: #1F4E8C; --on-primary: #FFFFFF;
+  --accent-bg: #E9EFF7; --sel-bg: #E3EBF6; --bb-blue-bg: #E9EFF7;
+  --focus: #1F4E8C;
+
+  /* состояния */
+  --good: #1E7543; --good-bg: #E6F2EA;
+  --bad: #B3261E;  --bad-bg: #F8E7E5;
+  --gold: #855300;  /* «не закончен», пометки в разборах — тёмно-жёлтый, контраст ≈ 6:1 */
+
+  --shadow: none;
+  --card-back: #1F3B63;
+  --dash: none;
+  --radius: 6px;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bb-blue: #7C93F5; --bb-blue-bg: rgba(124,147,245,0.16);
-    --navy: #E8ECF4; --accent: #7C93F5; --accent2: #8FA3F7;
-    --bg: #0E1424; --card-bg: #161E33; --ink: #E8ECF4; --muted: #9AA6BF; --line: #2A3550; --head: #ffffff;
-    --sel-bg: rgba(124,147,245,0.18); --primary: #5D78F0; --accent-ink: #A9B8FA; --soft: #1C2540; --accent-bg: rgba(124,147,245,0.12);
-    --shadow: 0 8px 24px rgba(0,0,0,0.28); --card-back: linear-gradient(150deg, #34479A 0%, #151D38 80%);
-    --dash: repeating-linear-gradient(90deg, #E8ECF4 0 26px, transparent 26px 32px, #5B8DF0 32px 58px, transparent 58px 64px, #E1A200 64px 90px, transparent 90px 96px, #2BB387 96px 122px, transparent 122px 128px);
+    --bg: #151618; --card-bg: #1E2023; --soft: #26292D;
+    --ink: #E9E7E2; --head: #FFFFFF; --muted: #ABA9A3; --line: #393C41; --line-strong: #6F6E6A;
+    --accent: #9CC0F5; --accent2: #9CC0F5; --accent-ink: #9CC0F5; --bb-blue: #2B62AE;
+    --primary: #2B62AE; --navy: #2B62AE; --on-primary: #FFFFFF;
+    --accent-bg: #22303F; --sel-bg: #253548; --bb-blue-bg: #22303F;
+    --focus: #9CC0F5;
+    --good: #6CCB8F; --good-bg: #1D3326; --bad: #F2948C; --bad-bg: #3B2321; --gold: #E5B65C;
+    --card-back: #1F3B63;
   }
 }
 :root[data-theme="dark"] {
-  --bb-blue: #7C93F5; --bb-blue-bg: rgba(124,147,245,0.16);
-  --navy: #E8ECF4; --accent: #7C93F5; --accent2: #8FA3F7;
-  --bg: #0E1424; --card-bg: #161E33; --ink: #E8ECF4; --muted: #9AA6BF; --line: #2A3550; --head: #ffffff;
-  --sel-bg: rgba(124,147,245,0.18); --primary: #5D78F0; --accent-ink: #A9B8FA; --soft: #1C2540; --accent-bg: rgba(124,147,245,0.12);
-  --shadow: 0 8px 24px rgba(0,0,0,0.28); --card-back: linear-gradient(150deg, #34479A 0%, #151D38 80%);
+  --bg: #151618; --card-bg: #1E2023; --soft: #26292D;
+  --ink: #E9E7E2; --head: #FFFFFF; --muted: #ABA9A3; --line: #393C41; --line-strong: #6F6E6A;
+  --accent: #9CC0F5; --accent2: #9CC0F5; --accent-ink: #9CC0F5; --bb-blue: #2B62AE;
+  --primary: #2B62AE; --navy: #2B62AE; --on-primary: #FFFFFF;
+  --accent-bg: #22303F; --sel-bg: #253548; --bb-blue-bg: #22303F;
+  --focus: #9CC0F5;
+  --good: #6CCB8F; --good-bg: #1D3326; --bad: #F2948C; --bad-bg: #3B2321; --gold: #E5B65C;
+  --card-back: #1F3B63;
 }
 
-html { -webkit-font-smoothing: antialiased; }
-body { font-family: var(--sans) !important; background: var(--bg); color: var(--ink); }
-/* фирменная пунктирная полоска сверху (как в Bluebook) — не показываем во время теста */
-body::before { content: ''; position: fixed; left: 0; right: 0; top: 0; height: 4px; background: var(--dash); z-index: 50; pointer-events: none; }
-body:has(#screen-test:not([hidden]))::before { display: none; }
-h1, h2, h3 { font-family: var(--sans) !important; font-weight: 800 !important; letter-spacing: -0.02em; color: var(--head); }
-h3 { font-weight: 700 !important; letter-spacing: -0.01em; }
+/* ---------- основа ---------- */
+html { -webkit-text-size-adjust: 100%; }
+body { font-family: var(--sans) !important; background: var(--bg); color: var(--ink); line-height: 1.5; }
+body::before { content: none !important; display: none !important; }
+h1, h2, h3 { font-family: var(--serif) !important; font-weight: 600 !important; letter-spacing: -0.01em; color: var(--head); }
+a { color: var(--accent); text-underline-offset: 2px; }
+::selection { background: var(--sel-bg); }
+
+/* ---------- фокус с клавиатуры: всегда видимый ---------- */
+:focus-visible { outline: 3px solid var(--focus) !important; outline-offset: 2px !important; }
+input:focus-visible, textarea:focus-visible, select:focus-visible { outline-offset: 0 !important; }
+button:focus:not(:focus-visible) { outline: none; }
+
+/* ссылка «к содержимому» для клавиатуры и скринридеров */
+.skip-link { position: absolute; left: 12px; top: -60px; z-index: 10000; background: var(--card-bg); color: var(--accent);
+  border: 2px solid var(--accent); border-radius: var(--radius); padding: 8px 14px; font-weight: 700; text-decoration: none; }
+.skip-link:focus { top: 12px; }
+.visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* ---------- кнопки ---------- */
-.btn { background: var(--accent); color: #fff; border-radius: 999px !important; font-weight: 700; box-shadow: 0 1px 0 rgba(0,0,0,.04); }
-.btn:hover:not(:disabled) { filter: brightness(1.06); }
-.btn.ghost { background: transparent !important; color: var(--accent) !important; border: 1.5px solid var(--accent) !important; }
+.btn, .btn-primary, .ss-btn {
+  background: var(--primary) !important; color: var(--on-primary) !important; border-radius: var(--radius) !important;
+  font-weight: 600; box-shadow: none !important; filter: none;
+}
+.btn:hover:not(:disabled), .btn-primary:hover:not(:disabled) { background: color-mix(in srgb, var(--primary) 86%, #000) !important; }
+.btn:active, .btn-primary:active, .btn-secondary:active, button.ctrl:active { transform: none !important; }
+.btn.ghost, .btn-secondary {
+  background: var(--card-bg) !important; color: var(--head) !important; border: 1px solid var(--line-strong) !important; border-radius: var(--radius) !important;
+}
+.btn.ghost:hover:not(:disabled), .btn-secondary:hover { border-color: var(--head) !important; }
 .btn.danger { background: var(--bad) !important; }
-:root:not([data-theme="light"]) .btn:not(.ghost) { color: #fff; }
+.btn:disabled, .btn-primary:disabled { opacity: .45; }
 
-/* ---------- карточки и метки ---------- */
-.card { border-radius: 14px; box-shadow: var(--shadow); border-color: var(--line); }
-.kicker { font-weight: 700; color: var(--accent) !important; background: var(--sel-bg); border-color: transparent !important; letter-spacing: 1.4px; }
-.back-link { color: var(--accent) !important; font-weight: 600; }
+/* ---------- карточки, метки ---------- */
+.card { border-radius: var(--radius); box-shadow: none !important; border-color: var(--line); }
+.kicker {
+  display: block !important; background: none !important; border: 0 !important; padding: 0 !important; border-radius: 0 !important;
+  font-size: 13px !important; font-weight: 600; letter-spacing: 0 !important; text-transform: none !important; color: var(--muted) !important;
+  margin-bottom: 6px;
+}
+.back-link { color: var(--accent) !important; font-weight: 600; text-decoration: underline !important; }
 .muted { color: var(--muted); }
+.pill, .chip { background: var(--soft) !important; color: var(--head) !important; border-radius: var(--radius) !important; }
+.qkind { border-radius: var(--radius) !important; color: var(--muted) !important; border-color: var(--line-strong) !important; }
+.qno { background: var(--head) !important; color: var(--card-bg) !important; border-radius: 4px !important; }
+.toast { background: #1A1A1A !important; color: #fff !important; border-radius: var(--radius) !important; box-shadow: none !important; }
+
+/* переключатели тестов / фильтры: скромные вкладки, активная — тёмная */
+.mock-switch a, .hw-switch a, .filters button {
+  border-radius: var(--radius) !important; border: 1px solid var(--line-strong) !important; background: var(--card-bg) !important; color: var(--head) !important; font-weight: 600 !important;
+}
+.mock-switch a.on, .hw-switch a.on, .filters button.on {
+  background: var(--head) !important; border-color: var(--head) !important; color: var(--card-bg) !important;
+}
 
 /* ---------- результаты ---------- */
-.score-big { font-family: var(--sans) !important; font-weight: 800; letter-spacing: -0.04em; color: var(--head); }
-.stat b, .hist td.sc { font-family: var(--sans) !important; font-weight: 800 !important; letter-spacing: -0.02em; }
-.stat { box-shadow: var(--shadow); }
+.score-big { font-family: var(--serif) !important; font-weight: 600; letter-spacing: -0.02em; color: var(--head); }
+.stat b, .hist td.sc { font-weight: 700 !important; }
+.stat, details.rv, .rv-card { box-shadow: none !important; border-radius: var(--radius) !important; }
+.stat { border: 1px solid var(--line); }
 .bar > i { background: var(--accent) !important; }
-.filters button.on { background: var(--head) !important; border-color: var(--head) !important; color: var(--card-bg) !important; }
-details.rv { box-shadow: var(--shadow); }
-.expl { border-left-color: var(--gold) !important; }
-.pill { background: var(--sel-bg); color: var(--accent); }
-.chip { background: var(--sel-bg); color: var(--accent); }
-.mock-switch a.on, .hw-switch a.on { background: var(--head) !important; border-color: var(--head) !important; color: var(--card-bg) !important; }
-.toast { background: #1E1E1E !important; color: #fff !important; }
+.expl { border-left-color: var(--line-strong) !important; }
+
+/* ---------- задания ---------- */
+.q, .opt, .ro, .radios label, details.rv { border-radius: var(--radius) !important; }
+.q.done-ok, .q.done-no { border-left-width: 1px !important; }
+.opt .l, .q-key { border-color: var(--line-strong) !important; }
+.opt.sel { border-color: var(--accent) !important; background: var(--sel-bg) !important; }
+.opt.sel .l { background: var(--primary) !important; border-color: var(--primary) !important; color: var(--on-primary) !important; }
+.opt.correct { background: var(--good-bg) !important; }
+.opt.wrong { background: var(--bad-bg) !important; }
+.verdict.ok { color: var(--good) !important; } .verdict.no { color: var(--bad) !important; }
 
 /* ---------- поля ввода ---------- */
 input[type=text], input:not([type]), .field { font-family: var(--sans); }
-.radios label { border-radius: 12px; transition: border-color .15s, background .15s; }
+input[type=text], input:not([type]), input[type=password], input[type=number], textarea, select { border-radius: var(--radius) !important; }
+.spr input:focus { border-color: var(--accent) !important; }
+.radios label { transition: border-color .15s, background .15s; }
 .radios label:has(input:checked) { border-color: var(--accent); background: var(--sel-bg); }
-.radios input { accent-color: var(--accent); }
+.radios input, input[type=checkbox], input[type=radio] { accent-color: var(--primary); }
 
-/* ---------- тексты заданий — с засечками, как в Bluebook ---------- */
+/* ---------- тексты заданий — с засечками ---------- */
 .ptext, .notes, .qtext .serif { font-family: var(--serif); }
+
+/* ---------- College Board: картинки из оригинальных PDF ---------- */
+.cbfig { text-align: center; margin: 0 0 16px; }
+.cbfig img, img.cbimg { max-width: 100%; height: auto; background: #fff; border-radius: 2px; }
+img.cbimg { display: block; }
+.qtext img.cbimg { margin: 0 0 6px; }
+.ch-t img.opt-img, .ro img.opt-img { display: inline-block; vertical-align: middle; }
+img.expl-img { margin-top: 8px; }
+.cb-src { font-size: 13px; color: var(--muted); margin: 6px 0 0; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .cbfig img, :root:not([data-theme="light"]) img.cbimg { filter: invert(0.88) hue-rotate(180deg); background: #fff; }
+}
+:root[data-theme="dark"] .cbfig img, :root[data-theme="dark"] img.cbimg { filter: invert(0.88) hue-rotate(180deg); }
+.mock-switch { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 14px; }
+.mock-switch a { font-size: 13px; padding: 6px 12px; text-decoration: none; }
+
+/* ---------- без лишних движений ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+
+/* шапка теста: вместо разноцветного пунктира — тонкая линия */
+.dashline { background: var(--line) !important; height: 1px !important; }
+
+/* Desmos-кнопки: зелёный остаётся (это смысловой цвет «калькулятор»), но без «таблеток» */
+.dzbtn, .cbtn, #calc-fab, .bb-btn, .outline-btn, .bb-hide { border-radius: var(--radius) !important; }
+#calc-fab { box-shadow: 0 0 0 2px var(--bg) !important; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .q.calc-on .dzbtn, :root:not([data-theme="light"]) #calc-fab { color: #0E1A0F !important; }
+}
+:root[data-theme="dark"] .q.calc-on .dzbtn, :root[data-theme="dark"] #calc-fab { color: #0E1A0F !important; }

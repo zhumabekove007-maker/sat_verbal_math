@@ -77,35 +77,35 @@ var SHEETS_URL = 'https://script.google.com/macros/s/AKfycbyn8c-y21384MGWPmgqXf8
     var s = document.createElement('style'); s.id = 'satstore-css';
     s.textContent =
       '.ss-ov{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px;background:var(--bg,#F4F6FB);font-family:var(--sans,"Helvetica Neue",Arial,sans-serif);color:var(--ink,#1E1E1E)}' +
-      '.ss-box{width:100%;max-width:440px;background:var(--card-bg,#fff);border:1px solid var(--line,#DFE3EC);border-radius:18px;padding:30px 28px;box-shadow:0 18px 50px rgba(15,23,42,.12);position:relative;overflow:hidden}' +
-      '.ss-box::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--dash,#324DC7)}' +
-      '.ss-box h2{font-family:inherit;font-weight:800;font-size:25px;letter-spacing:-.02em;margin:0 0 6px;color:var(--head,#0F172A)}' +
+      '.ss-box{width:100%;max-width:440px;background:var(--card-bg,#fff);border:1px solid var(--line,#DFE3EC);border-radius:6px;padding:30px 28px;position:relative}' +
+      '' +
+      '.ss-box h2{font-family:var(--serif,Georgia,serif);font-weight:600;font-size:26px;letter-spacing:-.01em;margin:0 0 6px;color:var(--head,#0F172A)}' +
       '.ss-box p{margin:0 0 16px;font-size:14px;line-height:1.55;color:var(--muted,#5D6678)}' +
       '.ss-box label{display:block;font-size:12.5px;font-weight:700;color:var(--head,#0F172A);margin:12px 0 6px}' +
-      '.ss-box input[type=text]{width:100%;padding:13px 14px;font-size:16px;border-radius:10px;border:1.5px solid var(--line,#DFE3EC);background:var(--bg,#F4F6FB);color:var(--ink,#1E1E1E);font-family:inherit}' +
-      '.ss-box input[type=text]:focus{outline:none;border-color:var(--accent,#324DC7);box-shadow:0 0 0 3px var(--sel-bg,rgba(50,77,199,.12))}' +
-      '.ss-btn{display:inline-block;border:0;border-radius:999px;padding:12px 26px;font-size:15px;font-weight:700;background:var(--accent,#324DC7);color:#fff;font-family:inherit;cursor:pointer}' +
+      '.ss-box input[type=text]{width:100%;padding:13px 14px;font-size:16px;border-radius:6px;border:1px solid var(--line-strong,#8A877F);background:var(--card-bg,#fff);color:var(--ink,#1E1E1E);font-family:inherit}' +
+      '.ss-box input[type=text]:focus{border-color:var(--accent,#1F4E8C)}' +
+      '.ss-btn{display:inline-block;border:0;border-radius:6px;padding:12px 26px;font-size:15px;font-weight:700;background:var(--accent,#324DC7);color:#fff;font-family:inherit;cursor:pointer}' +
       '.ss-btn:disabled{opacity:.4;cursor:default}' +
       '.ss-row{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}' +
       '.ss-known{margin-top:18px;font-size:12.5px;color:var(--muted,#5D6678)}' +
       '.ss-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}' +
-      '.ss-chip{border:1px solid var(--line,#DFE3EC);background:var(--sel-bg,rgba(50,77,199,.1));color:var(--accent,#324DC7);font-weight:700;font-size:13px;padding:6px 14px;border-radius:20px;cursor:pointer;font-family:inherit}' +
+      '.ss-chip{border:1px solid var(--line-strong,#8A877F);background:var(--card-bg,#fff);color:var(--head,#111);font-weight:600;font-size:14px;padding:6px 12px;border-radius:6px;cursor:pointer;font-family:inherit}' +
       '.ss-chip small{font-weight:600;opacity:.7;margin-left:4px}' +
       '.ss-err{color:var(--bad,#C0392B);font-size:13px;margin-top:8px;min-height:1em}' +
       '.ss-bar{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--muted,#5D6678);flex-wrap:wrap}' +
       '.ss-bar b{color:var(--head,#0F172A)}' +
-      '.ss-bar .ss-cls{font-size:11px;font-weight:800;letter-spacing:.4px;color:var(--accent,#324DC7);background:var(--sel-bg,rgba(50,77,199,.1));border-radius:6px;padding:2px 7px}' +
-      '.ss-link{background:none;border:0;padding:0;font:inherit;font-size:13px;color:var(--accent2,#324DC7);cursor:pointer;text-decoration:underline}' +
-      '.ss-send{display:flex;align-items:center;gap:12px;flex-wrap:wrap;border:1px solid var(--line,#DFE3EC);background:var(--card-bg,#fff);border-radius:14px;padding:12px 16px;margin:0 0 14px;font-size:14px}' +
+      '.ss-bar .ss-cls{font-size:13px;font-weight:600;color:var(--muted,#565656)}' +
+      '.ss-link{background:none;border:0;padding:0;font:inherit;font-size:13px;color:var(--accent2,#1F4E8C);cursor:pointer;text-decoration:underline;text-underline-offset:2px}' +
+      '.ss-send{display:flex;align-items:center;gap:12px;flex-wrap:wrap;border:1px solid var(--line,#DFE3EC);background:var(--card-bg,#fff);border-radius:6px;padding:12px 16px;margin:0 0 14px;font-size:14px}' +
       '.ss-send .ic{flex:none;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;background:var(--muted,#5D6678)}' +
       '.ss-send.ok .ic{background:var(--good,#0E9F6E)} .ss-send.wait .ic{background:var(--gold,#E1A200)}' +
       '.ss-send .tx{flex:1;min-width:180px;line-height:1.4} .ss-send .tx small{display:block;color:var(--muted,#5D6678);font-size:12.5px}' +
-      '.ss-send button{border:1.5px solid var(--accent,#324DC7);color:var(--accent,#324DC7);background:transparent;border-radius:999px;padding:8px 18px;font-weight:700;font-size:13.5px;font-family:inherit;cursor:pointer}' +
-      '.ss-send button.pri{background:var(--accent,#324DC7);color:#fff}' +
+      '.ss-send button{border:1px solid var(--line-strong,#8A877F);color:var(--head,#111);background:var(--card-bg,#fff);border-radius:6px;padding:8px 18px;font-weight:700;font-size:13.5px;font-family:inherit;cursor:pointer}' +
+      '.ss-send button.pri{background:var(--primary,#1F4E8C);border-color:var(--primary,#1F4E8C);color:#fff}' +
       '.ss-send button:disabled{opacity:.5;cursor:default}' +
       '.ss-foot{text-align:center;padding:26px 16px calc(26px + env(safe-area-inset-bottom,0px));font-size:12.5px;color:var(--muted,#5D6678)}' +
-      '.ss-foot a{color:var(--muted,#5D6678);text-decoration:none;border:1px solid var(--line,#DFE3EC);border-radius:999px;padding:7px 16px;display:inline-flex;align-items:center;gap:6px;background:var(--card-bg,#fff)}' +
-      '.ss-foot a:hover{color:var(--accent,#324DC7);border-color:var(--accent,#324DC7)}';
+      '.ss-foot a{color:var(--muted,#565656);text-decoration:underline;text-underline-offset:2px}' +
+      '.ss-foot a:hover{color:var(--head,#111)}';
     document.head.appendChild(s);
   }
 
@@ -138,14 +138,14 @@ var SHEETS_URL = 'https://script.google.com/macros/s/AKfycbyn8c-y21384MGWPmgqXf8
       return new Promise(function (resolve) {
         var ov = document.createElement('div'); ov.className = 'ss-ov';
         ov.innerHTML =
-          '<div class="ss-box"><h2>' + (pre.name ? 'Укажи свой класс' : 'Привет! Давай познакомимся') + '</h2>' +
+          '<div class="ss-box" role="dialog" aria-modal="true" aria-labelledby="ss-title"><h2 id="ss-title">' + (pre.name ? 'Укажи свой класс' : 'Привет! Давай познакомимся') + '</h2>' +
           '<p>' + (pre.name ? 'Чтобы учитель видел твои результаты, добавь класс или группу.' :
             'Введи имя и класс — пароль не нужен. Под ними сохранится твой прогресс, а результаты тестов уйдут учителю.') + '</p>' +
           '<label for="ss-name">Имя и фамилия</label>' +
           '<input type="text" id="ss-name" maxlength="40" placeholder="Например: Айгерим Касымова" autocomplete="name" autocapitalize="words">' +
           '<label for="ss-cls">Класс / группа</label>' +
           '<input type="text" id="ss-cls" maxlength="20" placeholder="Например: 11A или SAT-1" autocomplete="off" autocapitalize="characters">' +
-          '<div class="ss-err" id="ss-err"></div>' +
+          '<div class="ss-err" id="ss-err" role="alert"></div>' +
           '<div class="ss-row"><button class="ss-btn" id="ss-go" disabled>Войти</button></div>' +
           (users.length && !pre.name ? '<div class="ss-known">Уже заходили с этого устройства:<div class="ss-chips" id="ss-chips"></div></div>' : '') +
           '<div class="ss-known">Пиши имя всегда одинаково — тогда найдётся твой прогресс.</div></div>';
@@ -213,7 +213,7 @@ var SHEETS_URL = 'https://script.google.com/macros/s/AKfycbyn8c-y21384MGWPmgqXf8
       el.innerHTML = '';
       if (!user) return;
       var w = document.createElement('span'); w.className = 'ss-bar';
-      w.innerHTML = '<span>👤 <b></b></span>';
+      w.innerHTML = '<span><b></b></span>';
       w.querySelector('b').textContent = user.name;
       if (user.cls) { var c = document.createElement('span'); c.className = 'ss-cls'; c.textContent = user.cls; w.appendChild(c); }
       var sw = document.createElement('button'); sw.className = 'ss-link'; sw.textContent = 'Сменить'; sw.title = 'Войти под другим именем';
@@ -369,7 +369,7 @@ var SHEETS_URL = 'https://script.google.com/macros/s/AKfycbyn8c-y21384MGWPmgqXf8
     if (document.body.hasAttribute('data-no-footer') || document.querySelector('.ss-foot')) return;
     injectCss();
     var f = document.createElement('footer'); f.className = 'ss-foot';
-    f.innerHTML = '<a href="' + TEACHER_PAGE + '" title="Только для учителя (нужен PIN)">🔒 Teacher view</a>';
+    f.innerHTML = '<a href="' + TEACHER_PAGE + '" title="Только для учителя (нужен PIN)">Для учителя (нужен PIN)</a>';
     var host = document.querySelector('[data-footer-host]') || document.body;
     host.appendChild(f);
   }

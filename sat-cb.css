@@ -1,0 +1,15 @@
+/* College Board practice tests: figures, questions and explanations are images cropped from the official PDFs */
+.cbfig { text-align: center; margin: 0 0 16px; }
+.cbfig img, img.cbimg { max-width: 100%; height: auto; background: #fff; border-radius: 2px; }
+img.cbimg { display: block; }
+.qtext img.cbimg { margin: 0 0 6px; }
+.ch-t img.opt-img, .ro img.opt-img { display: inline-block; vertical-align: middle; }
+img.expl-img { margin-top: 8px; }
+.cb-src { font-size: 12.5px; color: var(--muted); margin: 6px 0 0; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .cbfig img, :root:not([data-theme="light"]) img.cbimg { filter: invert(0.88) hue-rotate(180deg); background: #fff; }
+}
+:root[data-theme="dark"] .cbfig img, :root[data-theme="dark"] img.cbimg { filter: invert(0.88) hue-rotate(180deg); }
+.mock-switch { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 14px; }
+.mock-switch a { font-size: 13px; font-weight: 600; padding: 6px 12px; border-radius: 6px; border: 1px solid var(--line-strong, var(--line)); color: var(--head); text-decoration: none; background: var(--card-bg); }
+.mock-switch a.on { background: var(--head); border-color: var(--head); color: var(--card-bg); }

@@ -114,8 +114,13 @@
   for (let i = 1; i <= 12; i++) TESTS.push({ id: 'mock' + i, sec: 'rw', name: 'Verbal Mock ' + i, mock: true });
   TESTS.push({ id: 'grammar1', sec: 'rw', name: 'Grammar Test', total: 60 });
   TESTS.push({ id: 'grammar2', sec: 'rw', name: 'Grammar Test 2', total: 66 });
-  TESTS.push({ id: 'math1', sec: 'math', name: 'Math Mock 1', mock: true });
+  TESTS.push({ id: 'math1', sec: 'math', name: 'CB Practice 4 · Math', mock: true });
+  for (let i = 5; i <= 10; i++) {   // CollegeBoard Practice tests
+    TESTS.push({ id: 'cb' + i + 'rw', sec: 'rw', name: 'CB Practice ' + i + ' · R&W', mock: true });
+    TESTS.push({ id: 'cb' + i + 'math', sec: 'math', name: 'CB Practice ' + i + ' · Math', mock: true });
+  }
   for (let i = 1; i <= 3; i++) TESTS.push({ id: 'hw' + i, sec: 'math', name: 'Math HW ' + i });
+  for (let i = 1; i <= 3; i++) TESTS.push({ id: 'dset' + i, sec: 'math', name: 'Desmos Set ' + i });
   for (let i = 1; i <= 10; i++) TESTS.push({ id: 'mset' + i, sec: 'math', name: 'Math Set ' + i });
   TESTS.push({ id: 'quiz', sec: 'words', name: 'Тест слов' });
 

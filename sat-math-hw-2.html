@@ -150,7 +150,7 @@
   <div class="card" id="intro-card">
     <h3>Как делать</h3>
     <ul>
-      <li>У каждой задачи есть кнопка <b style="color:var(--dz)">📈 Desmos</b>. Она открывает калькулятор для этой задачи. <b>У каждой задачи свой график</b>: переключайся между задачами, и всё, что ты ввёл, останется на месте.</li>
+      <li>У каждой задачи есть кнопка <b style="color:var(--dz)">Desmos</b>. Она открывает калькулятор для этой задачи. <b>У каждой задачи свой график</b>: переключайся между задачами, и всё, что ты ввёл, останется на месте.</li>
       <li>Цель домашки — научиться <b>вводить условие в Desmos самостоятельно</b>, как на экзамене. Кнопка «Вставить условие» есть, но пользуйся ей, только если застрял: на SAT её не будет.</li>
       <li>Полезные приёмы: клик по пересечению или вершине графика показывает координаты; для неизвестной константы Desmos предложит <b>ползунок</b>; таблица + <code>y1~mx1+b</code> даёт регрессию; <code>mean(L)</code>, <code>median(L)</code> считают статистику списка.</li>
       <li>Выбери вариант или впиши ответ и нажми <b>«Проверить»</b>. После проверки появится разбор и кнопка «Решение в Desmos», которая покажет готовый график.</li>
@@ -204,7 +204,7 @@
   <div id="calc-msg" hidden></div>
 </aside>
 </div>
-<button id="calc-fab">📈 Desmos</button>
+<button id="calc-fab">Desmos</button>
 <div class="toast" id="toast" hidden></div>
 
 <script src="sat-store.js"></script>
@@ -494,12 +494,12 @@ function cardHTML(i) {
     const right = q.t === 'mc' ? LETTERS[q.a] : q.acc[0];
     foot = '<div class="qfoot"><span class="verdict ' + (ok ? 'ok' : 'no') + '">' +
       (ok ? '✓ Верно' : (skip ? '– Нет ответа' : '✕ Неверно') + ' · правильный ответ: ' + esc(right)) + '</span></div>' +
-      '<div class="expl"><b>Разбор.</b> ' + q.e + '<div><button class="btn small ghost solbtn" data-sol>📈 Решение в Desmos</button></div></div>';
+      '<div class="expl"><b>Разбор.</b> ' + q.e + '<div><button class="btn small ghost solbtn" data-sol>Решение в Desmos</button></div></div>';
   } else {
     foot = '<div class="qfoot"><button class="btn small" data-check' + (answered(a) ? '' : ' disabled') + '>Проверить</button></div>';
   }
   return '<div class="qhead"><span class="qno">' + (i + 1) + '</span><span class="qtag">' + DOM[q.d] + '</span>' +
-    '<button class="dzbtn" data-calc>📈 Desmos</button>' +
+    '<button class="dzbtn" data-calc>Desmos</button>' +
     '<span class="qkind">' + (q.t === 'mc' ? 'выбор ответа' : 'свой ответ') + '</span></div>' +
     '<div class="qtext">' + q.q + '</div>' + body + foot;
 }
