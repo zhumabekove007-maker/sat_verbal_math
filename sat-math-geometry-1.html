@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SAT Math · Geometry Set 1</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+  :root {
+    --navy: #0C2340; --accent: #7A3FE0; --accent2: #0B5FFF; --gold: #C9A227;
+    --bg: #F6F7F9; --card-bg: #ffffff; --ink: #1B2430; --muted: #5A6577; --line: #DCE1E9; --head: #0C2340;
+    --good: #0E9F6E; --bad: #C0392B; --sel-bg: rgba(122,63,224,0.10);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { --bg: #0B1220; --card-bg: #16203A; --ink: #E7ECF5; --muted: #9AA7C0; --line: #2A3654; --head: #ffffff; --sel-bg: rgba(122,63,224,0.25); }
+  }
+  :root[data-theme="dark"] { --bg: #0B1220; --card-bg: #16203A; --ink: #E7ECF5; --muted: #9AA7C0; --line: #2A3654; --head: #ffffff; --sel-bg: rgba(122,63,224,0.25); }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html, body { margin: 0; }
+  body { background: var(--bg); color: var(--ink); font-family: 'Helvetica Neue', Arial, sans-serif; min-height: 100vh; padding-top: env(safe-area-inset-top, 0px); }
+  h1, h2, h3 { font-family: Georgia, serif; font-weight: 400; color: var(--head); margin: 0; }
+  button { font-family: inherit; cursor: pointer; color: inherit; }
+  .center { width: 100%; max-width: 760px; margin: 0 auto; padding: 28px 16px 80px; }
+  .topline { display: flex; justify-content: space-between; align-items: center; gap: 10px 16px; flex-wrap: wrap; margin-bottom: 14px; }
+  .back-link { font-size: 13px; color: var(--accent2); text-decoration: none; }
+  .kicker { display: inline-block; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); border: 1px solid var(--line); border-radius: 20px; padding: 4px 12px; margin-bottom: 12px; }
+  .card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 16px; padding: 20px 22px; margin-bottom: 14px; }
+  .card h3 { font-size: 17px; margin-bottom: 10px; }
+  .card p, .card li { font-size: 14.5px; line-height: 1.6; }
+  .card ul { margin: 6px 0 0; padding-left: 20px; }
+  .muted { color: var(--muted); }
+  a.inl { color: var(--accent2); }
+  .btn { border: none; border-radius: 12px; padding: 12px 20px; font-size: 14.5px; font-weight: 700; background: var(--navy); color: #fff; transition: opacity .15s, transform .1s; }
+  .btn:active { transform: scale(0.97); }
+  .btn:disabled { opacity: .35; cursor: default; }
+  .btn.ghost { background: var(--card-bg); color: var(--head); border: 1px solid var(--line); }
+  .btn.small { padding: 8px 14px; font-size: 13px; }
+
+  /* sticky progress */
+  .sticky { position: sticky; top: 0; z-index: 5; background: var(--bg); padding: 10px 0 8px; margin: 0 0 6px; }
+  .prog-row { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); margin-bottom: 6px; gap: 10px; flex-wrap: wrap; }
+  .prog-row b { color: var(--head); }
+  .track { height: 6px; background: var(--line); border-radius: 6px; overflow: hidden; display: flex; }
+  .track i { display: block; height: 100%; }
+  .track .ok { background: var(--good); } .track .no { background: var(--bad); }
+  .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  .filters button { border: 1px solid var(--line); background: var(--card-bg); color: var(--head); border-radius: 20px; padding: 6px 13px; font-size: 12.5px; font-weight: 700; }
+  .filters button.on { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+  /* questions */
+  .q { background: var(--card-bg); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; margin-bottom: 14px; scroll-margin-top: 110px; }
+  .q.done-ok { border-left: 4px solid var(--good); }
+  .q.done-no { border-left: 4px solid var(--bad); }
+  .qhead { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
+  .qno { background: var(--navy); color: #fff; font-weight: 800; font-size: 14px; border-radius: 6px; padding: 4px 10px; }
+  .qtag { font-size: 11.5px; color: var(--muted); letter-spacing: .3px; }
+  .qkind { margin-left: auto; font-size: 11px; font-weight: 700; color: var(--accent); border: 1px solid var(--accent); border-radius: 20px; padding: 2px 9px; }
+  .qtext { font-size: 16px; line-height: 1.6; margin: 0 0 14px; }
+  .qtext p { margin: 0 0 10px; }
+  .opt { display: flex; width: 100%; align-items: center; gap: 12px; text-align: left; border: 1.5px solid var(--line); border-radius: 12px; background: var(--card-bg); color: var(--ink); padding: 11px 14px; font-size: 15.5px; line-height: 1.45; margin-bottom: 9px; min-height: 48px; }
+  .opt .l { flex: none; width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid var(--muted); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px; color: var(--muted); }
+  .opt.sel { border-color: var(--accent); background: var(--sel-bg); }
+  .opt.sel .l { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .opt.correct { border-color: var(--good); background: rgba(14,159,110,.12); }
+  .opt.correct .l { background: var(--good); border-color: var(--good); color: #fff; }
+  .opt.wrong { border-color: var(--bad); background: rgba(192,57,43,.12); }
+  .opt.wrong .l { background: var(--bad); border-color: var(--bad); color: #fff; }
+  .opt:disabled { cursor: default; }
+  .spr { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .spr input { width: 170px; font-size: 19px; padding: 9px 11px; border: 1.5px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--ink); font-family: inherit; }
+  .spr input:focus { outline: none; border-color: var(--accent); }
+  .spr input:disabled { opacity: .8; }
+  .spr .pv { font-size: 15px; color: var(--muted); }
+  .spr-hint { font-size: 12px; color: var(--muted); margin-top: 6px; }
+  .qfoot { display: flex; align-items: center; gap: 12px; margin-top: 12px; flex-wrap: wrap; }
+  .verdict { font-size: 14px; font-weight: 700; }
+  .verdict.ok { color: var(--good); } .verdict.no { color: var(--bad); }
+  .expl { margin-top: 12px; font-size: 14.5px; line-height: 1.65; border-left: 3px solid var(--gold); padding: 2px 0 2px 12px; }
+  .expl p { margin: 6px 0 0; }
+  table.mini { border-collapse: collapse; font-size: 14.5px; margin: 6px 0 14px; }
+  table.mini th, table.mini td { border: 1px solid var(--line); padding: 5px 12px; text-align: center; }
+  table.mini th { background: var(--bg); }
+  .hw-switch { display: inline-flex; gap: 6px; margin: 0 0 14px; flex-wrap: wrap; }
+  .hw-switch a { font-size: 13px; font-weight: 700; padding: 6px 14px; border-radius: 20px; border: 1px solid var(--line); color: var(--head); text-decoration: none; background: var(--card-bg); }
+  .hw-switch a.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+  svg.fig { display: block; width: 100%; max-width: 420px; height: auto; margin: 2px 0 12px; color: var(--ink); }
+  svg.fig text { fill: currentColor; font-family: Georgia, serif; font-style: italic; font-size: 16px; }
+  svg.fig text.sm { font-style: normal; font-size: 13.5px; }
+  .figcap { font-family: Georgia, serif; font-size: 13.5px; color: var(--muted); margin: -6px 0 12px !important; }
+  ol.roman { list-style: upper-roman; margin: 10px 0 0; padding-left: 28px; }
+  ol.roman li { margin-bottom: 4px; }
+
+  /* results */
+  .scorebox { text-align: center; padding: 6px 0 10px; }
+  .score-big { font-family: Georgia, serif; font-size: 64px; color: var(--head); line-height: 1; }
+  .score-sub { font-size: 14px; color: var(--muted); margin-top: 6px; }
+  .drow { margin: 10px 0; }
+  .drow .dl { display: flex; justify-content: space-between; font-size: 13.5px; margin-bottom: 5px; }
+  .bar { height: 8px; background: var(--line); border-radius: 8px; overflow: hidden; }
+  .bar > i { display: block; height: 100%; background: var(--accent); border-radius: 8px; }
+  .hist { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .hist th { text-align: left; font-size: 12px; color: var(--muted); font-weight: 600; padding: 4px 6px 8px; }
+  .hist td { padding: 9px 6px; border-top: 1px solid var(--line); vertical-align: middle; }
+  .hist td.sc { font-family: Georgia, serif; font-size: 20px; color: var(--head); }
+  .hist td.go { text-align: right; }
+  .actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 18px; }
+  .toast { position: fixed; top: 70px; left: 50%; transform: translateX(-50%); background: var(--navy); color: #fff; padding: 10px 18px; border-radius: 20px; font-size: 13.5px; z-index: 20; box-shadow: 0 8px 24px rgba(0,0,0,.25); }
+</style>
+<link rel="stylesheet" href="sat-theme.css">
+</head>
+<body>
+<div class="center">
+  <div class="topline"><a class="back-link" href="index.html">← На главную</a><span data-userbar></span></div>
+  <div class="hw-switch"><a href="sat-math-hw-3.html">HW 3 · Геометрия</a><a href="sat-math-geometry-1.html" class="on">Geometry Set 1</a><a href="sat-math-geometry-2.html">Geometry Set 2</a><a href="sat-math-geometry-3.html">Geometry Set 3</a><a href="sat-math-geometry-4.html">Geometry Set 4</a><a href="sat-math-geometry-5.html">Geometry Set 5</a></div><br>
+  <span class="kicker">SAT Math · Оригинальный сет · Геометрия</span>
+  <h1 style="font-size:30px; margin-bottom:6px;">Geometry Set 1 · Прямые, углы и треугольники</h1>
+  <p class="muted" style="margin:0 0 18px; font-size:14.5px;">16 задач в формате Digital SAT, раздел Geometry &amp; Trigonometry. В этом сете: параллельные прямые, углы треугольников и многоугольников, подобие и равенство. Без таймера, решай в своём темпе.</p>
+
+  <div class="card" id="intro-card">
+    <h3>Как делать</h3>
+    <ul>
+      <li>Сначала реши задачу сам — на бумаге или в <a class="inl" href="https://www.desmos.com/calculator" target="_blank" rel="noopener">калькуляторе Desmos</a> (на SAT он разрешён на всех вопросах).</li>
+      <li>Выбери вариант или впиши ответ и нажми <b>«Проверить»</b>. Ответ фиксируется, и появляется подробный разбор — поменять его уже нельзя, так что не торопись.</li>
+      <li>В задачах с полем для ответа можно писать целое число, десятичную дробь (<b>2.5</b>) или обычную дробь (<b>5/2</b>).</li>
+      <li><b>Прогресс сохраняется</b> под твоим именем — можно закрыть страницу и продолжить позже.</li>
+      <li>Когда закончишь, нажми <b>«Сдать сет»</b> внизу — результат сохранится и появится на главной странице.</li>
+    </ul>
+  </div>
+
+  <div class="card" id="result-card" hidden>
+    <p class="muted" id="res-date" style="text-align:center; font-size:13px; margin:0 0 6px;"></p>
+    <div class="scorebox"><div class="score-big" id="res-score">—</div><div class="score-sub" id="res-sub"></div></div>
+    <div id="res-send" style="margin-top:14px;"></div>
+    <div id="res-domains"></div>
+    <div class="actions">
+      <button class="btn" id="btn-redo">Решить заново</button>
+      <a class="btn ghost" href="index.html" style="text-decoration:none;">На главную</a>
+    </div>
+  </div>
+
+  <div class="sticky">
+    <div class="prog-row"><span id="prog-left"></span><span id="prog-right"></span></div>
+    <div class="track"><i class="ok" id="tr-ok"></i><i class="no" id="tr-no"></i></div>
+    <div class="filters" id="filters">
+      <button data-f="all" class="on">Все</button>
+      <button data-f="open">Не проверены</button>
+      <button data-f="wrong">Ошибки</button>
+    </div>
+  </div>
+
+  <div id="qlist"></div>
+  <p class="muted" id="empty-note" hidden>Здесь ничего нет.</p>
+
+  <div class="actions" id="submit-row">
+    <button class="btn" id="btn-submit">Сдать сет</button>
+    <button class="btn ghost" id="btn-reset">Начать заново</button>
+  </div>
+
+  <div class="card" id="history-card" style="margin-top:26px;" hidden><h3>Твои попытки</h3><div id="history-body"></div></div>
+  <p class="muted" style="margin:22px 0 0; font-size:12.5px; line-height:1.5;">Оригинальные тренировочные задачи в формате SAT. Это <b>не</b> материалы College Board. SAT® — зарегистрированный товарный знак College Board. Эта организация не связана с сайтом и не одобряла эти задания.</p>
+</div>
+<div class="toast" id="toast" hidden></div>
+
+<script src="sat-store.js"></script>
+<script>
+const HW_ID = 'gset1';
+const DOM = { ang: 'Lines & Angles', tri: 'Triangles', sim: 'Similarity & Congruence' };
+const ORDER = ['ang', 'tri', 'sim'];
+const LETTERS = ['A', 'B', 'C', 'D'];
+
+/* =====================================================================
+   QUESTIONS · d: domain · t: mc | spr · q: stem (HTML + KaTeX)
+   o: options · a: correct index · acc: accepted SPR answers · e: explanation
+   ===================================================================== */
+const Q = [
+ /* ---------- Lines & Angles ---------- */
+ { d:'ang', t:'spr', acc:['22'],
+   q:String.raw`<svg class="fig" viewBox="0 0 308 258" style="max-width:345px" role="img" aria-label="Geometric figure"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><line x1="34" y1="176.9" x2="273.7" y2="176.9"/><line x1="34" y1="81.1" x2="273.7" y2="81.1"/><line x1="120.7" y1="224" x2="157.7" y2="34"/><path d="M149.9 176.9 A20 20 0 0 0 133.7 157.3" stroke-width="1.1"/><path d="M168.5 81.1 A20 20 0 0 0 152.3 61.5" stroke-width="1.1"/></g><text x="171.6" y="147.5" text-anchor="middle" style="font-size:15px;font-style:normal">(4<tspan font-style="italic">x</tspan> − 9)°</text><text x="191.7" y="50.5" text-anchor="middle" style="font-size:15px;font-style:normal">(2<tspan font-style="italic">x</tspan> + 35)°</text><text x="286.5" y="86.1" text-anchor="middle" style="font-size:15px;font-style:italic">ℓ</text><text x="286.5" y="181.9" text-anchor="middle" style="font-size:15px;font-style:italic">m</text></svg>In the figure, lines \(\ell\) and \(m\) are parallel and are intersected by a transversal. What is the value of \(x\)?`,
+   e:String.raw`Отмеченные углы — <b>соответственные</b>: оба справа от секущей и над своей прямой. При параллельных прямых они равны: \(4x-9=2x+35\Rightarrow2x=44\Rightarrow x=22\).<p>Проверка: \(4\cdot22-9=79\) и \(2\cdot22+35=79\) ✓.</p><p>Ловушка: приравнять сумму углов к \(180^\circ\) (выйдет \(x\approx25.7\)). Так делают с односторонними углами, а здесь оба угла острые и явно равные.</p>` },
+
+ { d:'ang', t:'mc', a:3,
+   q:String.raw`Two lines intersect, forming four angles. The measure of one of the angles is \(20^\circ\) more than 3 times the measure of an adjacent angle. What is the measure, in degrees, of the larger of these two angles?`,
+   o:['40', '50', '120', '140'],
+   e:String.raw`Смежные углы в сумме дают \(180^\circ\). Пусть меньший угол \(a\), тогда больший \(3a+20\): \(a+3a+20=180\Rightarrow a=40\).<p>Больший: \(3\cdot40+20=140\).</p><p>Ловушка 40: остановиться на меньшем угле. Ловушка 120: забыть прибавить 20. Ловушка 50: взять \(\frac{180+20}{4}\).</p>` },
+
+ { d:'ang', t:'spr', acc:['83'],
+   q:String.raw`<svg class="fig" viewBox="0 0 368 245" style="max-width:412px" role="img" aria-label="Geometric figure"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><line x1="34" y1="34" x2="334" y2="34"/><line x1="34" y1="210.8" x2="334" y2="210.8"/><line x1="111.4" y1="34" x2="230.3" y2="117.3"/><line x1="230.3" y1="117.3" x2="146.1" y2="210.8"/><path d="M137.4 34 A26 26 0 0 1 132.7 48.9" stroke-width="1.1"/><path d="M168.1 210.8 A22 22 0 0 0 160.8 194.5" stroke-width="1.1"/><path d="M215.6 107 A18 18 0 0 0 218.3 130.7" stroke-width="1.1"/></g><text x="151.5" y="51.6" text-anchor="middle" style="font-size:15px;font-style:normal">35°</text><text x="180.8" y="200.3" text-anchor="middle" style="font-size:15px;font-style:normal">48°</text><text x="198.5" y="125.9" text-anchor="middle" style="font-size:15px;font-style:normal"><tspan font-style="italic">x</tspan>°</text><text x="348.5" y="39" text-anchor="middle" style="font-size:15px;font-style:italic">ℓ</text><text x="348.5" y="215.8" text-anchor="middle" style="font-size:15px;font-style:italic">m</text></svg>In the figure, lines \(\ell\) and \(m\) are parallel. What is the value of \(x\)?`,
+   e:String.raw`Проведём через вершину угла \(x^\circ\) прямую, параллельную \(\ell\) и \(m\). Она разделит угол на две части.<p>Верхняя часть равна \(35^\circ\), нижняя — \(48^\circ\): это накрест лежащие углы. Значит, \(x=35+48=83\).</p><p>Ловушка 97: взять \(180-83\). Дополнительная параллельная прямая — главный приём для таких «зигзагов».</p>` },
+
+ { d:'ang', t:'mc', a:1,
+   q:String.raw`Each interior angle of a regular polygon has a measure of \(156^\circ\). How many sides does the polygon have?`,
+   o:['12', '15', '18', '24'],
+   e:String.raw`Внешний угол: \(180-156=24^\circ\). Сумма внешних углов любого выпуклого многоугольника равна \(360^\circ\), поэтому сторон \(\frac{360}{24}=15\).<p>Проверка через сумму внутренних: \(\frac{(15-2)\cdot180}{15}=156\) ✓.</p><p>Ловушка 24: это величина внешнего угла, а не число сторон.</p>` },
+
+ /* ---------- Triangles ---------- */
+ { d:'tri', t:'mc', a:2,
+   q:String.raw`<svg class="fig" viewBox="0 0 368 208" style="max-width:412px" role="img" aria-label="Geometric figure"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><polygon points="34,174.1 121.5,34 243.3,174.1"/><line x1="243.3" y1="174.1" x2="334" y2="174.1"/><path d="M56 174.1 A22 22 0 0 0 45.7 155.4" stroke-width="1.1"/><path d="M261.3 174.1 A18 18 0 0 0 231.5 160.5" stroke-width="1.1"/></g><text x="68.1" y="160.2" text-anchor="middle" style="font-size:15px;font-style:normal">58°</text><text x="258.2" y="146.3" text-anchor="middle" style="font-size:15px;font-style:normal">131°</text><text x="18" y="183.9" text-anchor="middle" style="font-size:15px;font-style:italic">A</text><text x="243.3" y="195.1" text-anchor="middle" style="font-size:15px;font-style:italic">C</text><text x="121.5" y="23" text-anchor="middle" style="font-size:15px;font-style:italic">B</text><text x="350" y="183.9" text-anchor="middle" style="font-size:15px;font-style:italic">D</text></svg>In the figure, point \(C\) lies on \(\overline{AD}\). What is the measure, in degrees, of angle \(ABC\)?`,
+   o:['49', '58', '73', '131'],
+   e:String.raw`Внешний угол треугольника равен сумме двух внутренних, не смежных с ним: \(131=58+\angle B\Rightarrow\angle B=73^\circ\).<p>Можно и длиннее: \(\angle ACB=180-131=49^\circ\), затем \(180-58-49=73^\circ\).</p><p>Ловушка 49: это угол \(ACB\), промежуточный шаг.</p>` },
+
+ { d:'tri', t:'spr', acc:['72'],
+   q:String.raw`In triangle \(ABC\), \(AB=AC\). The measure of angle \(A\) is \((3x+6)^\circ\), and the measure of angle \(B\) is \((2x+10)^\circ\). What is the measure, in degrees, of angle \(A\)?`,
+   e:String.raw`Напротив равных сторон лежат равные углы: сторона \(AB\) напротив \(C\), сторона \(AC\) напротив \(B\). Значит, \(\angle C=\angle B=(2x+10)^\circ\).<p>\((3x+6)+2(2x+10)=180\Rightarrow7x+26=180\Rightarrow x=22\). \(\angle A=3\cdot22+6=72^\circ\).</p><p>Ловушки: 22 — это \(x\); 54 — это угол \(B\). Ещё одна ошибка — приравнять \(A\) и \(B\): равны углы при <b>основании</b> \(BC\).</p>` },
+
+ { d:'tri', t:'mc', a:3,
+   q:'Two sides of a triangle have lengths 7 and 12. The length of the third side is an integer. How many different values are possible for the length of the third side?',
+   o:['7', '11', '12', '13'],
+   e:String.raw`Третья сторона больше разности и меньше суммы двух других: \(12-7\lt s\lt12+7\), то есть \(5\lt s\lt19\).<p>Целые значения от 6 до 18: \(18-6+1=13\).</p><p>Ловушка 12: посчитать \(18-6\) и забыть прибавить 1. Если включить границы 5 или 19, треугольник «схлопнется» в отрезок: такие значения не подходят.</p>` },
+
+ { d:'tri', t:'spr', acc:['105'],
+   q:String.raw`The measures of the angles of a triangle are in the ratio \(2:3:7\). What is the measure, in degrees, of the largest angle?`,
+   e:String.raw`Пусть углы \(2k\), \(3k\), \(7k\). Сумма \(12k=180\Rightarrow k=15\). Наибольший: \(7\cdot15=105^\circ\).<p>Проверка: \(30+45+105=180\) ✓.</p><p>Ловушка 15: это \(k\), одна «часть», а не угол.</p>` },
+
+ { d:'tri', t:'mc', a:2,
+   q:String.raw`<svg class="fig" viewBox="0 0 368 227" style="max-width:412px" role="img" aria-label="Geometric figure"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><polygon points="34,193 334,193 269.8,34"/><line x1="269.8" y1="34" x2="205.5" y2="193"/><path d="M62 193 A28 28 0 0 0 57.2 177.3" stroke-width="1.1"/><line x1="119.8" y1="199" x2="119.8" y2="187" stroke-width="1.3"/><line x1="232.1" y1="111.3" x2="243.2" y2="115.7" stroke-width="1.3"/><line x1="296.3" y1="115.7" x2="307.5" y2="111.3" stroke-width="1.3"/></g><text x="76.1" y="185.1" text-anchor="middle" style="font-size:15px;font-style:normal">34°</text><text x="18" y="202.8" text-anchor="middle" style="font-size:15px;font-style:italic">C</text><text x="205.5" y="214" text-anchor="middle" style="font-size:15px;font-style:italic">D</text><text x="350" y="202.8" text-anchor="middle" style="font-size:15px;font-style:italic">A</text><text x="269.8" y="23" text-anchor="middle" style="font-size:15px;font-style:italic">B</text></svg>In the figure, point \(D\) lies on \(\overline{AC}\), and \(AB=BD=DC\). What is the measure, in degrees, of angle \(ABC\)?`,
+   o:['44', '68', '78', '102'],
+   e:String.raw`<b>Треугольник \(BDC\):</b> \(BD=DC\), поэтому \(\angle DBC=\angle C=34^\circ\). Внешний угол \(\angle ADB=34+34=68^\circ\).<p><b>Треугольник \(ABD\):</b> \(AB=BD\), поэтому \(\angle A=\angle ADB=68^\circ\), и \(\angle ABD=180-2\cdot68=44^\circ\).</p><p>Весь угол: \(\angle ABC=44+34=78^\circ\). Проверка: \(68+34+78=180\) ✓. Ловушка 44: взять только часть угла.</p>` },
+
+ /* ---------- Similarity & Congruence ---------- */
+ { d:'sim', t:'mc', a:2,
+   q:String.raw`<svg class="fig" viewBox="0 0 335 268" style="max-width:375px" role="img" aria-label="Geometric figure"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><polygon points="134,34 34,234 300.7,234"/><line x1="76.9" y1="148.3" x2="229.2" y2="148.3"/></g><text x="134" y="23" text-anchor="middle" style="font-size:15px;font-style:italic">A</text><text x="18" y="245.4" text-anchor="middle" style="font-size:15px;font-style:italic">B</text><text x="316.7" y="245.4" text-anchor="middle" style="font-size:15px;font-style:italic">C</text><text x="60.9" y="151.7" text-anchor="middle" style="font-size:15px;font-style:italic">D</text><text x="245.2" y="150.1" text-anchor="middle" style="font-size:15px;font-style:italic">E</text><text x="91.3" y="89.1" text-anchor="middle" style="font-size:15px;font-style:normal">8</text><text x="41.3" y="189" text-anchor="middle" style="font-size:15px;font-style:normal">6</text><text x="153.1" y="166.3" text-anchor="middle" style="font-size:15px;font-style:normal">12</text></svg>In the figure, \(\overline{DE}\) is parallel to \(\overline{BC}\), \(AD=8\), \(DB=6\), and \(DE=12\). What is the length of \(\overline{BC}\)?`,
+   o:['9', '16', '21', '28'],
+   e:String.raw`\(DE\parallel BC\Rightarrow\triangle ADE\sim\triangle ABC\). Сравниваем <b>целые</b> стороны: \(\frac{BC}{DE}=\frac{AB}{AD}=\frac{14}{8}\Rightarrow BC=12\cdot\frac{14}{8}=21\).<p>Ловушка 9 и 16: взять отношение \(AD\) и \(DB\). \(DB\) — кусок стороны, у маленького треугольника такой стороны нет.</p>` },
+
+ { d:'sim', t:'spr', acc:['10.5','21/2'],
+   q:'At the same time of day, a person who is 1.8 meters tall casts a shadow 2.4 meters long, and a nearby tree casts a shadow 14 meters long. What is the height, in meters, of the tree?',
+   e:String.raw`Солнечные лучи параллельны, поэтому треугольники «высота — тень» подобны: \(\frac{h}{14}=\frac{1.8}{2.4}\Rightarrow h=14\cdot0.75=10.5\).<p>Проверь на здравый смысл: у человека тень длиннее роста, значит и у дерева высота меньше тени.</p><p>Ловушка 18.7: перевернуть отношение.</p>` },
+
+ { d:'sim', t:'mc', a:0,
+   q:String.raw`In triangles \(ABC\) and \(DEF\), \(AB=DE=9\) and \(BC=EF=6\). Which additional piece of information is sufficient to prove that triangle \(ABC\) is congruent to triangle \(DEF\)?`,
+   o:[String.raw`Angle \(B\) is congruent to angle \(E\).`, String.raw`Angle \(C\) is congruent to angle \(D\).`, String.raw`Angle \(A\) is congruent to angle \(D\).`, String.raw`Angle \(B\) is congruent to angle \(F\).`],
+   e:String.raw`Известны две пары равных сторон. Чтобы доказать равенство по признаку SAS, нужен угол <b>между</b> этими сторонами. Стороны \(AB\) и \(BC\) сходятся в вершине \(B\), стороны \(DE\) и \(EF\) — в вершине \(E\). Нужно \(\angle B=\angle E\).<p>Главная ловушка — \(\angle A=\angle D\). Этот угол лежит не между данными сторонами (случай SSA): при \(AB=9\) и меньшей стороне \(BC=6\) напротив угла \(A\) могут получиться два разных треугольника.</p><p>В двух других вариантах равны <b>несоответственные</b> углы: \(B\) соответствует \(E\), а не \(F\), и \(C\) соответствует \(F\), а не \(D\).</p>` },
+
+ { d:'sim', t:'spr', acc:['10'],
+   q:String.raw`<svg class="fig" viewBox="0 0 388 185" style="max-width:435px" role="img" aria-label="Geometric figure"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><polygon points="34,151.3 354,151.3 85.2,34"/><line x1="85.2" y1="34" x2="85.2" y2="151.3"/><polyline points="81.2,43.2 90.4,47.2 94.4,38" stroke-width="1.1"/><polyline points="85.2,141.3 95.2,141.3 95.2,151.3" stroke-width="1.1"/></g><text x="18" y="161.1" text-anchor="middle" style="font-size:15px;font-style:italic">A</text><text x="370" y="161.1" text-anchor="middle" style="font-size:15px;font-style:italic">B</text><text x="85.2" y="23" text-anchor="middle" style="font-size:15px;font-style:italic">C</text><text x="85.2" y="173.1" text-anchor="middle" style="font-size:15px;font-style:italic">D</text><text x="59.6" y="169.3" text-anchor="middle" style="font-size:15px;font-style:normal">4</text><text x="219.6" y="169.3" text-anchor="middle" style="font-size:15px;font-style:normal">21</text></svg>In right triangle \(ABC\), \(\overline{CD}\) is the altitude to hypotenuse \(\overline{AB}\), \(AD=4\), and \(DB=21\). What is the length of \(\overline{AC}\)?`,
+   e:String.raw`\(\triangle ACD\sim\triangle ABC\): общий угол \(A\) и прямые углы. Поэтому \(\frac{AC}{AB}=\frac{AD}{AC}\Rightarrow AC^2=AD\cdot AB\).<p>\(AB=4+21=25\), \(AC^2=4\cdot25=100\), \(AC=10\).</p><p>Ловушка: \(AC^2=AD\cdot DB=84\). Эта формула даёт высоту \(CD\), а для катета нужна <b>вся</b> гипотенуза.</p>` },
+
+ { d:'sim', t:'mc', a:2,
+   q:'The side lengths of a triangle are 6, 8, and 11. A similar triangle has a perimeter of 75. What is the length of the longest side of the similar triangle?',
+   o:['18', '24', '33', '50'],
+   e:String.raw`Периметр первого: \(6+8+11=25\). Периметры относятся так же, как стороны: \(k=\frac{75}{25}=3\). Длинная сторона: \(11\cdot3=33\).<p>Ловушки: 18 и 24 — две другие стороны нового треугольника; 50 — разность периметров.</p>` },
+
+ { d:'sim', t:'spr', acc:['8'],
+   q:String.raw`<svg class="fig" viewBox="0 0 335 268" style="max-width:375px" role="img" aria-label="Geometric figure"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><line x1="34" y1="34" x2="180.7" y2="34"/><line x1="80.7" y1="234" x2="300.7" y2="234"/><line x1="34" y1="34" x2="300.7" y2="234"/><line x1="180.7" y1="34" x2="80.7" y2="234"/><path d="M112.1 39 L119.1 34 L112.1 29" stroke-width="1.3"/><path d="M201.3 239 L208.3 234 L201.3 229" stroke-width="1.3"/></g><text x="18" y="31" text-anchor="middle" style="font-size:15px;font-style:italic">A</text><text x="196.7" y="31" text-anchor="middle" style="font-size:15px;font-style:italic">B</text><text x="64.7" y="247" text-anchor="middle" style="font-size:15px;font-style:italic">C</text><text x="316.7" y="247" text-anchor="middle" style="font-size:15px;font-style:italic">D</text><text x="156.7" y="113.4" text-anchor="middle" style="font-size:15px;font-style:italic">E</text></svg>In the figure, \(\overline{AB}\) is parallel to \(\overline{CD}\), and \(\overline{AD}\) and \(\overline{BC}\) intersect at point \(E\). If \(AE=6\), \(DE=9\), and \(BC=20\), what is the length of \(\overline{BE}\)?`,
+   e:String.raw`\(AB\parallel CD\): накрест лежащие углы равны, поэтому \(\triangle ABE\sim\triangle DCE\). Соответствие: \(A\leftrightarrow D\), \(B\leftrightarrow C\).<p>\(\frac{BE}{CE}=\frac{AE}{DE}=\frac69=\frac23\). Отрезок \(BC=20\) делится в отношении \(2:3\): \(BE=\frac25\cdot20=8\), \(CE=12\).</p><p>Ловушка: \(\frac23\cdot20\approx13.3\). Дробь \(\frac23\) — отношение двух частей, а не часть от целого.</p>` },
+
+ { d:'sim', t:'mc', a:2,
+   q:String.raw`<svg class="fig" viewBox="0 0 354 268" style="max-width:396px" role="img" aria-label="Geometric figure"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><polygon points="34,234 319.7,234 126.9,34"/><polygon points="176.9,234 223.3,134 80.4,134"/><path d="M176.9,234 L223.3,134 L80.4,134 Z" fill="currentColor" fill-opacity=".14" stroke="none"/></g><text x="18" y="245.4" text-anchor="middle" style="font-size:15px;font-style:italic">A</text><text x="335.7" y="245.4" text-anchor="middle" style="font-size:15px;font-style:italic">B</text><text x="126.9" y="23" text-anchor="middle" style="font-size:15px;font-style:italic">C</text><text x="176.9" y="255" text-anchor="middle" style="font-size:15px;font-style:italic">D</text><text x="239.3" y="132.6" text-anchor="middle" style="font-size:15px;font-style:italic">E</text><text x="64.4" y="132.6" text-anchor="middle" style="font-size:15px;font-style:italic">F</text></svg>In the figure, points \(D\), \(E\), and \(F\) are the midpoints of the sides of triangle \(ABC\). The area of triangle \(DEF\) is 14 square units. What is the area, in square units, of triangle \(ABC\)?`,
+   o:['28', '42', '56', '112'],
+   e:String.raw`Отрезок, соединяющий середины сторон, вдвое короче третьей стороны. Значит, \(\triangle DEF\sim\triangle ABC\) с коэффициентом \(\frac12\).<p>Площади относятся как квадраты: \(S_{ABC}=14\cdot2^2=56\). На рисунке видно то же самое: большой треугольник состоит из четырёх одинаковых маленьких.</p><p>Ловушка 28: умножить на 2 вместо 4.</p>` }
+];
+const N = Q.length;
+console.assert(N === 16, 'Geometry Set 1 must have 16 problems');
+
+/* =====================================================================
+   STATE
+   ===================================================================== */
+const $ = id => document.getElementById(id);
+let st = fresh();
+let viewing = null;     // finished attempt shown read-only
+let filter = 'all';
+function fresh() { return { v: 1, ans: Array(N).fill(null), checked: Array(N).fill(false) }; }
+function valid(p) {
+  return p && p.v === 1 && Array.isArray(p.ans) && p.ans.length === N && Array.isArray(p.checked) && p.checked.length === N;
+}
+function save() {
+  if (viewing) return;
+  const any = st.ans.some(answered) || st.checked.some(Boolean);
+  SatStore.setProgress(HW_ID, any ? Object.assign({ savedAt: Date.now() }, st) : null);
+}
+
+/* =====================================================================
+   HELPERS
+   ===================================================================== */
+function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+function math(el) {
+  if (window.renderMathInElement) renderMathInElement(el, { delimiters: [{ left: '\\[', right: '\\]', display: true }, { left: '\\(', right: '\\)', display: false }], throwOnError: false });
+  else setTimeout(() => math(el), 250);
+}
+function answered(v) { return v !== null && v !== undefined && v !== ''; }
+function parseNum(s) {
+  s = String(s || '').trim();
+  if (/^-?(\d+\.?\d*|\.\d+)$/.test(s)) return parseFloat(s);
+  const m = s.match(/^(-?)(\d+\.?\d*|\.\d+)\/(\d+\.?\d*|\.\d+)$/);
+  if (m && parseFloat(m[3]) !== 0) return (m[1] ? -1 : 1) * parseFloat(m[2]) / parseFloat(m[3]);
+  return NaN;
+}
+function isCorrect(q, v) {
+  if (!answered(v)) return false;
+  if (q.t === 'mc') return v === q.a;
+  const n = parseNum(v); if (isNaN(n)) return false;
+  return q.acc.some(a => Math.abs(parseNum(a) - n) < 1e-9);
+}
+function toast(msg) { const t = $('toast'); t.textContent = msg; t.hidden = false; clearTimeout(toast._t); toast._t = setTimeout(() => { t.hidden = true; }, 3500); }
+function fmtDate(ts) { try { return new Date(ts).toLocaleString('ru-RU', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }); } catch (e) { return new Date(ts).toISOString().slice(0, 16).replace('T', ' '); } }
+function curAns(i) { return viewing ? viewing.ans[i] : st.ans[i]; }
+function isLocked(i) { return viewing ? true : st.checked[i]; }
+
+/* =====================================================================
+   RENDER
+   ===================================================================== */
+function cardHTML(i) {
+  const q = Q[i], a = curAns(i), locked = isLocked(i), ok = isCorrect(q, a);
+  let body = '';
+  if (q.t === 'mc') {
+    body = q.o.map((t, k) => {
+      let cls = 'opt';
+      if (locked) { if (k === q.a) cls += ' correct'; else if (k === a) cls += ' wrong'; }
+      else if (k === a) cls += ' sel';
+      return '<button class="' + cls + '" data-k="' + k + '"' + (locked ? ' disabled' : '') + '><span class="l">' + LETTERS[k] + '</span><span>' + t + '</span></button>';
+    }).join('');
+  } else {
+    body = '<div class="spr"><input inputmode="decimal" autocomplete="off" spellcheck="false" aria-label="Ответ" value="' + esc(a || '') + '"' + (locked ? ' disabled' : '') + '><span class="pv"></span></div>' +
+      (locked ? '' : '<div class="spr-hint">Целое число, десятичная дробь (2.5) или дробь (5/2)</div>');
+  }
+  let foot = '';
+  if (locked) {
+    const skip = !answered(a);
+    const right = q.t === 'mc' ? LETTERS[q.a] : q.acc[0];
+    foot = '<div class="qfoot"><span class="verdict ' + (ok ? 'ok' : 'no') + '">' +
+      (ok ? '✓ Верно' : (skip ? '– Нет ответа' : '✕ Неверно') + ' · правильный ответ: ' + esc(right)) + '</span></div>' +
+      '<div class="expl"><b>Разбор.</b> ' + q.e + '</div>';
+  } else {
+    foot = '<div class="qfoot"><button class="btn small" data-check' + (answered(a) ? '' : ' disabled') + '>Проверить</button></div>';
+  }
+  return '<div class="qhead"><span class="qno">' + (i + 1) + '</span><span class="qtag">' + DOM[q.d] + '</span>' +
+    '<span class="qkind">' + (q.t === 'mc' ? 'выбор ответа' : 'свой ответ') + '</span></div>' +
+    '<div class="qtext">' + q.q + '</div>' + body + foot;
+}
+function renderCard(i) {
+  const el = $('q' + i);
+  const locked = isLocked(i), ok = isCorrect(Q[i], curAns(i));
+  el.className = 'q' + (locked ? (ok ? ' done-ok' : ' done-no') : '');
+  el.innerHTML = cardHTML(i);
+  wireCard(i);
+  math(el);
+  applyFilter();
+}
+function wireCard(i) {
+  const el = $('q' + i), q = Q[i];
+  if (isLocked(i)) return;
+  if (q.t === 'mc') {
+    el.querySelectorAll('.opt').forEach(b => b.addEventListener('click', () => {
+      const k = +b.dataset.k;
+      st.ans[i] = st.ans[i] === k ? null : k;
+      save(); renderCard(i);
+    }));
+  } else {
+    const inp = el.querySelector('input'), pv = el.querySelector('.pv'), chk = el.querySelector('[data-check]');
+    const upd = () => {
+      const f = inp.value.match(/^(-?)([\d.]+)\/([\d.]+)$/);
+      pv.innerHTML = f ? '= \\(' + f[1] + '\\frac{' + f[2] + '}{' + f[3] + '}\\)' : '';
+      math(pv);
+    };
+    inp.addEventListener('input', () => {
+      let v = inp.value.replace(/[^0-9./-]/g, '').replace(/(?!^)-/g, '').replace(/\/(?=.*\/)/g, '');
+      v = v.slice(0, v.startsWith('-') ? 6 : 5);
+      inp.value = v; st.ans[i] = v || null; save(); upd();
+      chk.disabled = !v || isNaN(parseNum(v));
+    });
+    inp.addEventListener('keydown', e => { if (e.key === 'Enter' && !chk.disabled) chk.click(); });
+    upd();
+    if (answered(st.ans[i]) && isNaN(parseNum(st.ans[i]))) chk.disabled = true;
+  }
+  const chk = el.querySelector('[data-check]');
+  if (chk) chk.addEventListener('click', () => {
+    if (!answered(st.ans[i])) return;
+    st.checked[i] = true; save(); renderCard(i); updProgress();
+  });
+}
+function renderAll() {
+  const list = $('qlist'); list.innerHTML = '';
+  for (let i = 0; i < N; i++) {
+    const d = document.createElement('div'); d.id = 'q' + i; list.appendChild(d);
+    renderCard(i);
+  }
+  $('submit-row').hidden = !!viewing;
+  $('intro-card').hidden = !!viewing;
+  updProgress();
+}
+function updProgress() {
+  const checked = i => viewing ? true : st.checked[i];
+  let done = 0, ok = 0;
+  for (let i = 0; i < N; i++) if (checked(i)) { done++; if (isCorrect(Q[i], curAns(i))) ok++; }
+  $('prog-left').innerHTML = viewing ? 'Просмотр сданной попытки' : 'Проверено: <b>' + done + ' / ' + N + '</b>';
+  $('prog-right').innerHTML = 'Верно: <b>' + ok + '</b>' + (done - ok ? ' · ошибок: <b>' + (done - ok) + '</b>' : '');
+  $('tr-ok').style.width = (ok / N * 100) + '%';
+  $('tr-no').style.width = ((done - ok) / N * 100) + '%';
+}
+function applyFilter() {
+  let shown = 0;
+  for (let i = 0; i < N; i++) {
+    const el = $('q' + i); if (!el) continue;
+    const locked = isLocked(i), ok = isCorrect(Q[i], curAns(i));
+    const vis = filter === 'all' || (filter === 'open' && !locked) || (filter === 'wrong' && locked && !ok);
+    el.hidden = !vis; if (vis) shown++;
+  }
+  $('empty-note').hidden = shown > 0;
+}
+$('filters').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  filter = b.dataset.f;
+  [...$('filters').children].forEach(x => x.classList.toggle('on', x === b));
+  applyFilter();
+});
+
+/* ---------- отчёт учителю (Google Sheets) ---------- */
+function hwPayload(a) {
+  const items = Q.map((q, i) => {
+    const v = a.ans[i];
+    return { n: i + 1, d: DOM[q.d], s: q.t === 'mc' ? 'Multiple choice' : 'Student-produced response',
+      y: !answered(v) ? '' : (q.t === 'mc' ? LETTERS[v] : String(v)), k: q.t === 'mc' ? LETTERS[q.a] : q.acc[0],
+      ok: isCorrect(q, v) ? 1 : 0, x: SatStore.plain(q.q.replace(/<svg[\s\S]*?<\/svg>/g, ' '), 240) };
+  });
+  return {
+    id: SatStore.attemptId(HW_ID, a.id), kind: 'math', test: 'Math Geometry Set 1', testId: HW_ID, type: 'HW',
+    score: a.correct + '/' + a.total, correct: a.correct, total: a.total, minutes: null,
+    summary: SatStore.summarize(items), finishedAt: new Date(a.finishedAt).toISOString(),
+    details: { v: 1, items: items, domains: SatStore.domains(items) }
+  };
+}
+
+/* =====================================================================
+   SUBMIT / RESULTS / HISTORY
+   ===================================================================== */
+function showResult(a) {
+  viewing = a;
+  const pct = Math.round(a.correct / a.total * 100);
+  $('res-date').textContent = 'Сдано ' + fmtDate(a.finishedAt);
+  $('res-score').textContent = a.correct + '/' + a.total;
+  $('res-sub').textContent = pct + '% · ' + (pct >= 85 ? 'Отличная работа!' : pct >= 60 ? 'Хорошо — разбери ошибки ниже.' : 'Стоит разобрать ошибки и решить ещё раз.');
+  const s = {}; ORDER.forEach(d => s[d] = { c: 0, n: 0 });
+  Q.forEach((q, i) => { s[q.d].n++; if (isCorrect(q, a.ans[i])) s[q.d].c++; });
+  $('res-domains').innerHTML = ORDER.map(d => '<div class="drow"><div class="dl"><span>' + DOM[d] + '</span><b>' + s[d].c + ' / ' + s[d].n + '</b></div><div class="bar"><i style="width:' + Math.round(s[d].c / s[d].n * 100) + '%"></i></div></div>').join('');
+  $('result-card').hidden = false;
+  SatStore.sendBox($('res-send'), () => hwPayload(a));
+  $('btn-redo').textContent = (st.ans.some(answered) || st.checked.some(Boolean)) ? 'Вернуться к текущей попытке' : 'Решить заново';
+  filter = a.correct < a.total ? 'wrong' : 'all';
+  [...$('filters').children].forEach(x => x.classList.toggle('on', x.dataset.f === filter));
+  renderAll();
+  window.scrollTo(0, 0);
+}
+function backToWork() {
+  viewing = null; $('result-card').hidden = true;
+  filter = 'all'; [...$('filters').children].forEach(x => x.classList.toggle('on', x.dataset.f === 'all'));
+  renderAll(); renderHistory();
+}
+$('btn-submit').addEventListener('click', () => {
+  const open = st.checked.filter(c => !c).length;
+  const msg = (open ? 'Не проверено задач: ' + open + '. Они будут проверены сейчас (без ответа — считается ошибкой).\n\n' : '') + 'Сдать сет?';
+  if (!confirm(msg)) return;
+  const correct = Q.reduce((c, q, i) => c + (isCorrect(q, st.ans[i]) ? 1 : 0), 0);
+  const att = { id: String(Date.now()), finishedAt: Date.now(), ans: st.ans.slice(), correct: correct, total: N, score: correct + '/' + N };
+  SatStore.addAttempt(HW_ID, att);   // also clears saved progress
+  SatStore.report(hwPayload(att));   // результат — учителю
+  st = fresh();
+  renderHistory();
+  showResult(att);
+});
+$('btn-reset').addEventListener('click', () => {
+  if (!confirm('Стереть все ответы этой попытки и начать заново?')) return;
+  st = fresh(); SatStore.clearProgress(HW_ID); renderAll(); window.scrollTo(0, 0);
+});
+$('btn-redo').addEventListener('click', () => { backToWork(); window.scrollTo(0, 0); });
+function renderHistory() {
+  const at = SatStore.getAttempts(HW_ID).slice().reverse();
+  $('history-card').hidden = !at.length;
+  if (!at.length) return;
+  $('history-body').innerHTML = '<table class="hist"><tr><th>Дата</th><th>Результат</th><th></th></tr>' +
+    at.map(a => '<tr><td>' + esc(fmtDate(a.finishedAt)) + '</td><td class="sc">' + a.correct + '/' + a.total + '</td>' +
+      '<td class="go"><button class="btn ghost small" data-open="' + esc(a.id) + '">Смотреть</button></td></tr>').join('') + '</table>';
+  $('history-body').querySelectorAll('[data-open]').forEach(b => b.addEventListener('click', () => {
+    const a = SatStore.getAttempts(HW_ID).find(x => x.id === b.dataset.open);
+    if (a) showResult(a);
+  }));
+}
+
+/* =====================================================================
+   LOGIN + RESTORE
+   ===================================================================== */
+SatStore.requireLogin().then(() => {
+  const p = SatStore.getProgress(HW_ID);
+  if (valid(p)) {
+    st = { v: 1, ans: p.ans, checked: p.checked.map(Boolean) };
+    const n = st.checked.filter(Boolean).length;
+    if (n) toast('Прогресс восстановлен: проверено ' + n + ' из ' + N);
+  } else if (p) SatStore.clearProgress(HW_ID);
+  renderAll();
+  renderHistory();
+});
+</script>
+</body>
+</html>

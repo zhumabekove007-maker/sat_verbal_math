@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SAT Math · Geometry Set 4</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+  :root {
+    --navy: #0C2340; --accent: #7A3FE0; --accent2: #0B5FFF; --gold: #C9A227;
+    --bg: #F6F7F9; --card-bg: #ffffff; --ink: #1B2430; --muted: #5A6577; --line: #DCE1E9; --head: #0C2340;
+    --good: #0E9F6E; --bad: #C0392B; --sel-bg: rgba(122,63,224,0.10);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { --bg: #0B1220; --card-bg: #16203A; --ink: #E7ECF5; --muted: #9AA7C0; --line: #2A3654; --head: #ffffff; --sel-bg: rgba(122,63,224,0.25); }
+  }
+  :root[data-theme="dark"] { --bg: #0B1220; --card-bg: #16203A; --ink: #E7ECF5; --muted: #9AA7C0; --line: #2A3654; --head: #ffffff; --sel-bg: rgba(122,63,224,0.25); }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html, body { margin: 0; }
+  body { background: var(--bg); color: var(--ink); font-family: 'Helvetica Neue', Arial, sans-serif; min-height: 100vh; padding-top: env(safe-area-inset-top, 0px); }
+  h1, h2, h3 { font-family: Georgia, serif; font-weight: 400; color: var(--head); margin: 0; }
+  button { font-family: inherit; cursor: pointer; color: inherit; }
+  .center { width: 100%; max-width: 760px; margin: 0 auto; padding: 28px 16px 80px; }
+  .topline { display: flex; justify-content: space-between; align-items: center; gap: 10px 16px; flex-wrap: wrap; margin-bottom: 14px; }
+  .back-link { font-size: 13px; color: var(--accent2); text-decoration: none; }
+  .kicker { display: inline-block; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); border: 1px solid var(--line); border-radius: 20px; padding: 4px 12px; margin-bottom: 12px; }
+  .card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 16px; padding: 20px 22px; margin-bottom: 14px; }
+  .card h3 { font-size: 17px; margin-bottom: 10px; }
+  .card p, .card li { font-size: 14.5px; line-height: 1.6; }
+  .card ul { margin: 6px 0 0; padding-left: 20px; }
+  .muted { color: var(--muted); }
+  a.inl { color: var(--accent2); }
+  .btn { border: none; border-radius: 12px; padding: 12px 20px; font-size: 14.5px; font-weight: 700; background: var(--navy); color: #fff; transition: opacity .15s, transform .1s; }
+  .btn:active { transform: scale(0.97); }
+  .btn:disabled { opacity: .35; cursor: default; }
+  .btn.ghost { background: var(--card-bg); color: var(--head); border: 1px solid var(--line); }
+  .btn.small { padding: 8px 14px; font-size: 13px; }
+
+  /* sticky progress */
+  .sticky { position: sticky; top: 0; z-index: 5; background: var(--bg); padding: 10px 0 8px; margin: 0 0 6px; }
+  .prog-row { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); margin-bottom: 6px; gap: 10px; flex-wrap: wrap; }
+  .prog-row b { color: var(--head); }
+  .track { height: 6px; background: var(--line); border-radius: 6px; overflow: hidden; display: flex; }
+  .track i { display: block; height: 100%; }
+  .track .ok { background: var(--good); } .track .no { background: var(--bad); }
+  .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  .filters button { border: 1px solid var(--line); background: var(--card-bg); color: var(--head); border-radius: 20px; padding: 6px 13px; font-size: 12.5px; font-weight: 700; }
+  .filters button.on { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+  /* questions */
+  .q { background: var(--card-bg); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; margin-bottom: 14px; scroll-margin-top: 110px; }
+  .q.done-ok { border-left: 4px solid var(--good); }
+  .q.done-no { border-left: 4px solid var(--bad); }
+  .qhead { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
+  .qno { background: var(--navy); color: #fff; font-weight: 800; font-size: 14px; border-radius: 6px; padding: 4px 10px; }
+  .qtag { font-size: 11.5px; color: var(--muted); letter-spacing: .3px; }
+  .qkind { margin-left: auto; font-size: 11px; font-weight: 700; color: var(--accent); border: 1px solid var(--accent); border-radius: 20px; padding: 2px 9px; }
+  .qtext { font-size: 16px; line-height: 1.6; margin: 0 0 14px; }
+  .qtext p { margin: 0 0 10px; }
+  .opt { display: flex; width: 100%; align-items: center; gap: 12px; text-align: left; border: 1.5px solid var(--line); border-radius: 12px; background: var(--card-bg); color: var(--ink); padding: 11px 14px; font-size: 15.5px; line-height: 1.45; margin-bottom: 9px; min-height: 48px; }
+  .opt .l { flex: none; width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid var(--muted); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px; color: var(--muted); }
+  .opt.sel { border-color: var(--accent); background: var(--sel-bg); }
+  .opt.sel .l { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .opt.correct { border-color: var(--good); background: rgba(14,159,110,.12); }
+  .opt.correct .l { background: var(--good); border-color: var(--good); color: #fff; }
+  .opt.wrong { border-color: var(--bad); background: rgba(192,57,43,.12); }
+  .opt.wrong .l { background: var(--bad); border-color: var(--bad); color: #fff; }
+  .opt:disabled { cursor: default; }
+  .spr { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .spr input { width: 170px; font-size: 19px; padding: 9px 11px; border: 1.5px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--ink); font-family: inherit; }
+  .spr input:focus { outline: none; border-color: var(--accent); }
+  .spr input:disabled { opacity: .8; }
+  .spr .pv { font-size: 15px; color: var(--muted); }
+  .spr-hint { font-size: 12px; color: var(--muted); margin-top: 6px; }
+  .qfoot { display: flex; align-items: center; gap: 12px; margin-top: 12px; flex-wrap: wrap; }
+  .verdict { font-size: 14px; font-weight: 700; }
+  .verdict.ok { color: var(--good); } .verdict.no { color: var(--bad); }
+  .expl { margin-top: 12px; font-size: 14.5px; line-height: 1.65; border-left: 3px solid var(--gold); padding: 2px 0 2px 12px; }
+  .expl p { margin: 6px 0 0; }
+  table.mini { border-collapse: collapse; font-size: 14.5px; margin: 6px 0 14px; }
+  table.mini th, table.mini td { border: 1px solid var(--line); padding: 5px 12px; text-align: center; }
+  table.mini th { background: var(--bg); }
+  .hw-switch { display: inline-flex; gap: 6px; margin: 0 0 14px; flex-wrap: wrap; }
+  .hw-switch a { font-size: 13px; font-weight: 700; padding: 6px 14px; border-radius: 20px; border: 1px solid var(--line); color: var(--head); text-decoration: none; background: var(--card-bg); }
+  .hw-switch a.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+  svg.fig { display: block; width: 100%; max-width: 420px; height: auto; margin: 2px 0 12px; color: var(--ink); }
+  svg.fig text { fill: currentColor; font-family: Georgia, serif; font-style: italic; font-size: 16px; }
+  svg.fig text.sm { font-style: normal; font-size: 13.5px; }
+  .figcap { font-family: Georgia, serif; font-size: 13.5px; color: var(--muted); margin: -6px 0 12px !important; }
+  ol.roman { list-style: upper-roman; margin: 10px 0 0; padding-left: 28px; }
+  ol.roman li { margin-bottom: 4px; }
+
+  /* results */
+  .scorebox { text-align: center; padding: 6px 0 10px; }
+  .score-big { font-family: Georgia, serif; font-size: 64px; color: var(--head); line-height: 1; }
+  .score-sub { font-size: 14px; color: var(--muted); margin-top: 6px; }
+  .drow { margin: 10px 0; }
+  .drow .dl { display: flex; justify-content: space-between; font-size: 13.5px; margin-bottom: 5px; }
+  .bar { height: 8px; background: var(--line); border-radius: 8px; overflow: hidden; }
+  .bar > i { display: block; height: 100%; background: var(--accent); border-radius: 8px; }
+  .hist { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .hist th { text-align: left; font-size: 12px; color: var(--muted); font-weight: 600; padding: 4px 6px 8px; }
+  .hist td { padding: 9px 6px; border-top: 1px solid var(--line); vertical-align: middle; }
+  .hist td.sc { font-family: Georgia, serif; font-size: 20px; color: var(--head); }
+  .hist td.go { text-align: right; }
+  .actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 18px; }
+  .toast { position: fixed; top: 70px; left: 50%; transform: translateX(-50%); background: var(--navy); color: #fff; padding: 10px 18px; border-radius: 20px; font-size: 13.5px; z-index: 20; box-shadow: 0 8px 24px rgba(0,0,0,.25); }
+</style>
+<link rel="stylesheet" href="sat-theme.css">
+</head>
+<body>
+<div class="center">
+  <div class="topline"><a class="back-link" href="index.html">← На главную</a><span data-userbar></span></div>
+  <div class="hw-switch"><a href="sat-math-hw-3.html">HW 3 · Геометрия</a><a href="sat-math-geometry-1.html">Geometry Set 1</a><a href="sat-math-geometry-2.html">Geometry Set 2</a><a href="sat-math-geometry-3.html">Geometry Set 3</a><a href="sat-math-geometry-4.html" class="on">Geometry Set 4</a><a href="sat-math-geometry-5.html">Geometry Set 5</a></div><br>
+  <span class="kicker">SAT Math · Оригинальный сет · Геометрия</span>
+  <h1 style="font-size:30px; margin-bottom:6px;">Geometry Set 4 · Площадь и объём</h1>
+  <p class="muted" style="margin:0 0 18px; font-size:14.5px;">16 задач в формате Digital SAT, раздел Geometry &amp; Trigonometry. В этом сете: составные фигуры, призмы, цилиндры, конусы, пирамиды, масштаб и единицы измерения. Без таймера, решай в своём темпе.</p>
+
+  <div class="card" id="intro-card">
+    <h3>Как делать</h3>
+    <ul>
+      <li>Сначала реши задачу сам — на бумаге или в <a class="inl" href="https://www.desmos.com/calculator" target="_blank" rel="noopener">калькуляторе Desmos</a> (на SAT он разрешён на всех вопросах).</li>
+      <li>Выбери вариант или впиши ответ и нажми <b>«Проверить»</b>. Ответ фиксируется, и появляется подробный разбор — поменять его уже нельзя, так что не торопись.</li>
+      <li>В задачах с полем для ответа можно писать целое число, десятичную дробь (<b>2.5</b>) или обычную дробь (<b>5/2</b>).</li>
+      <li><b>Прогресс сохраняется</b> под твоим именем — можно закрыть страницу и продолжить позже.</li>
+      <li>Когда закончишь, нажми <b>«Сдать сет»</b> внизу — результат сохранится и появится на главной странице.</li>
+    </ul>
+  </div>
+
+  <div class="card" id="result-card" hidden>
+    <p class="muted" id="res-date" style="text-align:center; font-size:13px; margin:0 0 6px;"></p>
+    <div class="scorebox"><div class="score-big" id="res-score">—</div><div class="score-sub" id="res-sub"></div></div>
+    <div id="res-send" style="margin-top:14px;"></div>
+    <div id="res-domains"></div>
+    <div class="actions">
+      <button class="btn" id="btn-redo">Решить заново</button>
+      <a class="btn ghost" href="index.html" style="text-decoration:none;">На главную</a>
+    </div>
+  </div>
+
+  <div class="sticky">
+    <div class="prog-row"><span id="prog-left"></span><span id="prog-right"></span></div>
+    <div class="track"><i class="ok" id="tr-ok"></i><i class="no" id="tr-no"></i></div>
+    <div class="filters" id="filters">
+      <button data-f="all" class="on">Все</button>
+      <button data-f="open">Не проверены</button>
+      <button data-f="wrong">Ошибки</button>
+    </div>
+  </div>
+
+  <div id="qlist"></div>
+  <p class="muted" id="empty-note" hidden>Здесь ничего нет.</p>
+
+  <div class="actions" id="submit-row">
+    <button class="btn" id="btn-submit">Сдать сет</button>
+    <button class="btn ghost" id="btn-reset">Начать заново</button>
+  </div>
+
+  <div class="card" id="history-card" style="margin-top:26px;" hidden><h3>Твои попытки</h3><div id="history-body"></div></div>
+  <p class="muted" style="margin:22px 0 0; font-size:12.5px; line-height:1.5;">Оригинальные тренировочные задачи в формате SAT. Это <b>не</b> материалы College Board. SAT® — зарегистрированный товарный знак College Board. Эта организация не связана с сайтом и не одобряла эти задания.</p>
+</div>
+<div class="toast" id="toast" hidden></div>
+
+<script src="sat-store.js"></script>
+<script>
+const HW_ID = 'gset4';
+const DOM = { flat: 'Area & Perimeter', vol: 'Volume & Surface Area', scale: 'Scaling & Units' };
+const ORDER = ['flat', 'vol', 'scale'];
+const LETTERS = ['A', 'B', 'C', 'D'];
+
+/* =====================================================================
+   QUESTIONS · d: domain · t: mc | spr · q: stem (HTML + KaTeX)
+   o: options · a: correct index · acc: accepted SPR answers · e: explanation
+   ===================================================================== */
+const Q = [
+ /* ---------- Area & Perimeter ---------- */
+ { d:'flat', t:'spr', acc:['116'],
+   q:'<svg class="fig" viewBox="0 0 292 228" style="max-width:327px" role="img" aria-label="Geometric figure"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><polygon points="34,194 258,194 258,98 162,98 162,34 34,34"/><polyline points="34,184 44,184 44,194" stroke-width="1.1"/><polyline points="248,194 248,184 258,184" stroke-width="1.1"/><polyline points="162,44 152,44 152,34" stroke-width="1.1"/><polyline points="44,34 44,44 34,44" stroke-width="1.1"/></g><text x="146" y="212" text-anchor="middle" style="font-size:15px;font-style:normal">14</text><text x="14.6" y="119" text-anchor="middle" style="font-size:15px;font-style:normal">10</text><text x="210" y="90" text-anchor="middle" style="font-size:15px;font-style:normal">6</text><text x="178.2" y="71" text-anchor="middle" style="font-size:15px;font-style:normal">4</text></svg>All angles in the figure are right angles. What is the area, in square units, of the figure?',
+   e:String.raw`Дополним фигуру до прямоугольника \(14\times10=140\) и вычтем вырезанный угол \(6\times4=24\): \(140-24=116\).<p>Или разрежем: \(14\times6+8\times4=84+32=116\).</p><p>Ловушка 140: забыть про вырез.</p>` },
+
+ { d:'flat', t:'mc', a:1,
+   q:'<svg class="fig" viewBox="0 0 368 175" style="max-width:412px" role="img" aria-label="Geometric figure"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><polygon points="34,141.1 334,141.1 269.7,34 98.3,34"/><line x1="98.3" y1="34" x2="98.3" y2="141.1" stroke-dasharray="5 4"/><polyline points="98.3,131.1 108.3,131.1 108.3,141.1" stroke-width="1.1"/></g><text x="184" y="159.1" text-anchor="middle" style="font-size:15px;font-style:normal">14</text><text x="184" y="26" text-anchor="middle" style="font-size:15px;font-style:normal">8</text><text x="115.4" y="90.4" text-anchor="middle" style="font-size:15px;font-style:normal">5</text></svg>The figure shows a trapezoid with parallel sides of lengths 8 and 14 and a height of 5. What is the area, in square units, of the trapezoid?',
+   o:['27', '55', '70', '110'],
+   e:String.raw`Площадь трапеции — среднее оснований, умноженное на высоту: \(\frac{8+14}{2}\cdot5=11\cdot5=55\).<p>Ловушка 110: забыть разделить на 2. Ловушка 70: \(14\cdot5\), площадь прямоугольника с большим основанием. Ловушка 27: \(8+14+5\).</p>` },
+
+ { d:'flat', t:'mc', a:2,
+   q:'A rectangular picture is 20 inches wide and 30 inches long. The picture is surrounded by a frame that has a uniform width of 3 inches on all sides. What is the area, in square inches, of the frame only?',
+   o:['159', '300', '336', '936'],
+   e:String.raw`Рамка добавляет по 3 дюйма <b>с каждой стороны</b>: внешние размеры \(26\times36=936\). Вычтем картину: \(936-600=336\).<p>Ловушка 159: прибавить 3 только один раз (\(23\times33-600\)). Ловушка 300: периметр картины, умноженный на 3, — теряются четыре угла по \(9\) кв. дюймов. Ловушка 936: забыть вычесть картину.</p>` },
+
+ { d:'flat', t:'spr', acc:['56'],
+   q:'The length of a rectangle is 3 times its width. The area of the rectangle is 147 square centimeters. What is the perimeter, in centimeters, of the rectangle?',
+   e:String.raw`Ширина \(w\), длина \(3w\): \(3w^2=147\Rightarrow w^2=49\Rightarrow w=7\). Длина 21.<p>Периметр: \(2(7+21)=56\).</p><p>Ловушка 28: сложить только две стороны.</p>` },
+
+ { d:'flat', t:'mc', a:0,
+   q:'<svg class="fig" viewBox="0 0 218 218" style="max-width:244px" role="img" aria-label="Geometric figure"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><polygon points="34,184 184,184 184,34 34,34"/><path d="M34,184 L184,184 L184,34 L34,34 Z M34 109 a75.0 75.0 0 1 0 150 0 a75.0 75.0 0 1 0 -150 0 Z" fill-rule="evenodd" fill="currentColor" fill-opacity=".14" stroke="none"/><circle cx="109" cy="109" r="75"/></g><text x="109" y="202" text-anchor="middle" style="font-size:15px;font-style:normal">10</text></svg>In the figure, a circle is inscribed in a square with side length 10. What is the area of the shaded region?',
+   o:[String.raw`\(100-25\pi\)`, String.raw`\(100-10\pi\)`, String.raw`\(25\pi\)`, String.raw`\(100-5\pi\)`],
+   e:String.raw`Диаметр вписанного круга равен стороне квадрата, поэтому радиус 5. Площадь квадрата 100, круга \(25\pi\). Закрашено \(100-25\pi\approx21.5\).<p>Ловушка \(100-10\pi\): вычесть длину окружности. Ловушка \(25\pi\): это сам круг, он не закрашен.</p>` },
+
+ /* ---------- Volume & Surface Area ---------- */
+ { d:'vol', t:'spr', acc:['6.5','13/2'],
+   q:'A box in the shape of a right rectangular prism has a base that is 8 inches by 5 inches. The volume of the box is 260 cubic inches. What is the height, in inches, of the box?',
+   e:String.raw`\(V=\ell wh\Rightarrow260=8\cdot5\cdot h\Rightarrow h=\frac{260}{40}=6.5\).<p>Ловушка 20: разделить на сумму сторон \(8+5=13\) вместо площади основания.</p>` },
+
+ { d:'vol', t:'mc', a:2,
+   q:'The volume of a cube is 343 cubic centimeters. What is the surface area, in square centimeters, of the cube?',
+   o:['49', '196', '294', '343'],
+   e:String.raw`Ребро: \(\sqrt[3]{343}=7\). У куба 6 граней: \(6\cdot7^2=294\).<p>Ловушка 49: площадь одной грани. Ловушка 196: посчитать только 4 боковые грани.</p>` },
+
+ { d:'vol', t:'mc', a:1,
+   q:'A right circular cylinder has a diameter of 10 centimeters and a height of 12 centimeters. What is the volume, in cubic centimeters, of the cylinder?',
+   o:[String.raw`\(120\pi\)`, String.raw`\(300\pi\)`, String.raw`\(600\pi\)`, String.raw`\(1{,}200\pi\)`],
+   e:String.raw`Дан <b>диаметр</b>, радиус 5: \(V=\pi r^2h=\pi\cdot25\cdot12=300\pi\).<p>Ловушка \(1{,}200\pi\): подставить диаметр вместо радиуса, ответ вырастет в 4 раза. Ловушка \(120\pi\): площадь боковой поверхности \(2\pi rh\).</p>` },
+
+ { d:'vol', t:'spr', acc:['8'],
+   q:String.raw`A right circular cone has a base with radius 6 inches and a volume of \(96\pi\) cubic inches. What is the height, in inches, of the cone?`,
+   e:String.raw`\(\frac13\pi r^2h=96\pi\Rightarrow\frac13\cdot36\cdot h=96\Rightarrow12h=96\Rightarrow h=8\).<p>Ловушка 2.67: забыть множитель \(\frac13\) (\(96/36\)).</p>` },
+
+ { d:'vol', t:'mc', a:1,
+   q:'A right pyramid has a square base with side length 9 feet and a height of 14 feet. What is the volume, in cubic feet, of the pyramid?',
+   o:['126', '378', '567', '1,134'],
+   e:String.raw`\(V=\frac13\cdot S_{\text{осн}}\cdot h=\frac13\cdot81\cdot14=378\).<p>Ловушка 1,134: забыть \(\frac13\), это объём призмы. Ловушка 567: взять \(\frac12\). Ловушка 126: \(9\cdot14\), не возвести сторону в квадрат.</p>` },
+
+ { d:'vol', t:'spr', acc:['108'],
+   q:String.raw`A storage tank is in the shape of a right circular cylinder with a hemisphere on top. The cylinder has a radius of 3 meters and a height of 10 meters, and the hemisphere has the same radius as the cylinder. The volume of the tank is \(k\pi\) cubic meters. What is the value of \(k\)?`,
+   e:String.raw`Цилиндр: \(\pi\cdot3^2\cdot10=90\pi\). Полусфера — половина шара: \(\frac12\cdot\frac43\pi\cdot3^3=18\pi\). Всего \(108\pi\).<p>Ловушка 126: прибавить целый шар (\(36\pi\)). Полусферы в справочном листе нет, поэтому не забудь разделить на 2.</p>` },
+
+ { d:'vol', t:'mc', a:2,
+   q:'An aquarium in the shape of a right rectangular prism has a base that measures 50 centimeters by 40 centimeters. When a rock is fully submerged in the aquarium, the water level rises by 3.5 centimeters. No water spills out. What is the volume, in cubic centimeters, of the rock?',
+   o:['2,000', '3,500', '7,000', '70,000'],
+   e:String.raw`Камень вытесняет столько воды, сколько занимает сам. Вытесненная вода — это слой \(50\times40\times3.5=7{,}000\) см³.<p>Ловушка 2,000: это площадь основания, а не объём.</p>` },
+
+ /* ---------- Scaling & Units ---------- */
+ { d:'scale', t:'mc', a:2,
+   q:'The area of a polygon is 48 square inches. Each side length of a similar polygon is 1.5 times the corresponding side length of the first polygon. What is the area, in square inches, of the similar polygon?',
+   o:['72', '96', '108', '162'],
+   e:String.raw`Если стороны умножить на \(k\), площадь умножится на \(k^2\): \(48\cdot1.5^2=48\cdot2.25=108\).<p>Ловушка 72: умножить на 1.5 один раз. Ловушка 162: умножить на \(1.5^3\), так меняется <b>объём</b>.</p>` },
+
+ { d:'scale', t:'mc', a:2,
+   q:'The radius of a right circular cylinder is increased by 20%, and the height of the cylinder does not change. By what percent does the volume of the cylinder increase?',
+   o:['20%', '40%', '44%', '72.8%'],
+   e:String.raw`\(V=\pi r^2h\). Радиус умножился на 1.2, а в формуле он в квадрате: объём умножился на \(1.2^2=1.44\). Рост 44%.<p>Ловушка 40%: сложить \(20\%+20\%\). Ловушка 72.8%: \(1.2^3\), так было бы, если бы выросла и высота.</p>` },
+
+ { d:'scale', t:'spr', acc:['7.9'],
+   q:'A solid metal block in the shape of a right rectangular prism measures 4 centimeters by 5 centimeters by 10 centimeters. The mass of the block is 1,580 grams. What is the density, in grams per cubic centimeter, of the metal?',
+   e:String.raw`Объём: \(4\cdot5\cdot10=200\) см³. Плотность — масса, делённая на объём: \(\frac{1580}{200}=7.9\) г/см³.<p>Единицы подсказывают действие: «grams <b>per</b> cubic centimeter» — граммы разделить на см³.</p>` },
+
+ { d:'scale', t:'mc', a:1,
+   q:'The floor of a room has an area of 540 square feet. What is the area of the floor, in square yards? (1 yard = 3 feet)',
+   o:['20', '60', '180', '1,620'],
+   e:String.raw`1 ярд = 3 фута, поэтому 1 <b>квадратный</b> ярд \(=3\cdot3=9\) квадратных футов. \(\frac{540}{9}=60\).<p>Ловушка 180: разделить на 3 один раз. Для площади коэффициент перевода возводят в квадрат, для объёма — в куб.</p>` }
+];
+const N = Q.length;
+console.assert(N === 16, 'Geometry Set 4 must have 16 problems');
+
+/* =====================================================================
+   STATE
+   ===================================================================== */
+const $ = id => document.getElementById(id);
+let st = fresh();
+let viewing = null;     // finished attempt shown read-only
+let filter = 'all';
+function fresh() { return { v: 1, ans: Array(N).fill(null), checked: Array(N).fill(false) }; }
+function valid(p) {
+  return p && p.v === 1 && Array.isArray(p.ans) && p.ans.length === N && Array.isArray(p.checked) && p.checked.length === N;
+}
+function save() {
+  if (viewing) return;
+  const any = st.ans.some(answered) || st.checked.some(Boolean);
+  SatStore.setProgress(HW_ID, any ? Object.assign({ savedAt: Date.now() }, st) : null);
+}
+
+/* =====================================================================
+   HELPERS
+   ===================================================================== */
+function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+function math(el) {
+  if (window.renderMathInElement) renderMathInElement(el, { delimiters: [{ left: '\\[', right: '\\]', display: true }, { left: '\\(', right: '\\)', display: false }], throwOnError: false });
+  else setTimeout(() => math(el), 250);
+}
+function answered(v) { return v !== null && v !== undefined && v !== ''; }
+function parseNum(s) {
+  s = String(s || '').trim();
+  if (/^-?(\d+\.?\d*|\.\d+)$/.test(s)) return parseFloat(s);
+  const m = s.match(/^(-?)(\d+\.?\d*|\.\d+)\/(\d+\.?\d*|\.\d+)$/);
+  if (m && parseFloat(m[3]) !== 0) return (m[1] ? -1 : 1) * parseFloat(m[2]) / parseFloat(m[3]);
+  return NaN;
+}
+function isCorrect(q, v) {
+  if (!answered(v)) return false;
+  if (q.t === 'mc') return v === q.a;
+  const n = parseNum(v); if (isNaN(n)) return false;
+  return q.acc.some(a => Math.abs(parseNum(a) - n) < 1e-9);
+}
+function toast(msg) { const t = $('toast'); t.textContent = msg; t.hidden = false; clearTimeout(toast._t); toast._t = setTimeout(() => { t.hidden = true; }, 3500); }
+function fmtDate(ts) { try { return new Date(ts).toLocaleString('ru-RU', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }); } catch (e) { return new Date(ts).toISOString().slice(0, 16).replace('T', ' '); } }
+function curAns(i) { return viewing ? viewing.ans[i] : st.ans[i]; }
+function isLocked(i) { return viewing ? true : st.checked[i]; }
+
+/* =====================================================================
+   RENDER
+   ===================================================================== */
+function cardHTML(i) {
+  const q = Q[i], a = curAns(i), locked = isLocked(i), ok = isCorrect(q, a);
+  let body = '';
+  if (q.t === 'mc') {
+    body = q.o.map((t, k) => {
+      let cls = 'opt';
+      if (locked) { if (k === q.a) cls += ' correct'; else if (k === a) cls += ' wrong'; }
+      else if (k === a) cls += ' sel';
+      return '<button class="' + cls + '" data-k="' + k + '"' + (locked ? ' disabled' : '') + '><span class="l">' + LETTERS[k] + '</span><span>' + t + '</span></button>';
+    }).join('');
+  } else {
+    body = '<div class="spr"><input inputmode="decimal" autocomplete="off" spellcheck="false" aria-label="Ответ" value="' + esc(a || '') + '"' + (locked ? ' disabled' : '') + '><span class="pv"></span></div>' +
+      (locked ? '' : '<div class="spr-hint">Целое число, десятичная дробь (2.5) или дробь (5/2)</div>');
+  }
+  let foot = '';
+  if (locked) {
+    const skip = !answered(a);
+    const right = q.t === 'mc' ? LETTERS[q.a] : q.acc[0];
+    foot = '<div class="qfoot"><span class="verdict ' + (ok ? 'ok' : 'no') + '">' +
+      (ok ? '✓ Верно' : (skip ? '– Нет ответа' : '✕ Неверно') + ' · правильный ответ: ' + esc(right)) + '</span></div>' +
+      '<div class="expl"><b>Разбор.</b> ' + q.e + '</div>';
+  } else {
+    foot = '<div class="qfoot"><button class="btn small" data-check' + (answered(a) ? '' : ' disabled') + '>Проверить</button></div>';
+  }
+  return '<div class="qhead"><span class="qno">' + (i + 1) + '</span><span class="qtag">' + DOM[q.d] + '</span>' +
+    '<span class="qkind">' + (q.t === 'mc' ? 'выбор ответа' : 'свой ответ') + '</span></div>' +
+    '<div class="qtext">' + q.q + '</div>' + body + foot;
+}
+function renderCard(i) {
+  const el = $('q' + i);
+  const locked = isLocked(i), ok = isCorrect(Q[i], curAns(i));
+  el.className = 'q' + (locked ? (ok ? ' done-ok' : ' done-no') : '');
+  el.innerHTML = cardHTML(i);
+  wireCard(i);
+  math(el);
+  applyFilter();
+}
+function wireCard(i) {
+  const el = $('q' + i), q = Q[i];
+  if (isLocked(i)) return;
+  if (q.t === 'mc') {
+    el.querySelectorAll('.opt').forEach(b => b.addEventListener('click', () => {
+      const k = +b.dataset.k;
+      st.ans[i] = st.ans[i] === k ? null : k;
+      save(); renderCard(i);
+    }));
+  } else {
+    const inp = el.querySelector('input'), pv = el.querySelector('.pv'), chk = el.querySelector('[data-check]');
+    const upd = () => {
+      const f = inp.value.match(/^(-?)([\d.]+)\/([\d.]+)$/);
+      pv.innerHTML = f ? '= \\(' + f[1] + '\\frac{' + f[2] + '}{' + f[3] + '}\\)' : '';
+      math(pv);
+    };
+    inp.addEventListener('input', () => {
+      let v = inp.value.replace(/[^0-9./-]/g, '').replace(/(?!^)-/g, '').replace(/\/(?=.*\/)/g, '');
+      v = v.slice(0, v.startsWith('-') ? 6 : 5);
+      inp.value = v; st.ans[i] = v || null; save(); upd();
+      chk.disabled = !v || isNaN(parseNum(v));
+    });
+    inp.addEventListener('keydown', e => { if (e.key === 'Enter' && !chk.disabled) chk.click(); });
+    upd();
+    if (answered(st.ans[i]) && isNaN(parseNum(st.ans[i]))) chk.disabled = true;
+  }
+  const chk = el.querySelector('[data-check]');
+  if (chk) chk.addEventListener('click', () => {
+    if (!answered(st.ans[i])) return;
+    st.checked[i] = true; save(); renderCard(i); updProgress();
+  });
+}
+function renderAll() {
+  const list = $('qlist'); list.innerHTML = '';
+  for (let i = 0; i < N; i++) {
+    const d = document.createElement('div'); d.id = 'q' + i; list.appendChild(d);
+    renderCard(i);
+  }
+  $('submit-row').hidden = !!viewing;
+  $('intro-card').hidden = !!viewing;
+  updProgress();
+}
+function updProgress() {
+  const checked = i => viewing ? true : st.checked[i];
+  let done = 0, ok = 0;
+  for (let i = 0; i < N; i++) if (checked(i)) { done++; if (isCorrect(Q[i], curAns(i))) ok++; }
+  $('prog-left').innerHTML = viewing ? 'Просмотр сданной попытки' : 'Проверено: <b>' + done + ' / ' + N + '</b>';
+  $('prog-right').innerHTML = 'Верно: <b>' + ok + '</b>' + (done - ok ? ' · ошибок: <b>' + (done - ok) + '</b>' : '');
+  $('tr-ok').style.width = (ok / N * 100) + '%';
+  $('tr-no').style.width = ((done - ok) / N * 100) + '%';
+}
+function applyFilter() {
+  let shown = 0;
+  for (let i = 0; i < N; i++) {
+    const el = $('q' + i); if (!el) continue;
+    const locked = isLocked(i), ok = isCorrect(Q[i], curAns(i));
+    const vis = filter === 'all' || (filter === 'open' && !locked) || (filter === 'wrong' && locked && !ok);
+    el.hidden = !vis; if (vis) shown++;
+  }
+  $('empty-note').hidden = shown > 0;
+}
+$('filters').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  filter = b.dataset.f;
+  [...$('filters').children].forEach(x => x.classList.toggle('on', x === b));
+  applyFilter();
+});
+
+/* ---------- отчёт учителю (Google Sheets) ---------- */
+function hwPayload(a) {
+  const items = Q.map((q, i) => {
+    const v = a.ans[i];
+    return { n: i + 1, d: DOM[q.d], s: q.t === 'mc' ? 'Multiple choice' : 'Student-produced response',
+      y: !answered(v) ? '' : (q.t === 'mc' ? LETTERS[v] : String(v)), k: q.t === 'mc' ? LETTERS[q.a] : q.acc[0],
+      ok: isCorrect(q, v) ? 1 : 0, x: SatStore.plain(q.q.replace(/<svg[\s\S]*?<\/svg>/g, ' '), 240) };
+  });
+  return {
+    id: SatStore.attemptId(HW_ID, a.id), kind: 'math', test: 'Math Geometry Set 4', testId: HW_ID, type: 'HW',
+    score: a.correct + '/' + a.total, correct: a.correct, total: a.total, minutes: null,
+    summary: SatStore.summarize(items), finishedAt: new Date(a.finishedAt).toISOString(),
+    details: { v: 1, items: items, domains: SatStore.domains(items) }
+  };
+}
+
+/* =====================================================================
+   SUBMIT / RESULTS / HISTORY
+   ===================================================================== */
+function showResult(a) {
+  viewing = a;
+  const pct = Math.round(a.correct / a.total * 100);
+  $('res-date').textContent = 'Сдано ' + fmtDate(a.finishedAt);
+  $('res-score').textContent = a.correct + '/' + a.total;
+  $('res-sub').textContent = pct + '% · ' + (pct >= 85 ? 'Отличная работа!' : pct >= 60 ? 'Хорошо — разбери ошибки ниже.' : 'Стоит разобрать ошибки и решить ещё раз.');
+  const s = {}; ORDER.forEach(d => s[d] = { c: 0, n: 0 });
+  Q.forEach((q, i) => { s[q.d].n++; if (isCorrect(q, a.ans[i])) s[q.d].c++; });
+  $('res-domains').innerHTML = ORDER.map(d => '<div class="drow"><div class="dl"><span>' + DOM[d] + '</span><b>' + s[d].c + ' / ' + s[d].n + '</b></div><div class="bar"><i style="width:' + Math.round(s[d].c / s[d].n * 100) + '%"></i></div></div>').join('');
+  $('result-card').hidden = false;
+  SatStore.sendBox($('res-send'), () => hwPayload(a));
+  $('btn-redo').textContent = (st.ans.some(answered) || st.checked.some(Boolean)) ? 'Вернуться к текущей попытке' : 'Решить заново';
+  filter = a.correct < a.total ? 'wrong' : 'all';
+  [...$('filters').children].forEach(x => x.classList.toggle('on', x.dataset.f === filter));
+  renderAll();
+  window.scrollTo(0, 0);
+}
+function backToWork() {
+  viewing = null; $('result-card').hidden = true;
+  filter = 'all'; [...$('filters').children].forEach(x => x.classList.toggle('on', x.dataset.f === 'all'));
+  renderAll(); renderHistory();
+}
+$('btn-submit').addEventListener('click', () => {
+  const open = st.checked.filter(c => !c).length;
+  const msg = (open ? 'Не проверено задач: ' + open + '. Они будут проверены сейчас (без ответа — считается ошибкой).\n\n' : '') + 'Сдать сет?';
+  if (!confirm(msg)) return;
+  const correct = Q.reduce((c, q, i) => c + (isCorrect(q, st.ans[i]) ? 1 : 0), 0);
+  const att = { id: String(Date.now()), finishedAt: Date.now(), ans: st.ans.slice(), correct: correct, total: N, score: correct + '/' + N };
+  SatStore.addAttempt(HW_ID, att);   // also clears saved progress
+  SatStore.report(hwPayload(att));   // результат — учителю
+  st = fresh();
+  renderHistory();
+  showResult(att);
+});
+$('btn-reset').addEventListener('click', () => {
+  if (!confirm('Стереть все ответы этой попытки и начать заново?')) return;
+  st = fresh(); SatStore.clearProgress(HW_ID); renderAll(); window.scrollTo(0, 0);
+});
+$('btn-redo').addEventListener('click', () => { backToWork(); window.scrollTo(0, 0); });
+function renderHistory() {
+  const at = SatStore.getAttempts(HW_ID).slice().reverse();
+  $('history-card').hidden = !at.length;
+  if (!at.length) return;
+  $('history-body').innerHTML = '<table class="hist"><tr><th>Дата</th><th>Результат</th><th></th></tr>' +
+    at.map(a => '<tr><td>' + esc(fmtDate(a.finishedAt)) + '</td><td class="sc">' + a.correct + '/' + a.total + '</td>' +
+      '<td class="go"><button class="btn ghost small" data-open="' + esc(a.id) + '">Смотреть</button></td></tr>').join('') + '</table>';
+  $('history-body').querySelectorAll('[data-open]').forEach(b => b.addEventListener('click', () => {
+    const a = SatStore.getAttempts(HW_ID).find(x => x.id === b.dataset.open);
+    if (a) showResult(a);
+  }));
+}
+
+/* =====================================================================
+   LOGIN + RESTORE
+   ===================================================================== */
+SatStore.requireLogin().then(() => {
+  const p = SatStore.getProgress(HW_ID);
+  if (valid(p)) {
+    st = { v: 1, ans: p.ans, checked: p.checked.map(Boolean) };
+    const n = st.checked.filter(Boolean).length;
+    if (n) toast('Прогресс восстановлен: проверено ' + n + ' из ' + N);
+  } else if (p) SatStore.clearProgress(HW_ID);
+  renderAll();
+  renderHistory();
+});
+</script>
+</body>
+</html>

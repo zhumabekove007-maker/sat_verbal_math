@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SAT Math · Desmos Set 6</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+  :root {
+    --navy: #0C2340; --accent: #7A3FE0; --accent2: #0B5FFF; --gold: #C9A227;
+    --bg: #F6F7F9; --card-bg: #ffffff; --ink: #1B2430; --muted: #5A6577; --line: #DCE1E9; --head: #0C2340;
+    --good: #0E9F6E; --bad: #C0392B; --sel-bg: rgba(122,63,224,0.10); --dz: #2F7D32; --dz-bg: rgba(47,125,50,0.08);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { --bg: #0B1220; --card-bg: #16203A; --ink: #E7ECF5; --muted: #9AA7C0; --line: #2A3654; --head: #ffffff; --sel-bg: rgba(122,63,224,0.25); --dz: #6FCF73; --dz-bg: rgba(111,207,115,0.10); }
+  }
+  :root[data-theme="dark"] { --bg: #0B1220; --card-bg: #16203A; --ink: #E7ECF5; --muted: #9AA7C0; --line: #2A3654; --head: #ffffff; --sel-bg: rgba(122,63,224,0.25); --dz: #6FCF73; --dz-bg: rgba(111,207,115,0.10); }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html, body { margin: 0; }
+  body { background: var(--bg); color: var(--ink); font-family: 'Helvetica Neue', Arial, sans-serif; min-height: 100vh; padding-top: env(safe-area-inset-top, 0px); }
+  h1, h2, h3 { font-family: Georgia, serif; font-weight: 400; color: var(--head); margin: 0; }
+  button { font-family: inherit; cursor: pointer; color: inherit; }
+  .center { width: 100%; max-width: 760px; margin: 0 auto; padding: 28px 16px 80px; }
+  .topline { display: flex; justify-content: space-between; align-items: center; gap: 10px 16px; flex-wrap: wrap; margin-bottom: 14px; }
+  .back-link { font-size: 13px; color: var(--accent2); text-decoration: none; }
+  .kicker { display: inline-block; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); border: 1px solid var(--line); border-radius: 20px; padding: 4px 12px; margin-bottom: 12px; }
+  .card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 16px; padding: 20px 22px; margin-bottom: 14px; }
+  .card h3 { font-size: 17px; margin-bottom: 10px; }
+  .card p, .card li { font-size: 14.5px; line-height: 1.6; }
+  .card ul { margin: 6px 0 0; padding-left: 20px; }
+  .muted { color: var(--muted); }
+  .btn { border: none; border-radius: 12px; padding: 12px 20px; font-size: 14.5px; font-weight: 700; background: var(--navy); color: #fff; transition: opacity .15s, transform .1s; }
+  .btn:active { transform: scale(0.97); }
+  .btn:disabled { opacity: .35; cursor: default; }
+  .btn.ghost { background: var(--card-bg); color: var(--head); border: 1px solid var(--line); }
+  .btn.small { padding: 8px 14px; font-size: 13px; }
+  code, kbd { font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-size: .92em; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px; white-space: nowrap; }
+
+  /* sticky progress */
+  .sticky { position: sticky; top: 0; z-index: 5; background: var(--bg); padding: 10px 0 8px; margin: 0 0 6px; }
+  .prog-row { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); margin-bottom: 6px; gap: 10px; flex-wrap: wrap; }
+  .prog-row b { color: var(--head); }
+  .track { height: 6px; background: var(--line); border-radius: 6px; overflow: hidden; display: flex; }
+  .track i { display: block; height: 100%; }
+  .track .ok { background: var(--good); } .track .no { background: var(--bad); }
+  .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  .filters button { border: 1px solid var(--line); background: var(--card-bg); color: var(--head); border-radius: 20px; padding: 6px 13px; font-size: 12.5px; font-weight: 700; }
+  .filters button.on { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+  /* questions */
+  .q { background: var(--card-bg); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; margin-bottom: 14px; scroll-margin-top: 110px; transition: box-shadow .2s; }
+  .q.done-ok { border-left: 4px solid var(--good); }
+  .q.done-no { border-left: 4px solid var(--bad); }
+  .q.calc-on { box-shadow: 0 0 0 2px var(--dz); }
+  .qhead { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
+  .qno { background: var(--navy); color: #fff; font-weight: 800; font-size: 14px; border-radius: 6px; padding: 4px 10px; }
+  .qtag { font-size: 11.5px; color: var(--muted); letter-spacing: .3px; }
+  .qkind { margin-left: auto; font-size: 11px; font-weight: 700; color: var(--accent); border: 1px solid var(--accent); border-radius: 20px; padding: 2px 9px; }
+  .dzbtn { font-size: 12px; font-weight: 800; color: var(--dz); background: var(--dz-bg); border: 1px solid var(--dz); border-radius: 20px; padding: 3px 11px; }
+  .q.calc-on .dzbtn { background: var(--dz); color: #fff; }
+  .qtext { font-size: 16px; line-height: 1.6; margin: 0 0 14px; }
+  .qtext p { margin: 0 0 10px; }
+  .opt { display: flex; width: 100%; align-items: center; gap: 12px; text-align: left; border: 1.5px solid var(--line); border-radius: 12px; background: var(--card-bg); color: var(--ink); padding: 11px 14px; font-size: 15.5px; line-height: 1.45; margin-bottom: 9px; min-height: 48px; }
+  .opt .l { flex: none; width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid var(--muted); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px; color: var(--muted); }
+  .opt.sel { border-color: var(--accent); background: var(--sel-bg); }
+  .opt.sel .l { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .opt.correct { border-color: var(--good); background: rgba(14,159,110,.12); }
+  .opt.correct .l { background: var(--good); border-color: var(--good); color: #fff; }
+  .opt.wrong { border-color: var(--bad); background: rgba(192,57,43,.12); }
+  .opt.wrong .l { background: var(--bad); border-color: var(--bad); color: #fff; }
+  .opt:disabled { cursor: default; }
+  .spr { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .spr input { width: 170px; font-size: 19px; padding: 9px 11px; border: 1.5px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--ink); font-family: inherit; }
+  .spr input:focus { outline: none; border-color: var(--accent); }
+  .spr input:disabled { opacity: .8; }
+  .spr .pv { font-size: 15px; color: var(--muted); }
+  .spr-hint { font-size: 12px; color: var(--muted); margin-top: 6px; }
+  .qfoot { display: flex; align-items: center; gap: 12px; margin-top: 12px; flex-wrap: wrap; }
+  .verdict { font-size: 14px; font-weight: 700; }
+  .verdict.ok { color: var(--good); } .verdict.no { color: var(--bad); }
+  .expl { margin-top: 12px; font-size: 14.5px; line-height: 1.65; border-left: 3px solid var(--gold); padding: 2px 0 2px 12px; }
+  .expl p { margin: 6px 0 0; }
+  .dz { margin-top: 10px; background: var(--dz-bg); border: 1px solid var(--dz); border-radius: 10px; padding: 9px 12px; }
+  .dz > b:first-child { color: var(--dz); }
+  .dz ol { margin: 4px 0 0; padding-left: 20px; }
+  .dz li { margin: 2px 0; }
+  .solbtn { margin-top: 10px; }
+  table.mini { border-collapse: collapse; font-size: 14.5px; margin: 6px 0 14px; }
+  table.mini th, table.mini td { border: 1px solid var(--line); padding: 5px 12px; text-align: center; }
+  table.mini th { background: var(--bg); }
+  .hw-switch { display: inline-flex; gap: 6px; margin: 0 0 14px; flex-wrap: wrap; }
+  .hw-switch a { font-size: 13px; font-weight: 700; padding: 6px 14px; border-radius: 20px; border: 1px solid var(--line); color: var(--head); text-decoration: none; background: var(--card-bg); }
+  .hw-switch a.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+  /* results */
+  .scorebox { text-align: center; padding: 6px 0 10px; }
+  .score-big { font-family: Georgia, serif; font-size: 64px; color: var(--head); line-height: 1; }
+  .score-sub { font-size: 14px; color: var(--muted); margin-top: 6px; }
+  .drow { margin: 10px 0; }
+  .drow .dl { display: flex; justify-content: space-between; font-size: 13.5px; margin-bottom: 5px; }
+  .bar { height: 8px; background: var(--line); border-radius: 8px; overflow: hidden; }
+  .bar > i { display: block; height: 100%; background: var(--accent); border-radius: 8px; }
+  .hist { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .hist th { text-align: left; font-size: 12px; color: var(--muted); font-weight: 600; padding: 4px 6px 8px; }
+  .hist td { padding: 9px 6px; border-top: 1px solid var(--line); vertical-align: middle; }
+  .hist td.sc { font-family: Georgia, serif; font-size: 20px; color: var(--head); }
+  .hist td.go { text-align: right; }
+  .actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 18px; }
+  .toast { position: fixed; top: 70px; left: 50%; transform: translateX(-50%); background: var(--navy); color: #fff; padding: 10px 18px; border-radius: 20px; font-size: 13.5px; z-index: 40; box-shadow: 0 8px 24px rgba(0,0,0,.25); }
+
+  /* ===== built-in Desmos ===== */
+  #calc-panel { display: none; flex-direction: column; background: var(--card-bg); }
+  body.calc-open #calc-panel { display: flex; }
+  .calc-h { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+  .calc-h b { font-size: 13.5px; color: var(--head); margin-right: auto; white-space: nowrap; }
+  .cbtn { border: 1px solid var(--line); background: var(--card-bg); color: var(--head); border-radius: 8px; padding: 5px 10px; font-size: 12.5px; font-weight: 700; }
+  .cbtn.pri { border-color: var(--dz); color: var(--dz); background: var(--dz-bg); }
+  .cbtn.icon { padding: 5px 9px; }
+  #calc-g { flex: 1; min-height: 0; position: relative; }
+  #calc-msg { padding: 20px; font-size: 14px; line-height: 1.6; }
+  #calc-msg a { color: var(--accent2); }
+  #calc-fab { position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 14; border: none; border-radius: 26px; padding: 13px 18px; font-size: 14.5px; font-weight: 800; background: var(--dz); color: #fff; box-shadow: 0 8px 24px rgba(0,0,0,.25); }
+  body.calc-open #calc-fab { display: none; }
+  @media (min-width: 1100px) {
+    body.calc-open .layout { display: grid; grid-template-columns: minmax(0, 1fr) min(46vw, 680px); }
+    #calc-panel { position: sticky; top: 0; height: 100vh; border-left: 1px solid var(--line); }
+    #calc-tall { display: none; }
+  }
+  @media (max-width: 1099px) {
+    #calc-panel { position: fixed; left: 0; right: 0; bottom: 0; height: 56vh; z-index: 15; border-top: 1px solid var(--line); box-shadow: 0 -10px 30px rgba(0,0,0,.18); padding-bottom: env(safe-area-inset-bottom, 0px); border-radius: 16px 16px 0 0; overflow: hidden; }
+    #calc-panel.tall { height: 88vh; }
+    body.calc-open .center { padding-bottom: calc(56vh + 40px); }
+    .q { scroll-margin-top: 90px; }
+  }
+</style>
+<link rel="stylesheet" href="sat-theme.css">
+</head>
+<body>
+<div class="layout">
+<div class="center">
+  <div class="topline"><a class="back-link" href="index.html">← На главную</a><span data-userbar></span></div>
+  <div class="hw-switch"><a href="sat-math-hw-2.html">HW 2 · Desmos</a><a href="sat-math-desmos-1.html">Desmos Set 1</a><a href="sat-math-desmos-2.html">Desmos Set 2</a><a href="sat-math-desmos-3.html">Desmos Set 3</a><a href="sat-math-desmos-4.html">Desmos Set 4</a><a href="sat-math-desmos-5.html">Desmos Set 5</a><a href="sat-math-desmos-6.html" class="on">Desmos Set 6</a><a href="sat-math-desmos-7.html">Desmos Set 7</a><a href="sat-math-desmos-8.html">Desmos Set 8</a></div><br>
+  <span class="kicker">SAT Math · Оригинальный сет · Desmos</span>
+  <h1 style="font-size:30px; margin-bottom:6px;">Desmos Set 6 · Функции</h1>
+  <p class="muted" style="margin:0 0 18px; font-size:14.5px;">Задачи в стиле Digital SAT, которые быстрее и надёжнее решаются в графическом калькуляторе Desmos, чем на бумаге: системы, пересечения, вершины, регрессия, статистика, окружности. Калькулятор встроен прямо в страницу.</p>
+  <p class="muted" style="margin:-10px 0 18px; font-size:14.5px;">20 задач. В этом сете: вершины и нули, множители, рациональные и показательные уравнения, композиция, модели.</p>
+
+  <div class="card" id="intro-card">
+    <h3>Как делать</h3>
+    <ul>
+      <li>У каждой задачи есть кнопка <b style="color:var(--dz)">Desmos</b>. Она открывает калькулятор для этой задачи. <b>У каждой задачи свой график</b>: переключайся между задачами, и всё, что ты ввёл, останется на месте.</li>
+      <li>Цель сета — научиться <b>вводить условие в Desmos самостоятельно</b>, как на экзамене. Кнопка «Вставить условие» есть, но пользуйся ей, только если застрял: на SAT её не будет.</li>
+      <li>Полезные приёмы: клик по пересечению или вершине графика показывает координаты; для неизвестной константы Desmos предложит <b>ползунок</b>; таблица + <code>y1~mx1+b</code> даёт регрессию; <code>mean(L)</code>, <code>median(L)</code> считают статистику списка.</li>
+      <li>Выбери вариант или впиши ответ и нажми <b>«Проверить»</b>. После проверки появится разбор и кнопка «Решение в Desmos», которая покажет готовый график.</li>
+      <li>В задачах с полем для ответа можно писать целое число, десятичную дробь (<b>2.5</b>) или обычную дробь (<b>5/2</b>).</li>
+      <li><b>Прогресс и графики сохраняются</b> под твоим именем. Когда закончишь, нажми <b>«Сдать сет»</b> внизу.</li>
+    </ul>
+  </div>
+
+  <div class="card" id="result-card" hidden>
+    <p class="muted" id="res-date" style="text-align:center; font-size:13px; margin:0 0 6px;"></p>
+    <div class="scorebox"><div class="score-big" id="res-score">—</div><div class="score-sub" id="res-sub"></div></div>
+    <div id="res-send" style="margin-top:14px;"></div>
+    <div id="res-domains"></div>
+    <div class="actions">
+      <button class="btn" id="btn-redo">Решить заново</button>
+      <a class="btn ghost" href="index.html" style="text-decoration:none;">На главную</a>
+    </div>
+  </div>
+
+  <div class="sticky">
+    <div class="prog-row"><span id="prog-left"></span><span id="prog-right"></span></div>
+    <div class="track"><i class="ok" id="tr-ok"></i><i class="no" id="tr-no"></i></div>
+    <div class="filters" id="filters">
+      <button data-f="all" class="on">Все</button>
+      <button data-f="open">Не проверены</button>
+      <button data-f="wrong">Ошибки</button>
+    </div>
+  </div>
+
+  <div id="qlist"></div>
+  <p class="muted" id="empty-note" hidden>Здесь ничего нет.</p>
+
+  <div class="actions" id="submit-row">
+    <button class="btn" id="btn-submit">Сдать сет</button>
+    <button class="btn ghost" id="btn-reset">Начать заново</button>
+  </div>
+
+  <div class="card" id="history-card" style="margin-top:26px;" hidden><h3>Твои попытки</h3><div id="history-body"></div></div>
+  <p class="muted" style="margin:22px 0 0; font-size:12.5px; line-height:1.5;">Оригинальные тренировочные задачи в формате SAT. Это <b>не</b> материалы College Board. SAT® — зарегистрированный товарный знак College Board. Эта организация не связана с сайтом и не одобряла эти задания.</p>
+</div>
+
+<aside id="calc-panel" aria-label="Калькулятор Desmos">
+  <div class="calc-h">
+    <b id="calc-title">Desmos</b>
+    <button class="cbtn" id="calc-givens" title="Ввести данные из условия (на экзамене придётся вводить самому)">Вставить условие</button>
+    <button class="cbtn pri" id="calc-sol" title="Показать готовое решение на графике">Решение</button>
+    <button class="cbtn" id="calc-clear" title="Очистить график этой задачи">Очистить</button>
+    <button class="cbtn icon" id="calc-tall" title="Развернуть">⤢</button>
+    <button class="cbtn icon" id="calc-close" title="Скрыть калькулятор">✕</button>
+  </div>
+  <div id="calc-g"></div>
+  <div id="calc-msg" hidden></div>
+</aside>
+</div>
+<button id="calc-fab">Desmos</button>
+<div class="toast" id="toast" hidden></div>
+
+<script src="sat-store.js"></script>
+<script>
+const HW_ID = 'dset6';
+const DOM = { alg: 'Algebra', adv: 'Advanced Math', psda: 'Problem-Solving & Data Analysis', geo: 'Geometry & Trigonometry' };
+const ORDER = ['alg', 'adv', 'psda', 'geo'];
+const LETTERS = ['A', 'B', 'C', 'D'];
+
+// Desmos API key (personal key of this site).
+
+const DESMOS_KEY = 'ffa53026c00745869b58532805acbee7';
+const DESMOS_SRC = 'https://www.desmos.com/api/v1.10/calculator.js?apiKey=' + DESMOS_KEY;
+
+/* =====================================================================
+   QUESTIONS · d: domain · t: mc | spr · q: stem (HTML + KaTeX)
+   o: options · a: correct index · acc: accepted SPR answers · e: explanation
+   dz:  «Вставить условие» — только данные из условия (Desmos LaTeX; {t:[[col, ...vals], ...]} = таблица)
+   sol: что добавить к условию в «Решение в Desmos» ({l, lab} = выражение с подписью)
+   b:   окно графика [left, right, bottom, top]
+   ===================================================================== */
+const DZ = (steps) => '<div class="dz"><b>В Desmos:</b><ol>' + steps.map(s => '<li>' + s + '</li>').join('') + '</ol></div>';
+const Q = [
+ /* ---------- Algebra ---------- */
+ { d:'alg', t:'spr', acc:['16'],
+   q:String.raw`For the linear function \(f\), the graph of \(y=f(x)\) in the \(xy\)-plane has a slope of \(-1.5\), and \(f(6)=4\). What is the value of \(f(-2)\)?`,
+   dz:['f(x)=-1.5(x-6)+4'], sol:['f(-2)', {l:'(-2,16)', lab:true}], b:[-6,12,-4,20],
+   e:String.raw`\(f(x)=-1.5(x-6)+4=-1.5x+13\). \(f(-2)=3+13=16\).` + DZ([
+     'Запиши функцию через точку и наклон: <code>f(x)=-1.5(x-6)+4</code>.',
+     'Упрощать не нужно. Введи <code>f(-2)</code>.',
+     'Ответ <b>16</b>.']) +
+   String.raw`<p>Ловушка \(-8\): сдвинуться на 8 в неверную сторону. Функция убывает, поэтому <b>левее</b> точки \(x=6\) значения больше.</p>` },
+
+ { d:'alg', t:'mc', a:2,
+   q:String.raw`\[0.6(x-5)=0.35x+2.5\] What value of \(x\) is the solution to the given equation?`,
+   o:[String.raw`\(-2\)`, '10', '22', '30'],
+   dz:['0.6(x-5)=0.35x+2.5'], sol:['y=0.6(x-5)', 'y=0.35x+2.5', {l:'(22,10.2)', lab:true}], b:[-5,35,-5,16],
+   e:String.raw`\(0.6x-3=0.35x+2.5\Rightarrow0.25x=5.5\Rightarrow x=22\).` + DZ([
+     'Введи уравнение как есть. Desmos нарисует вертикальную линию.',
+     String.raw`Она пересекает ось \(x\) в точке <b>22</b>. Отдали график, если линии не видно.`,
+     'Ответ 22.']) +
+   String.raw`<p>Ловушка 30: умножить на 0.6 только \(x\), а 5 оставить без изменения.</p>` },
+
+ { d:'alg', t:'mc', a:1,
+   q:String.raw`\[|3x+1|\lt10\] How many integer values of \(x\) satisfy the given inequality?`,
+   o:['5', '6', '7', '8'],
+   dz:[String.raw`\left|3x+1\right|<10`], sol:[String.raw`y=\left|3x+1\right|`, 'y=10', {l:'(3,10)', lab:true}], b:[-7,7,-2,14],
+   e:String.raw`\(-10<3x+1<10\Rightarrow-\frac{11}{3}\lt x\lt3\). Целые: \(-3,-2,-1,0,1,2\) — шесть чисел.` + DZ([
+     'Введи <code>y=|3x+1|</code> и <code>y=10</code>.',
+     String.raw`Пересечения: \(x\approx-3.67\) и \(x=3\).`,
+     'Неравенство строгое, поэтому 3 <b>не</b> подходит. Остаются числа от −3 до 2: <b>6</b>.']) +
+   String.raw`<p>Ловушка 7: включить \(x=3\). При \(x=3\) левая часть равна 10, а нужно меньше 10.</p>` },
+
+ /* ---------- Advanced Math ---------- */
+ { d:'adv', t:'mc', a:1,
+   q:String.raw`\[f(x)=(x-2)(x-10)+3\] What is the minimum value of the given function?`,
+   o:[String.raw`\(-16\)`, String.raw`\(-13\)`, '3', '6'],
+   dz:['f(x)=(x-2)(x-10)+3'], sol:[{l:'(6,-13)', lab:true}], b:[-3,15,-18,12],
+   e:String.raw`Вершина посередине между 2 и 10: \(x=6\). \(f(6)=4\cdot(-4)+3=-13\).` + DZ([
+     'Введи функцию и кликни на нижнюю точку параболы.',
+     'Вершина <b>(6, −13)</b>.',
+     String.raw`Минимальное <b>значение</b> — это \(y\): −13.`]) +
+   String.raw`<p>Ловушки: 6 — где достигается минимум; \(-16\) — забыли прибавить 3.</p>` },
+
+ { d:'adv', t:'spr', acc:['2.5','5/2'],
+   q:String.raw`\[f(x)=(2x-5)(x+4)(3x-12)\] What is the sum of the zeros of the given function?`,
+   dz:['f(x)=(2x-5)(x+4)(3x-12)'], sol:[{l:'(-4,0)', lab:true}, {l:'(2.5,0)', lab:true}, {l:'(4,0)', lab:true}], b:[-7,7,-50,300],
+   e:String.raw`Нули: \(2x-5=0\Rightarrow x=2.5\); \(x+4=0\Rightarrow x=-4\); \(3x-12=0\Rightarrow x=4\). Сумма \(2.5-4+4=2.5\).` + DZ([
+     String.raw`Введи функцию и кликни на пересечения с осью \(x\).`,
+     'Нули: <b>−4</b>, <b>2.5</b>, <b>4</b>.',
+     'Сложи: <b>2.5</b>.']) +
+   String.raw`<p>Ловушка 13: сложить числа из скобок \(5-4+12\), не решив \(2x-5=0\) и \(3x-12=0\).</p>` },
+
+ { d:'adv', t:'mc', a:0,
+   q:String.raw`Which expression is equivalent to \(3x^3-12x^2-15x\)?`,
+   o:[String.raw`\(3x(x-5)(x+1)\)`, String.raw`\(x(3x-5)(x+1)\)`, String.raw`\(3x(x+5)(x-1)\)`, String.raw`\(3x(x-5)(x-1)\)`],
+   dz:['y=3x^3-12x^2-15x'], sol:['y=3x(x-5)(x+1)'], b:[-4,8,-120,60],
+   e:String.raw`Вынесем \(3x\): \(3x(x^2-4x-5)=3x(x-5)(x+1)\).` + DZ([
+     'Введи данное выражение как <code>y=3x^3-12x^2-15x</code>.',
+     'Введи варианты по одному. Нужен тот, чей график <b>полностью совпадёт</b> с первым.',
+     String.raw`Подсказка: нули графика \(-1,\ 0,\ 5\) сразу дают множители \(x+1\), \(x\), \(x-5\).`]) +
+   String.raw`<p>Ловушка: перепутать знаки. Ноль \(x=5\) соответствует множителю \(x-5\), а не \(x+5\).</p>` },
+
+ { d:'adv', t:'spr', acc:['5'],
+   q:String.raw`\[\frac{x^2+2x-8}{x-2}=9\] What is the solution to the given equation?`,
+   dz:[String.raw`y=\frac{x^2+2x-8}{x-2}`, 'y=9'], sol:[{l:'(5,9)', lab:true}], b:[-6,10,-4,14],
+   e:String.raw`\(\frac{(x-2)(x+4)}{x-2}=x+4\) при \(x\ne2\). Из \(x+4=9\) получаем \(x=5\).` + DZ([
+     String.raw`Введи левую часть как \(y=\ldots\) и <code>y=9</code>.`,
+     'Кликни на пересечение: <b>(5, 9)</b>.',
+     String.raw`График похож на прямую, потому что дробь сокращается до \(x+4\).`]) +
+   String.raw`<p>При \(x=2\) функция не определена: в графике там «дырка», которую Desmos рисует незаметно.</p>` },
+
+ { d:'adv', t:'mc', a:2,
+   q:String.raw`\[\sqrt{x+3}=x^2-3\] How many real solutions does the given equation have?`,
+   o:['Zero', 'One', 'Two', 'Three'],
+   dz:[String.raw`\sqrt{x+3}=x^2-3`], sol:[String.raw`y=\sqrt{x+3}`, 'y=x^2-3', {l:'(-2,1)', lab:true}], b:[-5,5,-4,6],
+   e:String.raw`Одно решение видно сразу: при \(x=-2\) обе части равны 1. Второе — справа, около \(x=2.3\). Больше пересечений нет.` + DZ([
+     'Введи <code>y=sqrt(x+3)</code> и <code>y=x^2-3</code>.',
+     'Посчитай пересечения: <b>(−2, 1)</b> и примерно <b>(2.3, 2.3)</b>.',
+     'Их два.']) +
+   String.raw`<p>Ловушка «One»: рассматривать только положительные \(x\). Корень определён начиная с \(x=-3\).</p>` },
+
+ { d:'adv', t:'mc', a:2,
+   q:String.raw`A patient receives 80 milligrams of a dye used for medical imaging. The amount of dye remaining in the body, in milligrams, \(t\) hours later is modeled by \(D(t)=80\left(\frac12\right)^{t/6}\). According to the model, after how many hours will 5 milligrams of the dye remain?`,
+   o:['12', '18', '24', '96'],
+   dz:[String.raw`y=80\left(\frac{1}{2}\right)^{\frac{x}{6}}`, 'y=5'], sol:[{l:'(24,5)', lab:true}], b:[-3,40,-5,90],
+   e:String.raw`\(80\to40\to20\to10\to5\) — четыре уменьшения вдвое. Каждое занимает 6 часов: \(4\cdot6=24\).` + DZ([
+     'Введи <code>y=80(1/2)^(x/6)</code> и <code>y=5</code>.',
+     String.raw`Окно: \(x\) от 0 до 40, \(y\) от 0 до 90.`,
+     'Пересечение <b>(24, 5)</b>.']) +
+   String.raw`<p>Ловушка 96: \(\frac{80}{5}=16\) умножить на 6. Уменьшение вдвое происходит 4 раза, а не 16.</p>` },
+
+ { d:'adv', t:'spr', acc:['8'],
+   q:String.raw`\[4^{x+1}=8^{x-2}\] What is the solution to the given equation?`,
+   dz:['4^{x+1}=8^{x-2}'], sol:['y=2(x+1)', 'y=3(x-2)', {l:'(8,18)', lab:true}], b:[-4,14,-10,30],
+   e:String.raw`Приведём к основанию 2: \(2^{2(x+1)}=2^{3(x-2)}\Rightarrow2x+2=3x-6\Rightarrow x=8\).` + DZ([
+     String.raw`Введи уравнение как есть: Desmos нарисует вертикальную линию \(x=8\).`,
+     'Если рисовать две функции, пересечение будет на высоте 262,144. Такое окно искать неудобно.',
+     'Поэтому уравнение одной строкой здесь выгоднее.']) +
+   String.raw`<p>Ловушка: приравнять показатели \(x+1=x-2\). Так можно, только когда основания одинаковые.</p>` },
+
+ { d:'adv', t:'mc', a:1,
+   q:'A rectangular garden will be enclosed by 120 feet of fencing. What is the maximum possible area, in square feet, of the garden?',
+   o:['800', '900', '1,800', '3,600'],
+   sol:['y=x(60-x)', {l:'(30,900)', lab:true}], b:[-5,65,-100,1000],
+   e:String.raw`Длина и ширина в сумме дают \(120/2=60\). Площадь \(A=x(60-x)\) максимальна при \(x=30\): \(30\cdot30=900\).` + DZ([
+     String.raw`Обозначь одну сторону \(x\), тогда другая \(60-x\).`,
+     String.raw`Введи <code>y=x(60-x)</code>, окно \(x\) от 0 до 60, \(y\) от 0 до 1000.`,
+     'Кликни на вершину: <b>(30, 900)</b>.']) +
+   String.raw`<p>Ловушка 3,600: взять \(y=x(120-x)\). 120 — это периметр, то есть все четыре стороны.</p>` },
+
+ { d:'adv', t:'mc', a:3,
+   q:String.raw`\[f(x)=x^2-x-12\] For which values of \(x\) is \(f(x)\lt0\)?`,
+   o:[String.raw`\(x\lt-3\) or \(x\gt4\)`, String.raw`\(-4\lt x\lt3\)`, String.raw`\(x\lt-4\) or \(x\gt3\)`, String.raw`\(-3\lt x\lt4\)`],
+   dz:['f(x)=x^2-x-12'], sol:[{l:'(-3,0)', lab:true}, {l:'(4,0)', lab:true}, 'f(x)<0'], b:[-7,8,-14,10],
+   e:String.raw`\(x^2-x-12=(x-4)(x+3)\), нули \(-3\) и \(4\). Ветви вверх, поэтому функция отрицательна <b>между</b> нулями.` + DZ([
+     'Введи функцию и кликни на нули: <b>−3</b> и <b>4</b>.',
+     'Введи <code>f(x)&lt;0</code>: Desmos закрасит нужный промежуток.',
+     String.raw`Это \(-3\lt x\lt4\).`]) +
+   String.raw`<p>Ловушка: перепутать знаки нулей. Множитель \(x-4\) даёт ноль \(+4\).</p>` },
+
+ { d:'adv', t:'spr', acc:['20'],
+   q:String.raw`The functions \(f\) and \(g\) are defined by \(f(x)=x^2-5\) and \(g(x)=3x-1\). What is the value of \(f(g(2))\)?`,
+   dz:['f(x)=x^2-5', 'g(x)=3x-1'], sol:['f(g(2))'], b:[-8,8,-8,22],
+   e:String.raw`Сначала внутренняя функция: \(g(2)=5\). Затем \(f(5)=25-5=20\).` + DZ([
+     'Введи обе функции с именами.',
+     'Напиши <code>f(g(2))</code>.',
+     'Desmos сразу покажет <b>20</b>.']) +
+   String.raw`<p>Ловушка \(-4\): это \(g(f(2))\). Порядок важен, начинать нужно изнутри.</p>` },
+
+ { d:'adv', t:'mc', a:1,
+   q:String.raw`\[\frac1x+\frac1{x+3}=\frac12\] What is the positive solution to the given equation?`,
+   o:['2', '3', '6', '12'],
+   dz:[String.raw`y=\frac{1}{x}+\frac{1}{x+3}`, String.raw`y=\frac{1}{2}`], sol:[{l:'(3,0.5)', lab:true}], b:[-6,8,-2,3],
+   e:String.raw`Умножим на \(2x(x+3)\): \(2(2x+3)=x^2+3x\Rightarrow x^2-x-6=0\Rightarrow x=3\) или \(x=-2\). Положительное решение 3.` + DZ([
+     'Введи <code>y=1/x+1/(x+3)</code> и <code>y=1/2</code>.',
+     'Справа от нуля одно пересечение: <b>(3, 0.5)</b>.',
+     String.raw`Второе пересечение \((-2,\ 0.5)\) отрицательное.`]) +
+   '<p>Ловушка 2: потерять знак у второго корня.</p>' },
+
+ { d:'adv', t:'spr', acc:['-6'],
+   q:String.raw`The function \(f\) is defined by \(f(x)=x^2-4x+1\), and \(g(x)=f(x+2)-3\). What is the minimum value of \(g(x)\)?`,
+   dz:['f(x)=x^2-4x+1', 'g(x)=f(x+2)-3'], sol:[{l:'(2,-3)', lab:true}, {l:'(0,-6)', lab:true}], b:[-6,8,-8,10],
+   e:String.raw`Вершина \(f\): \((2,-3)\). Сдвиг на 2 влево и на 3 вниз даёт вершину \(g\): \((0,-6)\). Минимум \(-6\).` + DZ([
+     String.raw`Введи \(f\), затем <code>g(x)=f(x+2)-3</code>. Подставлять вручную не нужно.`,
+     String.raw`Кликни на вершину графика \(g\): <b>(0, −6)</b>.`,
+     'Минимальное значение <b>−6</b>.']) +
+   String.raw`<p>Горизонтальный сдвиг не меняет минимум, на него влияет только \(-3\). Поэтому \(-3-3=-6\).</p>` },
+
+ { d:'adv', t:'mc', a:2,
+   q:String.raw`A biologist estimates the number of insects in a colony \(t\) weeks after a study began using the function \(P(t)=240(1.5)^{t/4}\). According to the function, how many insects are in the colony 12 weeks after the study began?`,
+   o:['360', '540', '810', '1,080'],
+   dz:[String.raw`P(x)=240(1.5)^{\frac{x}{4}}`], sol:['P(12)', {l:'(12,810)', lab:true}], b:[-2,16,-100,1200],
+   e:String.raw`\(P(12)=240(1.5)^{12/4}=240(1.5)^3=240\cdot3.375=810\).` + DZ([
+     String.raw`Введи <code>P(x)=240(1.5)^(x/4)</code>. Следи, чтобы вся дробь \(x/4\) была в показателе.`,
+     'Напиши <code>P(12)</code>.',
+     'Ответ <b>810</b>.']) +
+   String.raw`<p>Ловушка 1,080: \(240\cdot1.5\cdot3\), то есть умножить на 3 вместо возведения в степень. 540 — это 8 недель.</p>` },
+
+ /* ---------- Problem-Solving & Data Analysis ---------- */
+ { d:'psda', t:'mc', a:2,
+   q:'If 35% of a number is 84, what is 15% of the number?',
+   o:['12.6', '29.4', '36', '240'],
+   sol:['0.35x=84', String.raw`0.15\cdot240`], b:[-50,300,-10,10],
+   e:String.raw`Число: \(84/0.35=240\). Тогда \(0.15\cdot240=36\).` + DZ([
+     'Введи <code>84/0.35</code> → 240.',
+     'Введи <code>0.15*240</code> → <b>36</b>.',
+     'Одной строкой: <code>84/0.35*0.15</code>.']) +
+   '<p>Ловушка 12.6: взять 15% от 84. Ловушка 240: остановиться на самом числе.</p>' },
+
+ { d:'psda', t:'spr', acc:['79.2'],
+   q:'A car travels at a constant speed of 54 miles per hour. What is the speed of the car, in feet per second? (1 mile = 5,280 feet)',
+   sol:[String.raw`\frac{54\cdot5280}{3600}`],
+   e:String.raw`\(54\ \text{миль/ч}=54\cdot5280\ \text{футов за}\ 3600\ \text{с}\): \(\frac{54\cdot5280}{3600}=79.2\).` + DZ([
+     'Введи <code>54*5280/3600</code>.',
+     'Ответ <b>79.2</b>.',
+     'Проверь направление: футов в секунду должно быть больше, чем миль в час (примерно в 1.5 раза).']) +
+   '<p>Ловушка 4,752: разделить на 60 вместо 3600. В часе 60 минут по 60 секунд.</p>' },
+
+ /* ---------- Geometry & Trigonometry ---------- */
+ { d:'geo', t:'mc', a:1,
+   q:String.raw`The volume of a sphere is \(288\pi\) cubic inches. What is the diameter, in inches, of the sphere?`,
+   o:['6', '12', '18', '72'],
+   sol:[String.raw`y=\frac{4}{3}\pi x^3`, String.raw`y=288\pi`, {l:'(6,904.8)', lab:true}], b:[-2,10,-100,1200],
+   e:String.raw`\(\frac43\pi r^3=288\pi\Rightarrow r^3=216\Rightarrow r=6\). Диаметр 12.` + DZ([
+     'Введи <code>y=4/3*pi*x^3</code> и <code>y=288pi</code>.',
+     String.raw`Пересечение при \(x=6\) — это радиус.`,
+     'Диаметр вдвое больше: <b>12</b>.']) +
+   String.raw`<p>Ловушка 6: ответить радиусом. Ловушка 72: \(216/3\) вместо кубического корня.</p>` },
+
+ { d:'geo', t:'spr', acc:['8'],
+   q:'In a right triangle, one leg is 7 units longer than the other leg. The length of the hypotenuse is 17 units. What is the length, in units, of the shorter leg?',
+   sol:['y=x^2+(x+7)^2', 'y=289', {l:'(8,289)', lab:true}], b:[-20,14,-50,400],
+   e:String.raw`\(x^2+(x+7)^2=289\Rightarrow2x^2+14x-240=0\Rightarrow x^2+7x-120=0\Rightarrow(x-8)(x+15)=0\). Длина 8.` + DZ([
+     'Введи <code>y=x^2+(x+7)^2</code> и <code>y=289</code>.',
+     'Справа от нуля пересечение <b>(8, 289)</b>.',
+     'Это короткий катет. Второй катет 15.']) +
+   '<p>Ловушка 15: это длинный катет. Тройку 8–15–17 полезно помнить.</p>' }
+];
+const N = Q.length;
+console.assert(N === 20, 'Desmos Set 6 must have 20 problems');
+
+/* =====================================================================
+   STATE
+   ===================================================================== */
+const $ = id => document.getElementById(id);
+let st = fresh();
+let viewing = null;     // finished attempt shown read-only
+let filter = 'all';
+function fresh() { return { v: 1, ans: Array(N).fill(null), checked: Array(N).fill(false), calc: Array(N).fill(null) }; }
+function valid(p) {
+  return p && p.v === 1 && Array.isArray(p.ans) && p.ans.length === N && Array.isArray(p.checked) && p.checked.length === N;
+}
+function save() {
+  if (viewing) return;
+  const any = st.ans.some(answered) || st.checked.some(Boolean) || st.calc.some(Boolean);
+  SatStore.setProgress(HW_ID, any ? Object.assign({ savedAt: Date.now() }, st) : null);
+}
+
+/* =====================================================================
+   HELPERS
+   ===================================================================== */
+function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+function math(el) {
+  if (window.renderMathInElement) renderMathInElement(el, { delimiters: [{ left: '\\[', right: '\\]', display: true }, { left: '\\(', right: '\\)', display: false }], throwOnError: false });
+  else setTimeout(() => math(el), 250);
+}
+function answered(v) { return v !== null && v !== undefined && v !== ''; }
+function parseNum(s) {
+  s = String(s || '').trim();
+  if (/^-?(\d+\.?\d*|\.\d+)$/.test(s)) return parseFloat(s);
+  const m = s.match(/^(-?)(\d+\.?\d*|\.\d+)\/(\d+\.?\d*|\.\d+)$/);
+  if (m && parseFloat(m[3]) !== 0) return (m[1] ? -1 : 1) * parseFloat(m[2]) / parseFloat(m[3]);
+  return NaN;
+}
+function isCorrect(q, v) {
+  if (!answered(v)) return false;
+  if (q.t === 'mc') return v === q.a;
+  const n = parseNum(v); if (isNaN(n)) return false;
+  return q.acc.some(a => Math.abs(parseNum(a) - n) < 1e-9);
+}
+function toast(msg) { const t = $('toast'); t.textContent = msg; t.hidden = false; clearTimeout(toast._t); toast._t = setTimeout(() => { t.hidden = true; }, 3500); }
+function fmtDate(ts) { try { return new Date(ts).toLocaleString('ru-RU', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }); } catch (e) { return new Date(ts).toISOString().slice(0, 16).replace('T', ' '); } }
+function curAns(i) { return viewing ? viewing.ans[i] : st.ans[i]; }
+function isLocked(i) { return viewing ? true : st.checked[i]; }
+const wide = () => window.matchMedia('(min-width: 1100px)').matches;
+
+/* =====================================================================
+   RENDER
+   ===================================================================== */
+function cardHTML(i) {
+  const q = Q[i], a = curAns(i), locked = isLocked(i), ok = isCorrect(q, a);
+  let body = '';
+  if (q.t === 'mc') {
+    body = q.o.map((t, k) => {
+      let cls = 'opt';
+      if (locked) { if (k === q.a) cls += ' correct'; else if (k === a) cls += ' wrong'; }
+      else if (k === a) cls += ' sel';
+      return '<button class="' + cls + '" data-k="' + k + '"' + (locked ? ' disabled' : '') + '><span class="l">' + LETTERS[k] + '</span><span>' + t + '</span></button>';
+    }).join('');
+  } else {
+    body = '<div class="spr"><input inputmode="decimal" autocomplete="off" spellcheck="false" aria-label="Ответ" value="' + esc(a || '') + '"' + (locked ? ' disabled' : '') + '><span class="pv"></span></div>' +
+      (locked ? '' : '<div class="spr-hint">Целое число, десятичная дробь (2.5) или дробь (5/2)</div>');
+  }
+  let foot = '';
+  if (locked) {
+    const skip = !answered(a);
+    const right = q.t === 'mc' ? LETTERS[q.a] : q.acc[0];
+    foot = '<div class="qfoot"><span class="verdict ' + (ok ? 'ok' : 'no') + '">' +
+      (ok ? '✓ Верно' : (skip ? '– Нет ответа' : '✕ Неверно') + ' · правильный ответ: ' + esc(right)) + '</span></div>' +
+      '<div class="expl"><b>Разбор.</b> ' + q.e + '<div><button class="btn small ghost solbtn" data-sol>Решение в Desmos</button></div></div>';
+  } else {
+    foot = '<div class="qfoot"><button class="btn small" data-check' + (answered(a) ? '' : ' disabled') + '>Проверить</button></div>';
+  }
+  return '<div class="qhead"><span class="qno">' + (i + 1) + '</span><span class="qtag">' + DOM[q.d] + '</span>' +
+    '<button class="dzbtn" data-calc>Desmos</button>' +
+    '<span class="qkind">' + (q.t === 'mc' ? 'выбор ответа' : 'свой ответ') + '</span></div>' +
+    '<div class="qtext">' + q.q + '</div>' + body + foot;
+}
+function renderCard(i) {
+  const el = $('q' + i);
+  const locked = isLocked(i), ok = isCorrect(Q[i], curAns(i));
+  el.className = 'q' + (locked ? (ok ? ' done-ok' : ' done-no') : '') + (calcOpen() && i === calcQ ? ' calc-on' : '');
+  el.innerHTML = cardHTML(i);
+  wireCard(i);
+  math(el);
+  applyFilter();
+  if (i === calcQ) updCalcHead();
+}
+function wireCard(i) {
+  const el = $('q' + i), q = Q[i];
+  if (isLocked(i)) return;
+  if (q.t === 'mc') {
+    el.querySelectorAll('.opt').forEach(b => b.addEventListener('click', () => {
+      const k = +b.dataset.k;
+      st.ans[i] = st.ans[i] === k ? null : k;
+      save(); renderCard(i);
+    }));
+  } else {
+    const inp = el.querySelector('input'), pv = el.querySelector('.pv'), chk = el.querySelector('[data-check]');
+    const upd = () => {
+      const f = inp.value.match(/^(-?)([\d.]+)\/([\d.]+)$/);
+      pv.innerHTML = f ? '= \\(' + f[1] + '\\frac{' + f[2] + '}{' + f[3] + '}\\)' : '';
+      math(pv);
+    };
+    inp.addEventListener('input', () => {
+      let v = inp.value.replace(/[^0-9./-]/g, '').replace(/(?!^)-/g, '').replace(/\/(?=.*\/)/g, '');
+      v = v.slice(0, v.startsWith('-') ? 6 : 5);
+      inp.value = v; st.ans[i] = v || null; save(); upd();
+      chk.disabled = !v || isNaN(parseNum(v));
+    });
+    inp.addEventListener('keydown', e => { if (e.key === 'Enter' && !chk.disabled) chk.click(); });
+    upd();
+    if (answered(st.ans[i]) && isNaN(parseNum(st.ans[i]))) chk.disabled = true;
+  }
+  const chk = el.querySelector('[data-check]');
+  if (chk) chk.addEventListener('click', () => {
+    if (!answered(st.ans[i])) return;
+    st.checked[i] = true; save(); renderCard(i); updProgress();
+  });
+}
+function renderAll() {
+  const list = $('qlist'); list.innerHTML = '';
+  for (let i = 0; i < N; i++) {
+    const d = document.createElement('div'); d.id = 'q' + i; d.dataset.i = i; list.appendChild(d);
+    renderCard(i);
+  }
+  $('submit-row').hidden = !!viewing;
+  $('intro-card').hidden = !!viewing;
+  updProgress();
+}
+// Desmos buttons inside cards (delegated, so they work on locked cards too)
+$('qlist').addEventListener('click', e => {
+  const card = e.target.closest('.q'); if (!card) return;
+  const i = +card.dataset.i;
+  if (e.target.closest('[data-calc]')) openCalc(i, true);
+  else if (e.target.closest('[data-sol]')) { openCalc(i, true); showSolution(); }
+});
+function updProgress() {
+  const checked = i => viewing ? true : st.checked[i];
+  let done = 0, ok = 0;
+  for (let i = 0; i < N; i++) if (checked(i)) { done++; if (isCorrect(Q[i], curAns(i))) ok++; }
+  $('prog-left').innerHTML = viewing ? 'Просмотр сданной попытки' : 'Проверено: <b>' + done + ' / ' + N + '</b>';
+  $('prog-right').innerHTML = 'Верно: <b>' + ok + '</b>' + (done - ok ? ' · ошибок: <b>' + (done - ok) + '</b>' : '');
+  $('tr-ok').style.width = (ok / N * 100) + '%';
+  $('tr-no').style.width = ((done - ok) / N * 100) + '%';
+}
+function applyFilter() {
+  let shown = 0;
+  for (let i = 0; i < N; i++) {
+    const el = $('q' + i); if (!el) continue;
+    const locked = isLocked(i), ok = isCorrect(Q[i], curAns(i));
+    const vis = filter === 'all' || (filter === 'open' && !locked) || (filter === 'wrong' && locked && !ok);
+    el.hidden = !vis; if (vis) shown++;
+  }
+  $('empty-note').hidden = shown > 0;
+}
+$('filters').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  filter = b.dataset.f;
+  [...$('filters').children].forEach(x => x.classList.toggle('on', x === b));
+  applyFilter();
+});
+
+/* =====================================================================
+   BUILT-IN DESMOS — one graphing calculator, a separate saved graph per problem
+   ===================================================================== */
+let calcG = null, calcQ = 0, calcT = 0, desmosLoading = false, desmosFailed = false, calcCbs = [];
+let viewCalc = Array(N).fill(null);   // graphs while looking at a finished attempt (not saved)
+function calcStore() { return viewing ? viewCalc : st.calc; }
+function calcOpen() { return document.body.classList.contains('calc-open'); }
+function loadDesmos(cb) {
+  if (window.Desmos) return cb();
+  if (desmosFailed) return;
+  calcCbs.push(cb);
+  if (desmosLoading) return;
+  desmosLoading = true;
+  const sc = document.createElement('script'); sc.src = DESMOS_SRC;
+  sc.onload = () => { desmosLoading = false; const c = calcCbs; calcCbs = []; c.forEach(f => f()); };
+  sc.onerror = () => {
+    desmosLoading = false; desmosFailed = true; calcCbs = [];
+    $('calc-g').hidden = true; $('calc-msg').hidden = false;
+    $('calc-msg').innerHTML = 'Не удалось загрузить калькулятор Desmos. Проверь подключение к интернету (или API-ключ Desmos в коде страницы).<br><br>Пока можно решать в отдельной вкладке: <a href="https://www.desmos.com/calculator" target="_blank" rel="noopener">desmos.com/calculator</a>.';
+  };
+  document.head.appendChild(sc);
+}
+function initCalc() {
+  if (calcG) return;
+  const dark = document.documentElement.dataset.theme === 'dark' ||
+    (document.documentElement.dataset.theme !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+  calcG = Desmos.GraphingCalculator($('calc-g'), {
+    keypad: true, expressions: true, settingsMenu: true, zoomButtons: true, expressionsTopbar: true,
+    pointsOfInterest: true, trace: true, images: false, folders: false, notes: false, links: false,
+    border: false, invertedColors: dark
+  });
+  calcG.observeEvent('change', () => { clearTimeout(calcT); calcT = setTimeout(storeCalc, 600); });
+  new ResizeObserver(() => { calcG && calcG.resize(); }).observe($('calc-g'));
+  loadQ(calcQ);
+}
+function storeCalc() {
+  clearTimeout(calcT);
+  if (!calcG) return;
+  const s = calcG.getState();
+  const empty = !s.expressions || !s.expressions.list || s.expressions.list.every(x => !x.latex && x.type !== 'table');
+  calcStore()[calcQ] = empty ? null : s;
+  save();
+}
+function loadQ(i) {
+  if (!calcG) return;
+  const s = calcStore()[i];
+  if (s) { try { calcG.setState(s); return; } catch (e) {} }
+  calcG.setBlank();
+  if (Q[i].b) setBounds(Q[i].b);
+}
+function setBounds(b) { try { calcG.setMathBounds({ left: b[0], right: b[1], bottom: b[2], top: b[3] }); } catch (e) {} }
+function expr(x, id) {
+  if (typeof x === 'string') return { id: id, latex: x };
+  if (x.t) return { id: id, type: 'table', columns: x.t.map(c => ({ latex: c[0], values: c.slice(1) })) };
+  return { id: id, latex: x.l, showLabel: !!x.lab };
+}
+function updCalcHead() {
+  const q = Q[calcQ];
+  $('calc-title').textContent = 'Desmos · задача ' + (calcQ + 1);
+  $('calc-givens').hidden = !q.dz;
+  $('calc-sol').hidden = !isLocked(calcQ);
+}
+function setPanel(open) {
+  document.body.classList.toggle('calc-open', open);
+  document.querySelectorAll('.q').forEach(el => el.classList.toggle('calc-on', open && +el.dataset.i === calcQ));
+  if (open) loadDesmos(() => { initCalc(); calcG.resize(); });
+  else if (calcG) storeCalc();
+}
+function openCalc(i, scroll) {
+  if (i !== calcQ) {
+    if (calcG) storeCalc();
+    calcQ = i;
+    loadQ(i);
+  }
+  updCalcHead();
+  setPanel(true);
+  if (scroll && !wide()) setTimeout(() => $('q' + i).scrollIntoView({ behavior: 'smooth', block: 'start' }), 30);
+}
+function insertGivens() {
+  const q = Q[calcQ]; if (!q.dz) return;
+  loadDesmos(() => {
+    initCalc();
+    q.dz.forEach((x, k) => calcG.setExpression(expr(x, 'g' + k)));
+    if (q.b) setBounds(q.b);
+    toast('Условие задачи ' + (calcQ + 1) + ' вставлено. На экзамене его придётся вводить самому.');
+  });
+}
+function showSolution() {
+  const q = Q[calcQ];
+  loadDesmos(() => {
+    initCalc();
+    calcG.setBlank();
+    (q.dz || []).forEach((x, k) => calcG.setExpression(expr(x, 'g' + k)));
+    (q.sol || []).forEach((x, k) => calcG.setExpression(expr(x, 's' + k)));
+    if (q.b) setBounds(q.b);
+  });
+}
+$('calc-givens').addEventListener('click', insertGivens);
+$('calc-sol').addEventListener('click', showSolution);
+$('calc-clear').addEventListener('click', () => { if (calcG) { calcG.setBlank(); if (Q[calcQ].b) setBounds(Q[calcQ].b); } });
+$('calc-close').addEventListener('click', () => setPanel(false));
+$('calc-fab').addEventListener('click', () => openCalc(calcQ, false));
+$('calc-tall').addEventListener('click', () => {
+  const p = $('calc-panel'); p.classList.toggle('tall');
+  $('calc-tall').textContent = p.classList.contains('tall') ? '⤡' : '⤢';
+});
+window.addEventListener('pagehide', () => { if (calcG) storeCalc(); });
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && calcG) storeCalc(); });
+function firstOpen() { const k = st.checked.findIndex(c => !c); return k < 0 ? 0 : k; }
+
+/* ---------- отчёт учителю (Google Sheets) ---------- */
+function hwPayload(a) {
+  const items = Q.map((q, i) => {
+    const v = a.ans[i];
+    return { n: i + 1, d: DOM[q.d], s: q.t === 'mc' ? 'Multiple choice' : 'Student-produced response',
+      y: !answered(v) ? '' : (q.t === 'mc' ? LETTERS[v] : String(v)), k: q.t === 'mc' ? LETTERS[q.a] : q.acc[0],
+      ok: isCorrect(q, v) ? 1 : 0, x: SatStore.plain(q.q.replace(/<svg[\s\S]*?<\/svg>/g, ' '), 240) };
+  });
+  return {
+    id: SatStore.attemptId(HW_ID, a.id), kind: 'math', test: 'Math Desmos Set 6', testId: HW_ID, type: 'HW',
+    score: a.correct + '/' + a.total, correct: a.correct, total: a.total, minutes: null,
+    summary: SatStore.summarize(items), finishedAt: new Date(a.finishedAt).toISOString(),
+    details: { v: 1, items: items, domains: SatStore.domains(items) }
+  };
+}
+
+/* =====================================================================
+   SUBMIT / RESULTS / HISTORY
+   ===================================================================== */
+function showResult(a, justSubmitted) {
+  clearTimeout(calcT);
+  if (calcG && !justSubmitted && !viewing) storeCalc();
+  viewing = a; viewCalc = Array(N).fill(null); loadQ(calcQ);
+  const pct = Math.round(a.correct / a.total * 100);
+  $('res-date').textContent = 'Сдано ' + fmtDate(a.finishedAt);
+  $('res-score').textContent = a.correct + '/' + a.total;
+  $('res-sub').textContent = pct + '% · ' + (pct >= 85 ? 'Отличная работа!' : pct >= 60 ? 'Хорошо — разбери ошибки ниже.' : 'Стоит разобрать ошибки и решить ещё раз.');
+  const s = {}; ORDER.forEach(d => s[d] = { c: 0, n: 0 });
+  Q.forEach((q, i) => { s[q.d].n++; if (isCorrect(q, a.ans[i])) s[q.d].c++; });
+  $('res-domains').innerHTML = ORDER.map(d => '<div class="drow"><div class="dl"><span>' + DOM[d] + '</span><b>' + s[d].c + ' / ' + s[d].n + '</b></div><div class="bar"><i style="width:' + Math.round(s[d].c / s[d].n * 100) + '%"></i></div></div>').join('');
+  $('result-card').hidden = false;
+  SatStore.sendBox($('res-send'), () => hwPayload(a));
+  $('btn-redo').textContent = (st.ans.some(answered) || st.checked.some(Boolean)) ? 'Вернуться к текущей попытке' : 'Решить заново';
+  filter = a.correct < a.total ? 'wrong' : 'all';
+  [...$('filters').children].forEach(x => x.classList.toggle('on', x.dataset.f === filter));
+  renderAll();
+  window.scrollTo(0, 0);
+}
+function backToWork() {
+  clearTimeout(calcT);
+  viewing = null; $('result-card').hidden = true;
+  calcQ = firstOpen(); loadQ(calcQ);
+  filter = 'all'; [...$('filters').children].forEach(x => x.classList.toggle('on', x.dataset.f === 'all'));
+  renderAll(); renderHistory();
+}
+$('btn-submit').addEventListener('click', () => {
+  const open = st.checked.filter(c => !c).length;
+  const msg = (open ? 'Не проверено задач: ' + open + '. Они будут проверены сейчас (без ответа — считается ошибкой).\n\n' : '') + 'Сдать сет?';
+  if (!confirm(msg)) return;
+  const correct = Q.reduce((c, q, i) => c + (isCorrect(q, st.ans[i]) ? 1 : 0), 0);
+  const att = { id: String(Date.now()), finishedAt: Date.now(), ans: st.ans.slice(), correct: correct, total: N, score: correct + '/' + N };
+  clearTimeout(calcT);
+  SatStore.addAttempt(HW_ID, att);   // also clears saved progress
+  SatStore.report(hwPayload(att));   // результат — учителю
+  st = fresh();
+  renderHistory();
+  showResult(att, true);
+});
+$('btn-reset').addEventListener('click', () => {
+  if (!confirm('Стереть все ответы и графики этой попытки и начать заново?')) return;
+  clearTimeout(calcT);
+  st = fresh(); SatStore.clearProgress(HW_ID);
+  calcQ = 0; loadQ(0);
+  renderAll(); window.scrollTo(0, 0);
+});
+$('btn-redo').addEventListener('click', () => { backToWork(); window.scrollTo(0, 0); });
+function renderHistory() {
+  const at = SatStore.getAttempts(HW_ID).slice().reverse();
+  $('history-card').hidden = !at.length;
+  if (!at.length) return;
+  $('history-body').innerHTML = '<table class="hist"><tr><th>Дата</th><th>Результат</th><th></th></tr>' +
+    at.map(a => '<tr><td>' + esc(fmtDate(a.finishedAt)) + '</td><td class="sc">' + a.correct + '/' + a.total + '</td>' +
+      '<td class="go"><button class="btn ghost small" data-open="' + esc(a.id) + '">Смотреть</button></td></tr>').join('') + '</table>';
+  $('history-body').querySelectorAll('[data-open]').forEach(b => b.addEventListener('click', () => {
+    const a = SatStore.getAttempts(HW_ID).find(x => x.id === b.dataset.open);
+    if (a) showResult(a);
+  }));
+}
+
+/* =====================================================================
+   LOGIN + RESTORE
+   ===================================================================== */
+SatStore.requireLogin().then(() => {
+  const p = SatStore.getProgress(HW_ID);
+  if (valid(p)) {
+    st = { v: 1, ans: p.ans, checked: p.checked.map(Boolean),
+      calc: Array.isArray(p.calc) && p.calc.length === N ? p.calc : Array(N).fill(null) };
+    const n = st.checked.filter(Boolean).length;
+    if (n) toast('Прогресс восстановлен: проверено ' + n + ' из ' + N);
+  } else if (p) SatStore.clearProgress(HW_ID);
+  calcQ = firstOpen();
+  renderAll();
+  renderHistory();
+  if (wide()) openCalc(calcQ, false);   // on a big screen the calculator is docked on the right from the start
+});
+</script>
+</body>
+</html>
