@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SAT Math · Desmos Set 7</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+  :root {
+    --navy: #0C2340; --accent: #7A3FE0; --accent2: #0B5FFF; --gold: #C9A227;
+    --bg: #F6F7F9; --card-bg: #ffffff; --ink: #1B2430; --muted: #5A6577; --line: #DCE1E9; --head: #0C2340;
+    --good: #0E9F6E; --bad: #C0392B; --sel-bg: rgba(122,63,224,0.10); --dz: #2F7D32; --dz-bg: rgba(47,125,50,0.08);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { --bg: #0B1220; --card-bg: #16203A; --ink: #E7ECF5; --muted: #9AA7C0; --line: #2A3654; --head: #ffffff; --sel-bg: rgba(122,63,224,0.25); --dz: #6FCF73; --dz-bg: rgba(111,207,115,0.10); }
+  }
+  :root[data-theme="dark"] { --bg: #0B1220; --card-bg: #16203A; --ink: #E7ECF5; --muted: #9AA7C0; --line: #2A3654; --head: #ffffff; --sel-bg: rgba(122,63,224,0.25); --dz: #6FCF73; --dz-bg: rgba(111,207,115,0.10); }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html, body { margin: 0; }
+  body { background: var(--bg); color: var(--ink); font-family: 'Helvetica Neue', Arial, sans-serif; min-height: 100vh; padding-top: env(safe-area-inset-top, 0px); }
+  h1, h2, h3 { font-family: Georgia, serif; font-weight: 400; color: var(--head); margin: 0; }
+  button { font-family: inherit; cursor: pointer; color: inherit; }
+  .center { width: 100%; max-width: 760px; margin: 0 auto; padding: 28px 16px 80px; }
+  .topline { display: flex; justify-content: space-between; align-items: center; gap: 10px 16px; flex-wrap: wrap; margin-bottom: 14px; }
+  .back-link { font-size: 13px; color: var(--accent2); text-decoration: none; }
+  .kicker { display: inline-block; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); border: 1px solid var(--line); border-radius: 20px; padding: 4px 12px; margin-bottom: 12px; }
+  .card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 16px; padding: 20px 22px; margin-bottom: 14px; }
+  .card h3 { font-size: 17px; margin-bottom: 10px; }
+  .card p, .card li { font-size: 14.5px; line-height: 1.6; }
+  .card ul { margin: 6px 0 0; padding-left: 20px; }
+  .muted { color: var(--muted); }
+  .btn { border: none; border-radius: 12px; padding: 12px 20px; font-size: 14.5px; font-weight: 700; background: var(--navy); color: #fff; transition: opacity .15s, transform .1s; }
+  .btn:active { transform: scale(0.97); }
+  .btn:disabled { opacity: .35; cursor: default; }
+  .btn.ghost { background: var(--card-bg); color: var(--head); border: 1px solid var(--line); }
+  .btn.small { padding: 8px 14px; font-size: 13px; }
+  code, kbd { font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-size: .92em; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px; white-space: nowrap; }
+
+  /* sticky progress */
+  .sticky { position: sticky; top: 0; z-index: 5; background: var(--bg); padding: 10px 0 8px; margin: 0 0 6px; }
+  .prog-row { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); margin-bottom: 6px; gap: 10px; flex-wrap: wrap; }
+  .prog-row b { color: var(--head); }
+  .track { height: 6px; background: var(--line); border-radius: 6px; overflow: hidden; display: flex; }
+  .track i { display: block; height: 100%; }
+  .track .ok { background: var(--good); } .track .no { background: var(--bad); }
+  .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  .filters button { border: 1px solid var(--line); background: var(--card-bg); color: var(--head); border-radius: 20px; padding: 6px 13px; font-size: 12.5px; font-weight: 700; }
+  .filters button.on { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+  /* questions */
+  .q { background: var(--card-bg); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; margin-bottom: 14px; scroll-margin-top: 110px; transition: box-shadow .2s; }
+  .q.done-ok { border-left: 4px solid var(--good); }
+  .q.done-no { border-left: 4px solid var(--bad); }
+  .q.calc-on { box-shadow: 0 0 0 2px var(--dz); }
+  .qhead { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
+  .qno { background: var(--navy); color: #fff; font-weight: 800; font-size: 14px; border-radius: 6px; padding: 4px 10px; }
+  .qtag { font-size: 11.5px; color: var(--muted); letter-spacing: .3px; }
+  .qkind { margin-left: auto; font-size: 11px; font-weight: 700; color: var(--accent); border: 1px solid var(--accent); border-radius: 20px; padding: 2px 9px; }
+  .dzbtn { font-size: 12px; font-weight: 800; color: var(--dz); background: var(--dz-bg); border: 1px solid var(--dz); border-radius: 20px; padding: 3px 11px; }
+  .q.calc-on .dzbtn { background: var(--dz); color: #fff; }
+  .qtext { font-size: 16px; line-height: 1.6; margin: 0 0 14px; }
+  .qtext p { margin: 0 0 10px; }
+  .opt { display: flex; width: 100%; align-items: center; gap: 12px; text-align: left; border: 1.5px solid var(--line); border-radius: 12px; background: var(--card-bg); color: var(--ink); padding: 11px 14px; font-size: 15.5px; line-height: 1.45; margin-bottom: 9px; min-height: 48px; }
+  .opt .l { flex: none; width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid var(--muted); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px; color: var(--muted); }
+  .opt.sel { border-color: var(--accent); background: var(--sel-bg); }
+  .opt.sel .l { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .opt.correct { border-color: var(--good); background: rgba(14,159,110,.12); }
+  .opt.correct .l { background: var(--good); border-color: var(--good); color: #fff; }
+  .opt.wrong { border-color: var(--bad); background: rgba(192,57,43,.12); }
+  .opt.wrong .l { background: var(--bad); border-color: var(--bad); color: #fff; }
+  .opt:disabled { cursor: default; }
+  .spr { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .spr input { width: 170px; font-size: 19px; padding: 9px 11px; border: 1.5px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--ink); font-family: inherit; }
+  .spr input:focus { outline: none; border-color: var(--accent); }
+  .spr input:disabled { opacity: .8; }
+  .spr .pv { font-size: 15px; color: var(--muted); }
+  .spr-hint { font-size: 12px; color: var(--muted); margin-top: 6px; }
+  .qfoot { display: flex; align-items: center; gap: 12px; margin-top: 12px; flex-wrap: wrap; }
+  .verdict { font-size: 14px; font-weight: 700; }
+  .verdict.ok { color: var(--good); } .verdict.no { color: var(--bad); }
+  .expl { margin-top: 12px; font-size: 14.5px; line-height: 1.65; border-left: 3px solid var(--gold); padding: 2px 0 2px 12px; }
+  .expl p { margin: 6px 0 0; }
+  .dz { margin-top: 10px; background: var(--dz-bg); border: 1px solid var(--dz); border-radius: 10px; padding: 9px 12px; }
+  .dz > b:first-child { color: var(--dz); }
+  .dz ol { margin: 4px 0 0; padding-left: 20px; }
+  .dz li { margin: 2px 0; }
+  .solbtn { margin-top: 10px; }
+  table.mini { border-collapse: collapse; font-size: 14.5px; margin: 6px 0 14px; }
+  table.mini th, table.mini td { border: 1px solid var(--line); padding: 5px 12px; text-align: center; }
+  table.mini th { background: var(--bg); }
+  .hw-switch { display: inline-flex; gap: 6px; margin: 0 0 14px; flex-wrap: wrap; }
+  .hw-switch a { font-size: 13px; font-weight: 700; padding: 6px 14px; border-radius: 20px; border: 1px solid var(--line); color: var(--head); text-decoration: none; background: var(--card-bg); }
+  .hw-switch a.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+  /* results */
+  .scorebox { text-align: center; padding: 6px 0 10px; }
+  .score-big { font-family: Georgia, serif; font-size: 64px; color: var(--head); line-height: 1; }
+  .score-sub { font-size: 14px; color: var(--muted); margin-top: 6px; }
+  .drow { margin: 10px 0; }
+  .drow .dl { display: flex; justify-content: space-between; font-size: 13.5px; margin-bottom: 5px; }
+  .bar { height: 8px; background: var(--line); border-radius: 8px; overflow: hidden; }
+  .bar > i { display: block; height: 100%; background: var(--accent); border-radius: 8px; }
+  .hist { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .hist th { text-align: left; font-size: 12px; color: var(--muted); font-weight: 600; padding: 4px 6px 8px; }
+  .hist td { padding: 9px 6px; border-top: 1px solid var(--line); vertical-align: middle; }
+  .hist td.sc { font-family: Georgia, serif; font-size: 20px; color: var(--head); }
+  .hist td.go { text-align: right; }
+  .actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 18px; }
+  .toast { position: fixed; top: 70px; left: 50%; transform: translateX(-50%); background: var(--navy); color: #fff; padding: 10px 18px; border-radius: 20px; font-size: 13.5px; z-index: 40; box-shadow: 0 8px 24px rgba(0,0,0,.25); }
+
+  /* ===== built-in Desmos ===== */
+  #calc-panel { display: none; flex-direction: column; background: var(--card-bg); }
+  body.calc-open #calc-panel { display: flex; }
+  .calc-h { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+  .calc-h b { font-size: 13.5px; color: var(--head); margin-right: auto; white-space: nowrap; }
+  .cbtn { border: 1px solid var(--line); background: var(--card-bg); color: var(--head); border-radius: 8px; padding: 5px 10px; font-size: 12.5px; font-weight: 700; }
+  .cbtn.pri { border-color: var(--dz); color: var(--dz); background: var(--dz-bg); }
+  .cbtn.icon { padding: 5px 9px; }
+  #calc-g { flex: 1; min-height: 0; position: relative; }
+  #calc-msg { padding: 20px; font-size: 14px; line-height: 1.6; }
+  #calc-msg a { color: var(--accent2); }
+  #calc-fab { position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 14; border: none; border-radius: 26px; padding: 13px 18px; font-size: 14.5px; font-weight: 800; background: var(--dz); color: #fff; box-shadow: 0 8px 24px rgba(0,0,0,.25); }
+  body.calc-open #calc-fab { display: none; }
+  @media (min-width: 1100px) {
+    body.calc-open .layout { display: grid; grid-template-columns: minmax(0, 1fr) min(46vw, 680px); }
+    #calc-panel { position: sticky; top: 0; height: 100vh; border-left: 1px solid var(--line); }
+    #calc-tall { display: none; }
+  }
+  @media (max-width: 1099px) {
+    #calc-panel { position: fixed; left: 0; right: 0; bottom: 0; height: 56vh; z-index: 15; border-top: 1px solid var(--line); box-shadow: 0 -10px 30px rgba(0,0,0,.18); padding-bottom: env(safe-area-inset-bottom, 0px); border-radius: 16px 16px 0 0; overflow: hidden; }
+    #calc-panel.tall { height: 88vh; }
+    body.calc-open .center { padding-bottom: calc(56vh + 40px); }
+    .q { scroll-margin-top: 90px; }
+  }
+</style>
+<link rel="stylesheet" href="sat-theme.css">
+</head>
+<body>
+<div class="layout">
+<div class="center">
+  <div class="topline"><a class="back-link" href="index.html">← На главную</a><span data-userbar></span></div>
+  <div class="hw-switch"><a href="sat-math-hw-2.html">HW 2 · Desmos</a><a href="sat-math-desmos-1.html">Desmos Set 1</a><a href="sat-math-desmos-2.html">Desmos Set 2</a><a href="sat-math-desmos-3.html">Desmos Set 3</a><a href="sat-math-desmos-4.html">Desmos Set 4</a><a href="sat-math-desmos-5.html">Desmos Set 5</a><a href="sat-math-desmos-6.html">Desmos Set 6</a><a href="sat-math-desmos-7.html" class="on">Desmos Set 7</a><a href="sat-math-desmos-8.html">Desmos Set 8</a></div><br>
+  <span class="kicker">SAT Math · Оригинальный сет · Desmos</span>
+  <h1 style="font-size:30px; margin-bottom:6px;">Desmos Set 7 · Таблицы и статистика</h1>
+  <p class="muted" style="margin:0 0 18px; font-size:14.5px;">Задачи в стиле Digital SAT, которые быстрее и надёжнее решаются в графическом калькуляторе Desmos, чем на бумаге: системы, пересечения, вершины, регрессия, статистика, окружности. Калькулятор встроен прямо в страницу.</p>
+  <p class="muted" style="margin:-10px 0 18px; font-size:14.5px;">20 задач. В этом сете: регрессия по таблице, среднее и медиана, выбросы, проценты, вероятность, margin of error.</p>
+
+  <div class="card" id="intro-card">
+    <h3>Как делать</h3>
+    <ul>
+      <li>У каждой задачи есть кнопка <b style="color:var(--dz)">Desmos</b>. Она открывает калькулятор для этой задачи. <b>У каждой задачи свой график</b>: переключайся между задачами, и всё, что ты ввёл, останется на месте.</li>
+      <li>Цель сета — научиться <b>вводить условие в Desmos самостоятельно</b>, как на экзамене. Кнопка «Вставить условие» есть, но пользуйся ей, только если застрял: на SAT её не будет.</li>
+      <li>Полезные приёмы: клик по пересечению или вершине графика показывает координаты; для неизвестной константы Desmos предложит <b>ползунок</b>; таблица + <code>y1~mx1+b</code> даёт регрессию; <code>mean(L)</code>, <code>median(L)</code> считают статистику списка.</li>
+      <li>Выбери вариант или впиши ответ и нажми <b>«Проверить»</b>. После проверки появится разбор и кнопка «Решение в Desmos», которая покажет готовый график.</li>
+      <li>В задачах с полем для ответа можно писать целое число, десятичную дробь (<b>2.5</b>) или обычную дробь (<b>5/2</b>).</li>
+      <li><b>Прогресс и графики сохраняются</b> под твоим именем. Когда закончишь, нажми <b>«Сдать сет»</b> внизу.</li>
+    </ul>
+  </div>
+
+  <div class="card" id="result-card" hidden>
+    <p class="muted" id="res-date" style="text-align:center; font-size:13px; margin:0 0 6px;"></p>
+    <div class="scorebox"><div class="score-big" id="res-score">—</div><div class="score-sub" id="res-sub"></div></div>
+    <div id="res-send" style="margin-top:14px;"></div>
+    <div id="res-domains"></div>
+    <div class="actions">
+      <button class="btn" id="btn-redo">Решить заново</button>
+      <a class="btn ghost" href="index.html" style="text-decoration:none;">На главную</a>
+    </div>
+  </div>
+
+  <div class="sticky">
+    <div class="prog-row"><span id="prog-left"></span><span id="prog-right"></span></div>
+    <div class="track"><i class="ok" id="tr-ok"></i><i class="no" id="tr-no"></i></div>
+    <div class="filters" id="filters">
+      <button data-f="all" class="on">Все</button>
+      <button data-f="open">Не проверены</button>
+      <button data-f="wrong">Ошибки</button>
+    </div>
+  </div>
+
+  <div id="qlist"></div>
+  <p class="muted" id="empty-note" hidden>Здесь ничего нет.</p>
+
+  <div class="actions" id="submit-row">
+    <button class="btn" id="btn-submit">Сдать сет</button>
+    <button class="btn ghost" id="btn-reset">Начать заново</button>
+  </div>
+
+  <div class="card" id="history-card" style="margin-top:26px;" hidden><h3>Твои попытки</h3><div id="history-body"></div></div>
+  <p class="muted" style="margin:22px 0 0; font-size:12.5px; line-height:1.5;">Оригинальные тренировочные задачи в формате SAT. Это <b>не</b> материалы College Board. SAT® — зарегистрированный товарный знак College Board. Эта организация не связана с сайтом и не одобряла эти задания.</p>
+</div>
+
+<aside id="calc-panel" aria-label="Калькулятор Desmos">
+  <div class="calc-h">
+    <b id="calc-title">Desmos</b>
+    <button class="cbtn" id="calc-givens" title="Ввести данные из условия (на экзамене придётся вводить самому)">Вставить условие</button>
+    <button class="cbtn pri" id="calc-sol" title="Показать готовое решение на графике">Решение</button>
+    <button class="cbtn" id="calc-clear" title="Очистить график этой задачи">Очистить</button>
+    <button class="cbtn icon" id="calc-tall" title="Развернуть">⤢</button>
+    <button class="cbtn icon" id="calc-close" title="Скрыть калькулятор">✕</button>
+  </div>
+  <div id="calc-g"></div>
+  <div id="calc-msg" hidden></div>
+</aside>
+</div>
+<button id="calc-fab">Desmos</button>
+<div class="toast" id="toast" hidden></div>
+
+<script src="sat-store.js"></script>
+<script>
+const HW_ID = 'dset7';
+const DOM = { alg: 'Algebra', adv: 'Advanced Math', psda: 'Problem-Solving & Data Analysis', geo: 'Geometry & Trigonometry' };
+const ORDER = ['alg', 'adv', 'psda', 'geo'];
+const LETTERS = ['A', 'B', 'C', 'D'];
+
+// Desmos API key (personal key of this site).
+
+const DESMOS_KEY = 'ffa53026c00745869b58532805acbee7';
+const DESMOS_SRC = 'https://www.desmos.com/api/v1.10/calculator.js?apiKey=' + DESMOS_KEY;
+
+/* =====================================================================
+   QUESTIONS · d: domain · t: mc | spr · q: stem (HTML + KaTeX)
+   o: options · a: correct index · acc: accepted SPR answers · e: explanation
+   dz:  «Вставить условие» — только данные из условия (Desmos LaTeX; {t:[[col, ...vals], ...]} = таблица)
+   sol: что добавить к условию в «Решение в Desmos» ({l, lab} = выражение с подписью)
+   b:   окно графика [left, right, bottom, top]
+   ===================================================================== */
+const DZ = (steps) => '<div class="dz"><b>В Desmos:</b><ol>' + steps.map(s => '<li>' + s + '</li>').join('') + '</ol></div>';
+const Q = [
+ /* ---------- Algebra ---------- */
+ { d:'alg', t:'spr', acc:['83'],
+   q:String.raw`The table shows three values of \(x\) and their corresponding values of \(f(x)\) for the linear function \(f\).<table class="mini"><tr><th>\(x\)</th><td>3</td><td>7</td><td>11</td></tr><tr><th>\(f(x)\)</th><td>20</td><td>34</td><td>48</td></tr></table>What is the value of \(f(21)\)?`,
+   dz:[{t:[['x_1','3','7','11'],['y_1','20','34','48']]}], sol:[String.raw`y_1\sim mx_1+b`, '21m+b'], b:[-2,24,-5,95],
+   e:String.raw`Наклон \(\frac{34-20}{7-3}=3.5\). \(f(21)=48+3.5\cdot10=83\).` + DZ([
+     'Введи таблицу и <code>y1~mx1+b</code>: <b>m = 3.5, b = 9.5</b>.',
+     String.raw`\(R^2=1\), значит функция точно линейная.`,
+     'Введи <code>21m+b</code> → <b>83</b>.']) +
+   String.raw`<p>Ловушка 62: продолжить таблицу на один шаг (\(x=15\)) вместо нужного \(x=21\).</p>` },
+
+ { d:'alg', t:'mc', a:0,
+   q:String.raw`The table shows four values of \(x\) and their corresponding values of \(y\). There is a linear relationship between \(x\) and \(y\).<table class="mini"><tr><th>\(x\)</th><td>-2</td><td>0</td><td>4</td><td>6</td></tr><tr><th>\(y\)</th><td>11</td><td>8</td><td>2</td><td>-1</td></tr></table>Which equation represents this relationship?`,
+   o:[String.raw`\(y=-1.5x+8\)`, String.raw`\(y=-\frac23x+8\)`, String.raw`\(y=1.5x+8\)`, String.raw`\(y=-1.5x-8\)`],
+   dz:[{t:[['x_1','-2','0','4','6'],['y_1','11','8','2','-1']]}], sol:[String.raw`y_1\sim mx_1+b`, 'y=-1.5x+8'], b:[-5,9,-5,14],
+   e:String.raw`При \(x=0\) \(y=8\), это свободный член. Наклон \(\frac{2-8}{4-0}=-1.5\).` + DZ([
+     'Введи таблицу и <code>y1~mx1+b</code>.',
+     'Desmos покажет <b>m = −1.5</b> и <b>b = 8</b>.',
+     String.raw`Это \(y=-1.5x+8\).`]) +
+   String.raw`<p>Ловушка \(-\frac23\): перевёрнутый наклон, изменение \(x\) разделили на изменение \(y\).</p>` },
+
+ { d:'alg', t:'mc', a:1,
+   q:String.raw`The table shows three values of \(x\) and their corresponding values of \(f(x)\) for the linear function \(f\). The function \(g\) is defined by \(g(x)=-2x+38\).<table class="mini"><tr><th>\(x\)</th><td>2</td><td>5</td><td>8</td></tr><tr><th>\(f(x)\)</th><td>9</td><td>18</td><td>27</td></tr></table>For what value of \(x\) does \(f(x)=g(x)\)?`,
+   o:['5', '7', '24', '35'],
+   dz:[{t:[['x_1','2','5','8'],['y_1','9','18','27']]}, 'y=-2x+38'], sol:['y=3x+3', {l:'(7,24)', lab:true}], b:[-3,20,-5,42],
+   e:String.raw`\(f(x)=3x+3\). \(3x+3=-2x+38\Rightarrow5x=35\Rightarrow x=7\).` + DZ([
+     String.raw`По таблице найди \(f\): <code>y1~mx1+b</code> даёт <b>m = 3, b = 3</b>.`,
+     'Введи <code>y=3x+3</code> и <code>y=-2x+38</code>.',
+     String.raw`Пересечение <b>(7, 24)</b>, нужен \(x=7\).`]) +
+   String.raw`<p>Ловушка 24: это общее значение функций, а спрашивают \(x\). Ловушка 35: остановиться на \(5x=35\).</p>` },
+
+ { d:'alg', t:'spr', acc:['15.25','61/4'],
+   q:String.raw`The table shows three values of \(x\) and their corresponding values of \(y\) for a linear relationship.<table class="mini"><tr><th>\(x\)</th><td>4</td><td>9</td><td>14</td></tr><tr><th>\(y\)</th><td>18</td><td>10</td><td>2</td></tr></table>The graph of this relationship in the \(xy\)-plane crosses the \(x\)-axis at the point \((c,0)\). What is the value of \(c\)?`,
+   dz:[{t:[['x_1','4','9','14'],['y_1','18','10','2']]}], sol:[String.raw`y_1\sim mx_1+b`, {l:'(15.25,0)', lab:true}], b:[-3,20,-4,28],
+   e:String.raw`Наклон \(\frac{10-18}{5}=-1.6\). От точки \((14,2)\) до нуля нужно спуститься на 2: \(x=14+\frac{2}{1.6}=15.25\).` + DZ([
+     'Введи таблицу и <code>y1~mx1+b</code>: <b>m = −1.6, b = 24.4</b>.',
+     String.raw`Введи <code>-b/m</code> → <b>15.25</b>. Это точка, где \(y=0\).`,
+     String.raw`Проверь на графике: пересечение с осью \(x\) чуть правее 15.`]) +
+   String.raw`<p>Ловушка 24.4: это пересечение с осью \(y\).</p>` },
+
+ /* ---------- Advanced Math ---------- */
+ { d:'adv', t:'mc', a:2,
+   q:String.raw`The table shows five values of \(x\) and their corresponding values of \(f(x)\) for the quadratic function \(f\).<table class="mini"><tr><th>\(x\)</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td></tr><tr><th>\(f(x)\)</th><td>5</td><td>2</td><td>3</td><td>8</td><td>17</td></tr></table>What is the value of \(f(8)\)?`,
+   o:['53', '81', '93', '173'],
+   dz:[{t:[['x_1','0','1','2','3','4'],['y_1','5','2','3','8','17']]}], sol:[String.raw`y_1\sim ax_1^2+bx_1+c`, String.raw`a\cdot8^2+8b+c`], b:[-3,9,-5,100],
+   e:String.raw`Регрессия даёт \(f(x)=2x^2-5x+5\). \(f(8)=128-40+5=93\).` + DZ([
+     'Введи таблицу и <code>y1~ax1^2+bx1+c</code>: <b>a = 2, b = −5, c = 5</b>.',
+     'Введи <code>a*8^2+b*8+c</code>.',
+     'Ответ <b>93</b>.']) +
+   String.raw`<p>Ловушка 53: продолжить с последним приростом 9 (\(17+4\cdot9\)). У квадратичной функции прирост сам увеличивается.</p>` },
+
+ { d:'adv', t:'mc', a:3,
+   q:String.raw`The table shows the number of subscribers \(y\) to a newsletter \(x\) months after it stopped advertising.<table class="mini"><tr><th>\(x\)</th><td>0</td><td>1</td><td>2</td><td>3</td></tr><tr><th>\(y\)</th><td>640</td><td>480</td><td>360</td><td>270</td></tr></table>Which equation represents the relationship between \(x\) and \(y\)?`,
+   o:[String.raw`\(y=480(0.75)^x\)`, String.raw`\(y=640(0.25)^x\)`, String.raw`\(y=640-160x\)`, String.raw`\(y=640(0.75)^x\)`],
+   dz:[{t:[['x_1','0','1','2','3'],['y_1','640','480','360','270']]}], sol:[String.raw`y_1\sim ab^{x_1}`, 'y=640(0.75)^x'], b:[-1,8,-50,750],
+   e:String.raw`Отношения соседних значений одинаковы: \(\frac{480}{640}=\frac{360}{480}=\frac{270}{360}=0.75\). Значит, функция показательная с начальным значением 640 и множителем 0.75.` + DZ([
+     'Введи таблицу и <code>y1~a*b^x1</code>.',
+     'Desmos найдёт <b>a = 640</b> и <b>b = 0.75</b>.',
+     'Сравни с линейной моделью <code>y=640-160x</code>: она проходит только через две первые точки.']) +
+   '<p>Ловушка 0.25: это доля, которую <b>теряют</b> каждый месяц. В основании степени стоит доля, которая остаётся.</p>' },
+
+ { d:'adv', t:'spr', acc:['162'],
+   q:String.raw`The table shows three values of \(x\) and their corresponding values of \(f(x)\) for the exponential function \(f\).<table class="mini"><tr><th>\(x\)</th><td>1</td><td>3</td><td>5</td></tr><tr><th>\(f(x)\)</th><td>6</td><td>54</td><td>486</td></tr></table>What is the value of \(f(4)\)?`,
+   dz:[{t:[['x_1','1','3','5'],['y_1','6','54','486']]}], sol:[String.raw`y_1\sim ab^{x_1}`, 'ab^4'], b:[-1,6,-40,520],
+   e:String.raw`За 2 шага функция умножается на 9, значит за 1 шаг — на 3. \(f(4)=54\cdot3=162\).` + DZ([
+     'Введи таблицу и <code>y1~a*b^x1</code>: <b>a = 2, b = 3</b>.',
+     'Введи <code>a*b^4</code>.',
+     'Ответ <b>162</b>.']) +
+   '<p>Ловушка 270: среднее между 54 и 486. Так можно только с линейной функцией.</p>' },
+
+ { d:'adv', t:'mc', a:1,
+   q:String.raw`The table shows three values of \(x\) and their corresponding values of \(f(x)\) for the quadratic function \(f\).<table class="mini"><tr><th>\(x\)</th><td>0</td><td>1</td><td>5</td></tr><tr><th>\(f(x)\)</th><td>-10</td><td>-16</td><td>0</td></tr></table>What is the minimum value of \(f(x)\)?`,
+   o:[String.raw`\(-20\)`, String.raw`\(-18\)`, String.raw`\(-16\)`, String.raw`\(-10\)`],
+   dz:[{t:[['x_1','0','1','5'],['y_1','-10','-16','0']]}], sol:[String.raw`y_1\sim ax_1^2+bx_1+c`, 'y=2x^2-8x-10', {l:'(2,-18)', lab:true}], b:[-3,8,-22,12],
+   e:String.raw`По трём точкам: \(f(x)=2x^2-8x-10\). Вершина \(x=\frac{8}{4}=2\), \(f(2)=8-16-10=-18\).` + DZ([
+     'Введи таблицу и <code>y1~ax1^2+bx1+c</code>: <b>a = 2, b = −8, c = −10</b>.',
+     'Введи <code>y=ax^2+bx+c</code>.',
+     'Кликни на вершину: <b>(2, −18)</b>.']) +
+   String.raw`<p>Ловушка \(-16\): взять наименьшее число из таблицы. Вершина может лежать между данными точками.</p>` },
+
+ /* ---------- Problem-Solving & Data Analysis ---------- */
+ { d:'psda', t:'mc', a:2,
+   q:String.raw`The table shows the distance \(y\), in kilometers, that a cyclist had traveled \(x\) minutes after starting a ride.<table class="mini"><tr><th>\(x\)</th><td>10</td><td>20</td><td>30</td><td>40</td><td>50</td><td>60</td></tr><tr><th>\(y\)</th><td>4.2</td><td>6.9</td><td>10.1</td><td>12.7</td><td>16.0</td><td>18.8</td></tr></table>Based on the line of best fit for the data, which of the following is closest to the predicted distance, in kilometers, 75 minutes after the start?`,
+   o:['18.8', '21.7', '23.2', '25.6'],
+   dz:[{t:[['x_1','10','20','30','40','50','60'],['y_1','4.2','6.9','10.1','12.7','16','18.8']]}], sol:[String.raw`y_1\sim mx_1+b`, '75m+b'], b:[-10,90,-3,30],
+   e:String.raw`Прямая регрессии \(y\approx0.294x+1.16\). При \(x=75\): \(\approx23.2\).` + DZ([
+     'Введи таблицу и <code>y1~mx1+b</code>.',
+     'Введи <code>75m+b</code>.',
+     'Получится ≈ <b>23.2</b>.']) +
+   String.raw`<p>Ловушка: взять \(m\) с сильным округлением. При \(m=0.3\) уже получится 23.7. Пусть Desmos считает с полными значениями.</p>` },
+
+ { d:'psda', t:'spr', acc:['1.5','3/2'],
+   q:String.raw`A scatterplot shows the relationship between two variables, \(x\) and \(y\). The line of best fit for the data has equation \(y=2.3x+5.1\). One of the data points is \((6,\ 20.4)\). How much greater is the actual \(y\)-value of this data point than the \(y\)-value predicted by the line of best fit?`,
+   dz:['y=2.3x+5.1', '(6,20.4)'], sol:[String.raw`20.4-(2.3\cdot6+5.1)`, {l:'(6,18.9)', lab:true}], b:[-2,10,-2,28],
+   e:String.raw`Предсказание: \(2.3\cdot6+5.1=18.9\). Разница: \(20.4-18.9=1.5\).` + DZ([
+     'Введи прямую и точку: точка лежит <b>выше</b> прямой.',
+     'Введи <code>20.4-(2.3*6+5.1)</code>.',
+     'Ответ <b>1.5</b>.']) +
+   '<p>«Actual − predicted» положительно, когда точка выше прямой, и отрицательно, когда ниже.</p>' },
+
+ { d:'psda', t:'mc', a:2,
+   q:'The frequency table shows the quiz scores of 25 students.<table class="mini"><tr><th>Score</th><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td></tr><tr><th>Frequency</th><td>2</td><td>5</td><td>9</td><td>4</td><td>5</td></tr></table>What is the mean quiz score of the 25 students?',
+   o:['7.8', '8', '8.2', '8.5'],
+   dz:['A=[6,7,8,9,10]', 'B=[2,5,9,4,5]'], sol:[String.raw`\frac{\operatorname{total}(AB)}{\operatorname{total}(B)}`],
+   e:String.raw`\(\frac{6\cdot2+7\cdot5+8\cdot9+9\cdot4+10\cdot5}{25}=\frac{205}{25}=8.2\).` + DZ([
+     'Введи два списка: <code>A=[6,7,8,9,10]</code> и <code>B=[2,5,9,4,5]</code>.',
+     'Введи <code>total(A*B)/total(B)</code>.',
+     'Ответ <b>8.2</b>.']) +
+   '<p>Ловушка 8: среднее чисел 6, 7, 8, 9, 10 без учёта частот. Эти баллы получило разное число учеников.</p>' },
+
+ { d:'psda', t:'spr', acc:['2'],
+   q:'The frequency table shows the number of books read last month by each of 31 members of a book club.<table class="mini"><tr><th>Number of books</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td></tr><tr><th>Frequency</th><td>4</td><td>7</td><td>6</td><td>9</td><td>5</td></tr></table>What is the median number of books read last month by the 31 members?',
+   sol:['A=[0,0,0,0,1,1,1,1,1,1,1,2,2,2,2,2,2,3,3,3,3,3,3,3,3,3,4,4,4,4,4]', String.raw`\operatorname{median}(A)`],
+   e:String.raw`Из 31 значения среднее по порядку — 16-е. Накопим частоты: \(4,\ 11,\ 17\). Шестнадцатое значение попадает в группу «2».` + DZ([
+     'Составь список с повторами: четыре нуля, семь единиц, шесть двоек и так далее.',
+     'Введи <code>median(...)</code> от этого списка.',
+     String.raw`Ответ <b>2</b>. Вручную: позиция \((31+1)/2=16\).`]) +
+   '<p>Ловушка 3: это мода, самое частое значение. Ловушка 6: медиана самих частот.</p>' },
+
+ { d:'psda', t:'mc', a:3,
+   q:'Data set A: 10, 12, 14, 16, 18<br>Data set B: 10, 10, 14, 18, 18<br><br>Which statement correctly compares the means and the standard deviations of the two data sets?',
+   o:['The means are equal, and the standard deviation of data set A is greater.', 'The mean of data set B is greater, and the standard deviations are equal.', 'The mean of data set A is greater, and the standard deviations are equal.', 'The means are equal, and the standard deviation of data set B is greater.'],
+   dz:['A=[10,12,14,16,18]', 'B=[10,10,14,18,18]'], sol:[String.raw`\operatorname{mean}(A)`, String.raw`\operatorname{mean}(B)`, String.raw`\operatorname{stdev}(A)`, String.raw`\operatorname{stdev}(B)`],
+   e:'Оба набора симметричны относительно 14, средние равны. В наборе B значения чаще стоят на краях, дальше от среднего, поэтому разброс больше.' + DZ([
+     'Введи списки A и B.',
+     '<code>mean(A)</code> и <code>mean(B)</code> → 14 и 14.',
+     '<code>stdev(A)</code> ≈ 3.16, <code>stdev(B)</code> = 4. У B больше.']) +
+   '<p>Ловушка: решить, что раз размах (range) у обоих 8, то и стандартное отклонение одинаковое. Оно зависит от всех значений.</p>' },
+
+ { d:'psda', t:'mc', a:0,
+   q:'A data set consists of the values 21, 24, 25, 27, 28, 30, and 90. The value 90 is removed from the data set. Which statement best describes the effect on the mean and the median of the data set?',
+   o:['The mean decreases by more than the median decreases.', 'The median decreases by more than the mean decreases.', 'The mean decreases, and the median does not change.', 'The mean and the median decrease by the same amount.'],
+   dz:['A=[21,24,25,27,28,30,90]', 'B=[21,24,25,27,28,30]'], sol:[String.raw`\operatorname{mean}(A)-\operatorname{mean}(B)`, String.raw`\operatorname{median}(A)-\operatorname{median}(B)`],
+   e:String.raw`Среднее падает с 35 до \(\approx25.8\), то есть примерно на 9.2. Медиана — с 27 до 26, только на 1.` + DZ([
+     'Введи исходный список A и список B без числа 90.',
+     '<code>mean(A)-mean(B)</code> → ≈ 9.17.',
+     '<code>median(A)-median(B)</code> → 1.']) +
+   '<p>Общий принцип: выброс (outlier) сильно тянет среднее и почти не влияет на медиану.</p>' },
+
+ { d:'psda', t:'spr', acc:['78.75','315/4'],
+   q:'In a class of 18 students, the mean score on a test was 76. In another class of 22 students, the mean score on the same test was 81. What was the mean score for all 40 students?',
+   sol:[String.raw`\frac{18\cdot76+22\cdot81}{40}`],
+   e:String.raw`Сумма баллов: \(18\cdot76+22\cdot81=1368+1782=3150\). Среднее \(\frac{3150}{40}=78.75\).` + DZ([
+     'Введи <code>(18*76+22*81)/40</code>.',
+     'Ответ <b>78.75</b>. Он помещается в поле (5 символов).',
+     'Проверка: число ближе к 81, потому что во втором классе больше учеников.']) +
+   '<p>Ловушка 78.5: простое среднее двух средних. Оно верно, только если классы одинакового размера.</p>' },
+
+ { d:'psda', t:'mc', a:2,
+   q:String.raw`The table shows a company's annual revenue, in millions of dollars.<table class="mini"><tr><th>Year</th><td>2019</td><td>2020</td><td>2021</td><td>2022</td></tr><tr><th>Revenue</th><td>48.0</td><td>45.6</td><td>52.4</td><td>60.3</td></tr></table>To the nearest tenth of a percent, by what percent did the annual revenue increase from 2019 to 2022?`,
+   o:['12.3%', '20.4%', '25.6%', '125.6%'],
+   sol:[String.raw`\frac{60.3-48}{48}\cdot100`],
+   e:String.raw`\(\frac{60.3-48.0}{48.0}\cdot100\%=\frac{12.3}{48}\cdot100\%\approx25.6\%\). Промежуточные годы не нужны.` + DZ([
+     'Введи <code>(60.3-48)/48*100</code>.',
+     'Результат 25.625.',
+     'Округли до десятых: <b>25.6</b>.']) +
+   '<p>Ловушки: 12.3 — прирост в миллионах, а не в процентах; 20.4% — разделили на 60.3 вместо начального значения; 125.6% — новое значение в процентах от старого.</p>' },
+
+ { d:'psda', t:'spr', acc:['0.625','.625','5/8'],
+   q:'The table shows how students in grades 10 and 11 at a school travel to school.<table class="mini"><tr><th></th><th>Bus</th><th>Walk</th><th>Car</th></tr><tr><th>Grade 10</th><td>42</td><td>18</td><td>20</td></tr><tr><th>Grade 11</th><td>36</td><td>30</td><td>14</td></tr></table>If a student who walks to school is selected at random, what is the probability that the student is in grade 11?',
+   sol:[String.raw`\frac{30}{18+30}`],
+   e:String.raw`Выбирают только из тех, кто ходит пешком: \(18+30=48\). Из них 30 — из 11 класса. \(\frac{30}{48}=0.625\).` + DZ([
+     'Введи <code>30/(18+30)</code>.',
+     String.raw`Ответ <b>0.625</b>. Кнопка дроби слева от результата покажет \(\frac58\).`,
+     'Знаменатель — только столбец Walk.']) +
+   String.raw`<p>Ловушки: \(\frac{30}{160}\) — делить на всех учеников; \(\frac{30}{80}\) — делить на весь 11 класс.</p>` },
+
+ { d:'psda', t:'mc', a:1,
+   q:'A random sample of the 12,500 registered voters in a town was surveyed. Based on the survey, it is estimated that 62% of the registered voters in the town support a new park, with an associated margin of error of 4%. Based on the estimate and the margin of error, which of the following is a plausible number of registered voters in the town who support the new park?',
+   o:['7,000', '8,000', '8,500', '9,200'],
+   sol:[String.raw`0.58\cdot12500`, String.raw`0.66\cdot12500`],
+   e:String.raw`Правдоподобный диапазон: от \(62-4=58\%\) до \(62+4=66\%\). Это от \(0.58\cdot12{,}500=7250\) до \(0.66\cdot12{,}500=8250\). Подходит только 8,000.` + DZ([
+     'Введи <code>0.58*12500</code> → 7250.',
+     'Введи <code>0.66*12500</code> → 8250.',
+     'Из вариантов в этот промежуток попадает только <b>8,000</b>.']) +
+   '<p>Margin of error добавляют к процентам и отнимают от них, а не от числа людей.</p>' },
+
+ /* ---------- Geometry & Trigonometry ---------- */
+ { d:'geo', t:'mc', a:3,
+   q:String.raw`Triangles in a design are all similar to one another. The table shows the length \(s\), in centimeters, of the shortest side of two of the triangles and their corresponding areas \(A\), in square centimeters.<table class="mini"><tr><th>\(s\)</th><td>2</td><td>5</td></tr><tr><th>\(A\)</th><td>6</td><td>37.5</td></tr></table>What is the area, in square centimeters, of a triangle in the design whose shortest side has length 8 centimeters?`,
+   o:['24', '60', '69', '96'],
+   dz:[{t:[['x_1','2','5'],['y_1','6','37.5']]}], sol:[String.raw`y_1\sim ax_1^2`, '64a'], b:[-1,10,-10,110],
+   e:String.raw`Площади подобных фигур относятся как квадраты сторон: \(A=as^2\). Из \(6=4a\) получаем \(a=1.5\). \(A(8)=1.5\cdot64=96\).` + DZ([
+     'Введи таблицу и <code>y1~a*x1^2</code>: <b>a = 1.5</b>.',
+     'Введи <code>a*8^2</code>.',
+     'Ответ <b>96</b>.']) +
+   String.raw`<p>Ловушка 24: умножить площадь 6 на 4, во столько раз выросла сторона. Площадь выросла в \(4^2=16\) раз. Ловушка 69: линейная зависимость.</p>` },
+
+ { d:'geo', t:'spr', acc:['42'],
+   q:String.raw`In the \(xy\)-plane, a quadrilateral has vertices at \((0,0)\), \((7,0)\), \((9,6)\), and \((2,6)\). What is the area, in square units, of the quadrilateral?`,
+   dz:[String.raw`\operatorname{polygon}\left((0,0),(7,0),(9,6),(2,6)\right)`], sol:[String.raw`7\cdot6`], b:[-2,12,-2,9],
+   e:String.raw`Две стороны горизонтальны, их длины \(7\) и \(9-2=7\). Это параллелограмм с основанием 7 и высотой 6. Площадь \(7\cdot6=42\).` + DZ([
+     'Введи <code>polygon((0,0),(7,0),(9,6),(2,6))</code>.',
+     'На графике видно параллелограмм: верх и низ равны 7, расстояние между ними 6.',
+     '<code>7*6</code> → <b>42</b>.']) +
+   String.raw`<p>Ловушка: умножить 7 на длину наклонной стороны \(\sqrt{40}\). Для площади нужна высота.</p>` }
+];
+const N = Q.length;
+console.assert(N === 20, 'Desmos Set 7 must have 20 problems');
+
+/* =====================================================================
+   STATE
+   ===================================================================== */
+const $ = id => document.getElementById(id);
+let st = fresh();
+let viewing = null;     // finished attempt shown read-only
+let filter = 'all';
+function fresh() { return { v: 1, ans: Array(N).fill(null), checked: Array(N).fill(false), calc: Array(N).fill(null) }; }
+function valid(p) {
+  return p && p.v === 1 && Array.isArray(p.ans) && p.ans.length === N && Array.isArray(p.checked) && p.checked.length === N;
+}
+function save() {
+  if (viewing) return;
+  const any = st.ans.some(answered) || st.checked.some(Boolean) || st.calc.some(Boolean);
+  SatStore.setProgress(HW_ID, any ? Object.assign({ savedAt: Date.now() }, st) : null);
+}
+
+/* =====================================================================
+   HELPERS
+   ===================================================================== */
+function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+function math(el) {
+  if (window.renderMathInElement) renderMathInElement(el, { delimiters: [{ left: '\\[', right: '\\]', display: true }, { left: '\\(', right: '\\)', display: false }], throwOnError: false });
+  else setTimeout(() => math(el), 250);
+}
+function answered(v) { return v !== null && v !== undefined && v !== ''; }
+function parseNum(s) {
+  s = String(s || '').trim();
+  if (/^-?(\d+\.?\d*|\.\d+)$/.test(s)) return parseFloat(s);
+  const m = s.match(/^(-?)(\d+\.?\d*|\.\d+)\/(\d+\.?\d*|\.\d+)$/);
+  if (m && parseFloat(m[3]) !== 0) return (m[1] ? -1 : 1) * parseFloat(m[2]) / parseFloat(m[3]);
+  return NaN;
+}
+function isCorrect(q, v) {
+  if (!answered(v)) return false;
+  if (q.t === 'mc') return v === q.a;
+  const n = parseNum(v); if (isNaN(n)) return false;
+  return q.acc.some(a => Math.abs(parseNum(a) - n) < 1e-9);
+}
+function toast(msg) { const t = $('toast'); t.textContent = msg; t.hidden = false; clearTimeout(toast._t); toast._t = setTimeout(() => { t.hidden = true; }, 3500); }
+function fmtDate(ts) { try { return new Date(ts).toLocaleString('ru-RU', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }); } catch (e) { return new Date(ts).toISOString().slice(0, 16).replace('T', ' '); } }
+function curAns(i) { return viewing ? viewing.ans[i] : st.ans[i]; }
+function isLocked(i) { return viewing ? true : st.checked[i]; }
+const wide = () => window.matchMedia('(min-width: 1100px)').matches;
+
+/* =====================================================================
+   RENDER
+   ===================================================================== */
+function cardHTML(i) {
+  const q = Q[i], a = curAns(i), locked = isLocked(i), ok = isCorrect(q, a);
+  let body = '';
+  if (q.t === 'mc') {
+    body = q.o.map((t, k) => {
+      let cls = 'opt';
+      if (locked) { if (k === q.a) cls += ' correct'; else if (k === a) cls += ' wrong'; }
+      else if (k === a) cls += ' sel';
+      return '<button class="' + cls + '" data-k="' + k + '"' + (locked ? ' disabled' : '') + '><span class="l">' + LETTERS[k] + '</span><span>' + t + '</span></button>';
+    }).join('');
+  } else {
+    body = '<div class="spr"><input inputmode="decimal" autocomplete="off" spellcheck="false" aria-label="Ответ" value="' + esc(a || '') + '"' + (locked ? ' disabled' : '') + '><span class="pv"></span></div>' +
+      (locked ? '' : '<div class="spr-hint">Целое число, десятичная дробь (2.5) или дробь (5/2)</div>');
+  }
+  let foot = '';
+  if (locked) {
+    const skip = !answered(a);
+    const right = q.t === 'mc' ? LETTERS[q.a] : q.acc[0];
+    foot = '<div class="qfoot"><span class="verdict ' + (ok ? 'ok' : 'no') + '">' +
+      (ok ? '✓ Верно' : (skip ? '– Нет ответа' : '✕ Неверно') + ' · правильный ответ: ' + esc(right)) + '</span></div>' +
+      '<div class="expl"><b>Разбор.</b> ' + q.e + '<div><button class="btn small ghost solbtn" data-sol>Решение в Desmos</button></div></div>';
+  } else {
+    foot = '<div class="qfoot"><button class="btn small" data-check' + (answered(a) ? '' : ' disabled') + '>Проверить</button></div>';
+  }
+  return '<div class="qhead"><span class="qno">' + (i + 1) + '</span><span class="qtag">' + DOM[q.d] + '</span>' +
+    '<button class="dzbtn" data-calc>Desmos</button>' +
+    '<span class="qkind">' + (q.t === 'mc' ? 'выбор ответа' : 'свой ответ') + '</span></div>' +
+    '<div class="qtext">' + q.q + '</div>' + body + foot;
+}
+function renderCard(i) {
+  const el = $('q' + i);
+  const locked = isLocked(i), ok = isCorrect(Q[i], curAns(i));
+  el.className = 'q' + (locked ? (ok ? ' done-ok' : ' done-no') : '') + (calcOpen() && i === calcQ ? ' calc-on' : '');
+  el.innerHTML = cardHTML(i);
+  wireCard(i);
+  math(el);
+  applyFilter();
+  if (i === calcQ) updCalcHead();
+}
+function wireCard(i) {
+  const el = $('q' + i), q = Q[i];
+  if (isLocked(i)) return;
+  if (q.t === 'mc') {
+    el.querySelectorAll('.opt').forEach(b => b.addEventListener('click', () => {
+      const k = +b.dataset.k;
+      st.ans[i] = st.ans[i] === k ? null : k;
+      save(); renderCard(i);
+    }));
+  } else {
+    const inp = el.querySelector('input'), pv = el.querySelector('.pv'), chk = el.querySelector('[data-check]');
+    const upd = () => {
+      const f = inp.value.match(/^(-?)([\d.]+)\/([\d.]+)$/);
+      pv.innerHTML = f ? '= \\(' + f[1] + '\\frac{' + f[2] + '}{' + f[3] + '}\\)' : '';
+      math(pv);
+    };
+    inp.addEventListener('input', () => {
+      let v = inp.value.replace(/[^0-9./-]/g, '').replace(/(?!^)-/g, '').replace(/\/(?=.*\/)/g, '');
+      v = v.slice(0, v.startsWith('-') ? 6 : 5);
+      inp.value = v; st.ans[i] = v || null; save(); upd();
+      chk.disabled = !v || isNaN(parseNum(v));
+    });
+    inp.addEventListener('keydown', e => { if (e.key === 'Enter' && !chk.disabled) chk.click(); });
+    upd();
+    if (answered(st.ans[i]) && isNaN(parseNum(st.ans[i]))) chk.disabled = true;
+  }
+  const chk = el.querySelector('[data-check]');
+  if (chk) chk.addEventListener('click', () => {
+    if (!answered(st.ans[i])) return;
+    st.checked[i] = true; save(); renderCard(i); updProgress();
+  });
+}
+function renderAll() {
+  const list = $('qlist'); list.innerHTML = '';
+  for (let i = 0; i < N; i++) {
+    const d = document.createElement('div'); d.id = 'q' + i; d.dataset.i = i; list.appendChild(d);
+    renderCard(i);
+  }
+  $('submit-row').hidden = !!viewing;
+  $('intro-card').hidden = !!viewing;
+  updProgress();
+}
+// Desmos buttons inside cards (delegated, so they work on locked cards too)
+$('qlist').addEventListener('click', e => {
+  const card = e.target.closest('.q'); if (!card) return;
+  const i = +card.dataset.i;
+  if (e.target.closest('[data-calc]')) openCalc(i, true);
+  else if (e.target.closest('[data-sol]')) { openCalc(i, true); showSolution(); }
+});
+function updProgress() {
+  const checked = i => viewing ? true : st.checked[i];
+  let done = 0, ok = 0;
+  for (let i = 0; i < N; i++) if (checked(i)) { done++; if (isCorrect(Q[i], curAns(i))) ok++; }
+  $('prog-left').innerHTML = viewing ? 'Просмотр сданной попытки' : 'Проверено: <b>' + done + ' / ' + N + '</b>';
+  $('prog-right').innerHTML = 'Верно: <b>' + ok + '</b>' + (done - ok ? ' · ошибок: <b>' + (done - ok) + '</b>' : '');
+  $('tr-ok').style.width = (ok / N * 100) + '%';
+  $('tr-no').style.width = ((done - ok) / N * 100) + '%';
+}
+function applyFilter() {
+  let shown = 0;
+  for (let i = 0; i < N; i++) {
+    const el = $('q' + i); if (!el) continue;
+    const locked = isLocked(i), ok = isCorrect(Q[i], curAns(i));
+    const vis = filter === 'all' || (filter === 'open' && !locked) || (filter === 'wrong' && locked && !ok);
+    el.hidden = !vis; if (vis) shown++;
+  }
+  $('empty-note').hidden = shown > 0;
+}
+$('filters').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  filter = b.dataset.f;
+  [...$('filters').children].forEach(x => x.classList.toggle('on', x === b));
+  applyFilter();
+});
+
+/* =====================================================================
+   BUILT-IN DESMOS — one graphing calculator, a separate saved graph per problem
+   ===================================================================== */
+let calcG = null, calcQ = 0, calcT = 0, desmosLoading = false, desmosFailed = false, calcCbs = [];
+let viewCalc = Array(N).fill(null);   // graphs while looking at a finished attempt (not saved)
+function calcStore() { return viewing ? viewCalc : st.calc; }
+function calcOpen() { return document.body.classList.contains('calc-open'); }
+function loadDesmos(cb) {
+  if (window.Desmos) return cb();
+  if (desmosFailed) return;
+  calcCbs.push(cb);
+  if (desmosLoading) return;
+  desmosLoading = true;
+  const sc = document.createElement('script'); sc.src = DESMOS_SRC;
+  sc.onload = () => { desmosLoading = false; const c = calcCbs; calcCbs = []; c.forEach(f => f()); };
+  sc.onerror = () => {
+    desmosLoading = false; desmosFailed = true; calcCbs = [];
+    $('calc-g').hidden = true; $('calc-msg').hidden = false;
+    $('calc-msg').innerHTML = 'Не удалось загрузить калькулятор Desmos. Проверь подключение к интернету (или API-ключ Desmos в коде страницы).<br><br>Пока можно решать в отдельной вкладке: <a href="https://www.desmos.com/calculator" target="_blank" rel="noopener">desmos.com/calculator</a>.';
+  };
+  document.head.appendChild(sc);
+}
+function initCalc() {
+  if (calcG) return;
+  const dark = document.documentElement.dataset.theme === 'dark' ||
+    (document.documentElement.dataset.theme !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+  calcG = Desmos.GraphingCalculator($('calc-g'), {
+    keypad: true, expressions: true, settingsMenu: true, zoomButtons: true, expressionsTopbar: true,
+    pointsOfInterest: true, trace: true, images: false, folders: false, notes: false, links: false,
+    border: false, invertedColors: dark
+  });
+  calcG.observeEvent('change', () => { clearTimeout(calcT); calcT = setTimeout(storeCalc, 600); });
+  new ResizeObserver(() => { calcG && calcG.resize(); }).observe($('calc-g'));
+  loadQ(calcQ);
+}
+function storeCalc() {
+  clearTimeout(calcT);
+  if (!calcG) return;
+  const s = calcG.getState();
+  const empty = !s.expressions || !s.expressions.list || s.expressions.list.every(x => !x.latex && x.type !== 'table');
+  calcStore()[calcQ] = empty ? null : s;
+  save();
+}
+function loadQ(i) {
+  if (!calcG) return;
+  const s = calcStore()[i];
+  if (s) { try { calcG.setState(s); return; } catch (e) {} }
+  calcG.setBlank();
+  if (Q[i].b) setBounds(Q[i].b);
+}
+function setBounds(b) { try { calcG.setMathBounds({ left: b[0], right: b[1], bottom: b[2], top: b[3] }); } catch (e) {} }
+function expr(x, id) {
+  if (typeof x === 'string') return { id: id, latex: x };
+  if (x.t) return { id: id, type: 'table', columns: x.t.map(c => ({ latex: c[0], values: c.slice(1) })) };
+  return { id: id, latex: x.l, showLabel: !!x.lab };
+}
+function updCalcHead() {
+  const q = Q[calcQ];
+  $('calc-title').textContent = 'Desmos · задача ' + (calcQ + 1);
+  $('calc-givens').hidden = !q.dz;
+  $('calc-sol').hidden = !isLocked(calcQ);
+}
+function setPanel(open) {
+  document.body.classList.toggle('calc-open', open);
+  document.querySelectorAll('.q').forEach(el => el.classList.toggle('calc-on', open && +el.dataset.i === calcQ));
+  if (open) loadDesmos(() => { initCalc(); calcG.resize(); });
+  else if (calcG) storeCalc();
+}
+function openCalc(i, scroll) {
+  if (i !== calcQ) {
+    if (calcG) storeCalc();
+    calcQ = i;
+    loadQ(i);
+  }
+  updCalcHead();
+  setPanel(true);
+  if (scroll && !wide()) setTimeout(() => $('q' + i).scrollIntoView({ behavior: 'smooth', block: 'start' }), 30);
+}
+function insertGivens() {
+  const q = Q[calcQ]; if (!q.dz) return;
+  loadDesmos(() => {
+    initCalc();
+    q.dz.forEach((x, k) => calcG.setExpression(expr(x, 'g' + k)));
+    if (q.b) setBounds(q.b);
+    toast('Условие задачи ' + (calcQ + 1) + ' вставлено. На экзамене его придётся вводить самому.');
+  });
+}
+function showSolution() {
+  const q = Q[calcQ];
+  loadDesmos(() => {
+    initCalc();
+    calcG.setBlank();
+    (q.dz || []).forEach((x, k) => calcG.setExpression(expr(x, 'g' + k)));
+    (q.sol || []).forEach((x, k) => calcG.setExpression(expr(x, 's' + k)));
+    if (q.b) setBounds(q.b);
+  });
+}
+$('calc-givens').addEventListener('click', insertGivens);
+$('calc-sol').addEventListener('click', showSolution);
+$('calc-clear').addEventListener('click', () => { if (calcG) { calcG.setBlank(); if (Q[calcQ].b) setBounds(Q[calcQ].b); } });
+$('calc-close').addEventListener('click', () => setPanel(false));
+$('calc-fab').addEventListener('click', () => openCalc(calcQ, false));
+$('calc-tall').addEventListener('click', () => {
+  const p = $('calc-panel'); p.classList.toggle('tall');
+  $('calc-tall').textContent = p.classList.contains('tall') ? '⤡' : '⤢';
+});
+window.addEventListener('pagehide', () => { if (calcG) storeCalc(); });
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && calcG) storeCalc(); });
+function firstOpen() { const k = st.checked.findIndex(c => !c); return k < 0 ? 0 : k; }
+
+/* ---------- отчёт учителю (Google Sheets) ---------- */
+function hwPayload(a) {
+  const items = Q.map((q, i) => {
+    const v = a.ans[i];
+    return { n: i + 1, d: DOM[q.d], s: q.t === 'mc' ? 'Multiple choice' : 'Student-produced response',
+      y: !answered(v) ? '' : (q.t === 'mc' ? LETTERS[v] : String(v)), k: q.t === 'mc' ? LETTERS[q.a] : q.acc[0],
+      ok: isCorrect(q, v) ? 1 : 0, x: SatStore.plain(q.q.replace(/<svg[\s\S]*?<\/svg>/g, ' '), 240) };
+  });
+  return {
+    id: SatStore.attemptId(HW_ID, a.id), kind: 'math', test: 'Math Desmos Set 7', testId: HW_ID, type: 'HW',
+    score: a.correct + '/' + a.total, correct: a.correct, total: a.total, minutes: null,
+    summary: SatStore.summarize(items), finishedAt: new Date(a.finishedAt).toISOString(),
+    details: { v: 1, items: items, domains: SatStore.domains(items) }
+  };
+}
+
+/* =====================================================================
+   SUBMIT / RESULTS / HISTORY
+   ===================================================================== */
+function showResult(a, justSubmitted) {
+  clearTimeout(calcT);
+  if (calcG && !justSubmitted && !viewing) storeCalc();
+  viewing = a; viewCalc = Array(N).fill(null); loadQ(calcQ);
+  const pct = Math.round(a.correct / a.total * 100);
+  $('res-date').textContent = 'Сдано ' + fmtDate(a.finishedAt);
+  $('res-score').textContent = a.correct + '/' + a.total;
+  $('res-sub').textContent = pct + '% · ' + (pct >= 85 ? 'Отличная работа!' : pct >= 60 ? 'Хорошо — разбери ошибки ниже.' : 'Стоит разобрать ошибки и решить ещё раз.');
+  const s = {}; ORDER.forEach(d => s[d] = { c: 0, n: 0 });
+  Q.forEach((q, i) => { s[q.d].n++; if (isCorrect(q, a.ans[i])) s[q.d].c++; });
+  $('res-domains').innerHTML = ORDER.map(d => '<div class="drow"><div class="dl"><span>' + DOM[d] + '</span><b>' + s[d].c + ' / ' + s[d].n + '</b></div><div class="bar"><i style="width:' + Math.round(s[d].c / s[d].n * 100) + '%"></i></div></div>').join('');
+  $('result-card').hidden = false;
+  SatStore.sendBox($('res-send'), () => hwPayload(a));
+  $('btn-redo').textContent = (st.ans.some(answered) || st.checked.some(Boolean)) ? 'Вернуться к текущей попытке' : 'Решить заново';
+  filter = a.correct < a.total ? 'wrong' : 'all';
+  [...$('filters').children].forEach(x => x.classList.toggle('on', x.dataset.f === filter));
+  renderAll();
+  window.scrollTo(0, 0);
+}
+function backToWork() {
+  clearTimeout(calcT);
+  viewing = null; $('result-card').hidden = true;
+  calcQ = firstOpen(); loadQ(calcQ);
+  filter = 'all'; [...$('filters').children].forEach(x => x.classList.toggle('on', x.dataset.f === 'all'));
+  renderAll(); renderHistory();
+}
+$('btn-submit').addEventListener('click', () => {
+  const open = st.checked.filter(c => !c).length;
+  const msg = (open ? 'Не проверено задач: ' + open + '. Они будут проверены сейчас (без ответа — считается ошибкой).\n\n' : '') + 'Сдать сет?';
+  if (!confirm(msg)) return;
+  const correct = Q.reduce((c, q, i) => c + (isCorrect(q, st.ans[i]) ? 1 : 0), 0);
+  const att = { id: String(Date.now()), finishedAt: Date.now(), ans: st.ans.slice(), correct: correct, total: N, score: correct + '/' + N };
+  clearTimeout(calcT);
+  SatStore.addAttempt(HW_ID, att);   // also clears saved progress
+  SatStore.report(hwPayload(att));   // результат — учителю
+  st = fresh();
+  renderHistory();
+  showResult(att, true);
+});
+$('btn-reset').addEventListener('click', () => {
+  if (!confirm('Стереть все ответы и графики этой попытки и начать заново?')) return;
+  clearTimeout(calcT);
+  st = fresh(); SatStore.clearProgress(HW_ID);
+  calcQ = 0; loadQ(0);
+  renderAll(); window.scrollTo(0, 0);
+});
+$('btn-redo').addEventListener('click', () => { backToWork(); window.scrollTo(0, 0); });
+function renderHistory() {
+  const at = SatStore.getAttempts(HW_ID).slice().reverse();
+  $('history-card').hidden = !at.length;
+  if (!at.length) return;
+  $('history-body').innerHTML = '<table class="hist"><tr><th>Дата</th><th>Результат</th><th></th></tr>' +
+    at.map(a => '<tr><td>' + esc(fmtDate(a.finishedAt)) + '</td><td class="sc">' + a.correct + '/' + a.total + '</td>' +
+      '<td class="go"><button class="btn ghost small" data-open="' + esc(a.id) + '">Смотреть</button></td></tr>').join('') + '</table>';
+  $('history-body').querySelectorAll('[data-open]').forEach(b => b.addEventListener('click', () => {
+    const a = SatStore.getAttempts(HW_ID).find(x => x.id === b.dataset.open);
+    if (a) showResult(a);
+  }));
+}
+
+/* =====================================================================
+   LOGIN + RESTORE
+   ===================================================================== */
+SatStore.requireLogin().then(() => {
+  const p = SatStore.getProgress(HW_ID);
+  if (valid(p)) {
+    st = { v: 1, ans: p.ans, checked: p.checked.map(Boolean),
+      calc: Array.isArray(p.calc) && p.calc.length === N ? p.calc : Array(N).fill(null) };
+    const n = st.checked.filter(Boolean).length;
+    if (n) toast('Прогресс восстановлен: проверено ' + n + ' из ' + N);
+  } else if (p) SatStore.clearProgress(HW_ID);
+  calcQ = firstOpen();
+  renderAll();
+  renderHistory();
+  if (wide()) openCalc(calcQ, false);   // on a big screen the calculator is docked on the right from the start
+});
+</script>
+</body>
+</html>

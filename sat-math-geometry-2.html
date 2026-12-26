@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SAT Math · Geometry Set 2</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+  :root {
+    --navy: #0C2340; --accent: #7A3FE0; --accent2: #0B5FFF; --gold: #C9A227;
+    --bg: #F6F7F9; --card-bg: #ffffff; --ink: #1B2430; --muted: #5A6577; --line: #DCE1E9; --head: #0C2340;
+    --good: #0E9F6E; --bad: #C0392B; --sel-bg: rgba(122,63,224,0.10);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { --bg: #0B1220; --card-bg: #16203A; --ink: #E7ECF5; --muted: #9AA7C0; --line: #2A3654; --head: #ffffff; --sel-bg: rgba(122,63,224,0.25); }
+  }
+  :root[data-theme="dark"] { --bg: #0B1220; --card-bg: #16203A; --ink: #E7ECF5; --muted: #9AA7C0; --line: #2A3654; --head: #ffffff; --sel-bg: rgba(122,63,224,0.25); }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html, body { margin: 0; }
+  body { background: var(--bg); color: var(--ink); font-family: 'Helvetica Neue', Arial, sans-serif; min-height: 100vh; padding-top: env(safe-area-inset-top, 0px); }
+  h1, h2, h3 { font-family: Georgia, serif; font-weight: 400; color: var(--head); margin: 0; }
+  button { font-family: inherit; cursor: pointer; color: inherit; }
+  .center { width: 100%; max-width: 760px; margin: 0 auto; padding: 28px 16px 80px; }
+  .topline { display: flex; justify-content: space-between; align-items: center; gap: 10px 16px; flex-wrap: wrap; margin-bottom: 14px; }
+  .back-link { font-size: 13px; color: var(--accent2); text-decoration: none; }
+  .kicker { display: inline-block; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); border: 1px solid var(--line); border-radius: 20px; padding: 4px 12px; margin-bottom: 12px; }
+  .card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 16px; padding: 20px 22px; margin-bottom: 14px; }
+  .card h3 { font-size: 17px; margin-bottom: 10px; }
+  .card p, .card li { font-size: 14.5px; line-height: 1.6; }
+  .card ul { margin: 6px 0 0; padding-left: 20px; }
+  .muted { color: var(--muted); }
+  a.inl { color: var(--accent2); }
+  .btn { border: none; border-radius: 12px; padding: 12px 20px; font-size: 14.5px; font-weight: 700; background: var(--navy); color: #fff; transition: opacity .15s, transform .1s; }
+  .btn:active { transform: scale(0.97); }
+  .btn:disabled { opacity: .35; cursor: default; }
+  .btn.ghost { background: var(--card-bg); color: var(--head); border: 1px solid var(--line); }
+  .btn.small { padding: 8px 14px; font-size: 13px; }
+
+  /* sticky progress */
+  .sticky { position: sticky; top: 0; z-index: 5; background: var(--bg); padding: 10px 0 8px; margin: 0 0 6px; }
+  .prog-row { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); margin-bottom: 6px; gap: 10px; flex-wrap: wrap; }
+  .prog-row b { color: var(--head); }
+  .track { height: 6px; background: var(--line); border-radius: 6px; overflow: hidden; display: flex; }
+  .track i { display: block; height: 100%; }
+  .track .ok { background: var(--good); } .track .no { background: var(--bad); }
+  .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  .filters button { border: 1px solid var(--line); background: var(--card-bg); color: var(--head); border-radius: 20px; padding: 6px 13px; font-size: 12.5px; font-weight: 700; }
+  .filters button.on { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+  /* questions */
+  .q { background: var(--card-bg); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; margin-bottom: 14px; scroll-margin-top: 110px; }
+  .q.done-ok { border-left: 4px solid var(--good); }
+  .q.done-no { border-left: 4px solid var(--bad); }
+  .qhead { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
+  .qno { background: var(--navy); color: #fff; font-weight: 800; font-size: 14px; border-radius: 6px; padding: 4px 10px; }
+  .qtag { font-size: 11.5px; color: var(--muted); letter-spacing: .3px; }
+  .qkind { margin-left: auto; font-size: 11px; font-weight: 700; color: var(--accent); border: 1px solid var(--accent); border-radius: 20px; padding: 2px 9px; }
+  .qtext { font-size: 16px; line-height: 1.6; margin: 0 0 14px; }
+  .qtext p { margin: 0 0 10px; }
+  .opt { display: flex; width: 100%; align-items: center; gap: 12px; text-align: left; border: 1.5px solid var(--line); border-radius: 12px; background: var(--card-bg); color: var(--ink); padding: 11px 14px; font-size: 15.5px; line-height: 1.45; margin-bottom: 9px; min-height: 48px; }
+  .opt .l { flex: none; width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid var(--muted); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px; color: var(--muted); }
+  .opt.sel { border-color: var(--accent); background: var(--sel-bg); }
+  .opt.sel .l { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .opt.correct { border-color: var(--good); background: rgba(14,159,110,.12); }
+  .opt.correct .l { background: var(--good); border-color: var(--good); color: #fff; }
+  .opt.wrong { border-color: var(--bad); background: rgba(192,57,43,.12); }
+  .opt.wrong .l { background: var(--bad); border-color: var(--bad); color: #fff; }
+  .opt:disabled { cursor: default; }
+  .spr { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .spr input { width: 170px; font-size: 19px; padding: 9px 11px; border: 1.5px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--ink); font-family: inherit; }
+  .spr input:focus { outline: none; border-color: var(--accent); }
+  .spr input:disabled { opacity: .8; }
+  .spr .pv { font-size: 15px; color: var(--muted); }
+  .spr-hint { font-size: 12px; color: var(--muted); margin-top: 6px; }
+  .qfoot { display: flex; align-items: center; gap: 12px; margin-top: 12px; flex-wrap: wrap; }
+  .verdict { font-size: 14px; font-weight: 700; }
+  .verdict.ok { color: var(--good); } .verdict.no { color: var(--bad); }
+  .expl { margin-top: 12px; font-size: 14.5px; line-height: 1.65; border-left: 3px solid var(--gold); padding: 2px 0 2px 12px; }
+  .expl p { margin: 6px 0 0; }
+  table.mini { border-collapse: collapse; font-size: 14.5px; margin: 6px 0 14px; }
+  table.mini th, table.mini td { border: 1px solid var(--line); padding: 5px 12px; text-align: center; }
+  table.mini th { background: var(--bg); }
+  .hw-switch { display: inline-flex; gap: 6px; margin: 0 0 14px; flex-wrap: wrap; }
+  .hw-switch a { font-size: 13px; font-weight: 700; padding: 6px 14px; border-radius: 20px; border: 1px solid var(--line); color: var(--head); text-decoration: none; background: var(--card-bg); }
+  .hw-switch a.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+  svg.fig { display: block; width: 100%; max-width: 420px; height: auto; margin: 2px 0 12px; color: var(--ink); }
+  svg.fig text { fill: currentColor; font-family: Georgia, serif; font-style: italic; font-size: 16px; }
+  svg.fig text.sm { font-style: normal; font-size: 13.5px; }
+  .figcap { font-family: Georgia, serif; font-size: 13.5px; color: var(--muted); margin: -6px 0 12px !important; }
+  ol.roman { list-style: upper-roman; margin: 10px 0 0; padding-left: 28px; }
+  ol.roman li { margin-bottom: 4px; }
+
+  /* results */
+  .scorebox { text-align: center; padding: 6px 0 10px; }
+  .score-big { font-family: Georgia, serif; font-size: 64px; color: var(--head); line-height: 1; }
+  .score-sub { font-size: 14px; color: var(--muted); margin-top: 6px; }
+  .drow { margin: 10px 0; }
+  .drow .dl { display: flex; justify-content: space-between; font-size: 13.5px; margin-bottom: 5px; }
+  .bar { height: 8px; background: var(--line); border-radius: 8px; overflow: hidden; }
+  .bar > i { display: block; height: 100%; background: var(--accent); border-radius: 8px; }
+  .hist { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .hist th { text-align: left; font-size: 12px; color: var(--muted); font-weight: 600; padding: 4px 6px 8px; }
+  .hist td { padding: 9px 6px; border-top: 1px solid var(--line); vertical-align: middle; }
+  .hist td.sc { font-family: Georgia, serif; font-size: 20px; color: var(--head); }
+  .hist td.go { text-align: right; }
+  .actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 18px; }
+  .toast { position: fixed; top: 70px; left: 50%; transform: translateX(-50%); background: var(--navy); color: #fff; padding: 10px 18px; border-radius: 20px; font-size: 13.5px; z-index: 20; box-shadow: 0 8px 24px rgba(0,0,0,.25); }
+</style>
+<link rel="stylesheet" href="sat-theme.css">
+</head>
+<body>
+<div class="center">
+  <div class="topline"><a class="back-link" href="index.html">← На главную</a><span data-userbar></span></div>
+  <div class="hw-switch"><a href="sat-math-hw-3.html">HW 3 · Геометрия</a><a href="sat-math-geometry-1.html">Geometry Set 1</a><a href="sat-math-geometry-2.html" class="on">Geometry Set 2</a><a href="sat-math-geometry-3.html">Geometry Set 3</a><a href="sat-math-geometry-4.html">Geometry Set 4</a><a href="sat-math-geometry-5.html">Geometry Set 5</a></div><br>
+  <span class="kicker">SAT Math · Оригинальный сет · Геометрия</span>
+  <h1 style="font-size:30px; margin-bottom:6px;">Geometry Set 2 · Прямоугольные треугольники и тригонометрия</h1>
+  <p class="muted" style="margin:0 0 18px; font-size:14.5px;">16 задач в формате Digital SAT, раздел Geometry &amp; Trigonometry. В этом сете: теорема Пифагора, треугольники 30-60-90 и 45-45-90, синус, косинус и тангенс. Без таймера, решай в своём темпе.</p>
+
+  <div class="card" id="intro-card">
+    <h3>Как делать</h3>
+    <ul>
+      <li>Сначала реши задачу сам — на бумаге или в <a class="inl" href="https://www.desmos.com/calculator" target="_blank" rel="noopener">калькуляторе Desmos</a> (на SAT он разрешён на всех вопросах).</li>
+      <li>Выбери вариант или впиши ответ и нажми <b>«Проверить»</b>. Ответ фиксируется, и появляется подробный разбор — поменять его уже нельзя, так что не торопись.</li>
+      <li>В задачах с полем для ответа можно писать целое число, десятичную дробь (<b>2.5</b>) или обычную дробь (<b>5/2</b>).</li>
+      <li><b>Прогресс сохраняется</b> под твоим именем — можно закрыть страницу и продолжить позже.</li>
+      <li>Когда закончишь, нажми <b>«Сдать сет»</b> внизу — результат сохранится и появится на главной странице.</li>
+    </ul>
+  </div>
+
+  <div class="card" id="result-card" hidden>
+    <p class="muted" id="res-date" style="text-align:center; font-size:13px; margin:0 0 6px;"></p>
+    <div class="scorebox"><div class="score-big" id="res-score">—</div><div class="score-sub" id="res-sub"></div></div>
+    <div id="res-send" style="margin-top:14px;"></div>
+    <div id="res-domains"></div>
+    <div class="actions">
+      <button class="btn" id="btn-redo">Решить заново</button>
+      <a class="btn ghost" href="index.html" style="text-decoration:none;">На главную</a>
+    </div>
+  </div>
+
+  <div class="sticky">
+    <div class="prog-row"><span id="prog-left"></span><span id="prog-right"></span></div>
+    <div class="track"><i class="ok" id="tr-ok"></i><i class="no" id="tr-no"></i></div>
+    <div class="filters" id="filters">
+      <button data-f="all" class="on">Все</button>
+      <button data-f="open">Не проверены</button>
+      <button data-f="wrong">Ошибки</button>
+    </div>
+  </div>
+
+  <div id="qlist"></div>
+  <p class="muted" id="empty-note" hidden>Здесь ничего нет.</p>
+
+  <div class="actions" id="submit-row">
+    <button class="btn" id="btn-submit">Сдать сет</button>
+    <button class="btn ghost" id="btn-reset">Начать заново</button>
+  </div>
+
+  <div class="card" id="history-card" style="margin-top:26px;" hidden><h3>Твои попытки</h3><div id="history-body"></div></div>
+  <p class="muted" style="margin:22px 0 0; font-size:12.5px; line-height:1.5;">Оригинальные тренировочные задачи в формате SAT. Это <b>не</b> материалы College Board. SAT® — зарегистрированный товарный знак College Board. Эта организация не связана с сайтом и не одобряла эти задания.</p>
+</div>
+<div class="toast" id="toast" hidden></div>
+
+<script src="sat-store.js"></script>
+<script>
+const HW_ID = 'gset2';
+const DOM = { pyth: 'Pythagorean Theorem', spec: 'Special Right Triangles', trig: 'Trigonometry' };
+const ORDER = ['pyth', 'spec', 'trig'];
+const LETTERS = ['A', 'B', 'C', 'D'];
+
+/* =====================================================================
+   QUESTIONS · d: domain · t: mc | spr · q: stem (HTML + KaTeX)
+   o: options · a: correct index · acc: accepted SPR answers · e: explanation
+   ===================================================================== */
+const Q = [
+ /* ---------- Pythagorean Theorem ---------- */
+ { d:'pyth', t:'spr', acc:['21'],
+   q:String.raw`<svg class="fig" viewBox="0 0 278 268" style="max-width:311px" role="img" aria-label="Geometric figure"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><polygon points="244,234 34,34 34,234"/><polyline points="44,234 44,224 34,224" stroke-width="1.1"/></g><text x="21.2" y="251.8" text-anchor="middle" style="font-size:15px;font-style:italic">C</text><text x="260" y="245.4" text-anchor="middle" style="font-size:15px;font-style:italic">A</text><text x="27.6" y="23" text-anchor="middle" style="font-size:15px;font-style:italic">B</text><text x="14.6" y="139" text-anchor="middle" style="font-size:15px;font-style:normal">20</text><text x="151" y="126.4" text-anchor="middle" style="font-size:15px;font-style:normal">29</text></svg>In right triangle \(ABC\), angle \(C\) is the right angle, \(BC=20\), and \(AB=29\). What is the length of \(\overline{AC}\)?`,
+   e:String.raw`Гипотенуза — сторона напротив прямого угла, \(AB=29\). Катет: \(AC=\sqrt{29^2-20^2}=\sqrt{841-400}=\sqrt{441}=21\).<p>Ловушка 35.2: сложить квадраты, как будто 29 — катет. Катет всегда короче гипотенузы.</p>` },
+
+ { d:'pyth', t:'mc', a:0,
+   q:'A rectangular park is 24 meters wide and 10 meters long. Instead of walking along two sides of the park from one corner to the opposite corner, Dana walks straight across the diagonal. How many meters shorter is the diagonal path?',
+   o:['8', '10', '26', '34'],
+   e:String.raw`По двум сторонам: \(24+10=34\) м. По диагонали: \(\sqrt{24^2+10^2}=\sqrt{676}=26\) м. Разница \(34-26=8\) м.<p>Ловушка 26: это длина диагонали. Вопрос «насколько короче» — про разность.</p>` },
+
+ { d:'pyth', t:'spr', acc:['60'],
+   q:'<svg class="fig" viewBox="0 0 226 258" style="max-width:253px" role="img" aria-label="Geometric figure"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><polygon points="34,224 192.3,224 113.2,34"/></g><text x="21.5" y="239" text-anchor="middle" style="font-size:15px;font-style:italic">A</text><text x="204.8" y="239" text-anchor="middle" style="font-size:15px;font-style:italic">B</text><text x="113.2" y="23" text-anchor="middle" style="font-size:15px;font-style:italic">C</text><text x="56.1" y="126.7" text-anchor="middle" style="font-size:15px;font-style:normal">13</text><text x="170.2" y="126.7" text-anchor="middle" style="font-size:15px;font-style:normal">13</text><text x="113.2" y="242" text-anchor="middle" style="font-size:15px;font-style:normal">10</text></svg>The figure shows an isosceles triangle with side lengths 13, 13, and 10. What is the area of the triangle?',
+   e:String.raw`Высота к основанию равнобедренного треугольника делит его пополам: получаются два прямоугольных треугольника с катетом 5 и гипотенузой 13.<p>Высота: \(\sqrt{13^2-5^2}=12\). Площадь: \(\frac12\cdot10\cdot12=60\).</p><p>Ловушка 65: \(\frac12\cdot10\cdot13\), принять боковую сторону за высоту.</p>` },
+
+ { d:'pyth', t:'mc', a:2,
+   q:'The legs of a right triangle have lengths 4 and 6. What is the length of the hypotenuse?',
+   o:[String.raw`\(\sqrt{10}\)`, String.raw`\(2\sqrt5\)`, String.raw`\(2\sqrt{13}\)`, String.raw`\(10\)`],
+   e:String.raw`\(c=\sqrt{4^2+6^2}=\sqrt{52}=\sqrt{4\cdot13}=2\sqrt{13}\approx7.2\).<p>Ловушки: 10 — просто сложить катеты; \(2\sqrt5=\sqrt{20}\) — вычесть квадраты; \(\sqrt{10}\) — забыть возвести в квадрат.</p><p>Если варианты с корнями, а у тебя десятичная дробь, посчитай каждый вариант в калькуляторе.</p>` },
+
+ /* ---------- Special Right Triangles ---------- */
+ { d:'spec', t:'mc', a:2,
+   q:String.raw`The hypotenuse of a \(30^\circ\)-\(60^\circ\)-\(90^\circ\) triangle has length 18. What is the length of the longer leg?`,
+   o:[String.raw`\(9\)`, String.raw`\(9\sqrt2\)`, String.raw`\(9\sqrt3\)`, String.raw`\(18\sqrt3\)`],
+   e:String.raw`Стороны такого треугольника относятся как \(x : x\sqrt3 : 2x\). Гипотенуза \(2x=18\Rightarrow x=9\). Длинный катет (напротив \(60^\circ\)) равен \(9\sqrt3\approx15.6\).<p>Ловушка 9: это короткий катет. \(18\sqrt3\) больше гипотенузы, такого катета быть не может.</p>` },
+
+ { d:'spec', t:'spr', acc:['81'],
+   q:String.raw`The length of a diagonal of a square is \(9\sqrt2\) inches. What is the area, in square inches, of the square?`,
+   e:String.raw`Диагональ делит квадрат на два треугольника \(45^\circ\)-\(45^\circ\)-\(90^\circ\), поэтому она равна стороне, умноженной на \(\sqrt2\). Сторона 9, площадь \(9^2=81\).<p>Ловушка 162: возвести в квадрат саму диагональ. Площадь квадрата — это <b>половина</b> квадрата диагонали.</p>` },
+
+ { d:'spec', t:'mc', a:2,
+   q:'<svg class="fig" viewBox="0 0 264 238" style="max-width:296px" role="img" aria-label="Geometric figure"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><polygon points="34,204 230.3,204 132.1,34"/></g><text x="20.1" y="217" text-anchor="middle" style="font-size:15px;font-style:italic">A</text><text x="244.2" y="217" text-anchor="middle" style="font-size:15px;font-style:italic">B</text><text x="132.1" y="23" text-anchor="middle" style="font-size:15px;font-style:italic">C</text><text x="67" y="114.7" text-anchor="middle" style="font-size:15px;font-style:normal">12</text><text x="197.3" y="114.7" text-anchor="middle" style="font-size:15px;font-style:normal">12</text><text x="132.2" y="222" text-anchor="middle" style="font-size:15px;font-style:normal">12</text></svg>The figure shows an equilateral triangle with side length 12. What is the area of the triangle?',
+   o:[String.raw`\(18\sqrt3\)`, String.raw`\(36\)`, String.raw`\(36\sqrt3\)`, String.raw`\(72\sqrt3\)`],
+   e:String.raw`Высота делит равносторонний треугольник на два \(30^\circ\)-\(60^\circ\)-\(90^\circ\). Короткий катет 6, высота \(6\sqrt3\).<p>Площадь: \(\frac12\cdot12\cdot6\sqrt3=36\sqrt3\approx62.4\).</p><p>Ловушка \(72\sqrt3\): забыть \(\frac12\). Ловушка \(18\sqrt3\): площадь только половины треугольника.</p>` },
+
+ { d:'spec', t:'spr', acc:['25'],
+   q:'The hypotenuse of an isosceles right triangle has length 10. What is the area of the triangle?',
+   e:String.raw`Катеты равны: \(a=\frac{10}{\sqrt2}=5\sqrt2\). Площадь: \(\frac12\cdot5\sqrt2\cdot5\sqrt2=\frac12\cdot50=25\).<p>Другой способ: высота к гипотенузе равна её половине, 5. Площадь \(\frac12\cdot10\cdot5=25\).</p><p>Ловушка 50: принять 10 за катет или забыть \(\frac12\).</p>` },
+
+ /* ---------- Trigonometry ---------- */
+ { d:'trig', t:'mc', a:3,
+   q:String.raw`<svg class="fig" viewBox="0 0 368 228" style="max-width:412px" role="img" aria-label="Geometric figure"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><polygon points="334,194 34,34 34,194"/><polyline points="44,194 44,184 34,184" stroke-width="1.1"/></g><text x="21.2" y="211.8" text-anchor="middle" style="font-size:15px;font-style:italic">C</text><text x="350" y="205.4" text-anchor="middle" style="font-size:15px;font-style:italic">A</text><text x="27.6" y="23" text-anchor="middle" style="font-size:15px;font-style:italic">B</text><text x="17.8" y="119" text-anchor="middle" style="font-size:15px;font-style:normal">8</text><text x="184" y="212" text-anchor="middle" style="font-size:15px;font-style:normal">15</text><text x="191.5" y="104.9" text-anchor="middle" style="font-size:15px;font-style:normal">17</text></svg>In right triangle \(ABC\), angle \(C\) is the right angle. What is the value of \(\tan B\)?`,
+   o:[String.raw`\(\frac{8}{17}\)`, String.raw`\(\frac{8}{15}\)`, String.raw`\(\frac{15}{17}\)`, String.raw`\(\frac{15}{8}\)`],
+   e:String.raw`Тангенс — противолежащий катет, делённый на прилежащий. Для угла \(B\) напротив лежит \(AC=15\), рядом — \(BC=8\). \(\tan B=\frac{15}{8}\).<p>Ловушка \(\frac{8}{15}\): это \(\tan A\). Стороны всегда выбирают относительно того угла, о котором спрашивают.</p>` },
+
+ { d:'trig', t:'spr', acc:['25'],
+   q:String.raw`\[\sin(x^\circ)=\cos((3x-10)^\circ)\] In the given equation, the angle measures \(x^\circ\) and \((3x-10)^\circ\) are both between \(0^\circ\) and \(90^\circ\). What is the value of \(x\)?`,
+   e:String.raw`Синус угла равен косинусу дополнительного: \(\sin\alpha=\cos(90^\circ-\alpha)\). Для острых углов это значит, что углы в сумме дают \(90^\circ\).<p>\(x+(3x-10)=90\Rightarrow4x=100\Rightarrow x=25\). Проверка: \(\sin25^\circ=\cos65^\circ\) ✓.</p><p>Ловушка 5: приравнять углы, \(x=3x-10\).</p>` },
+
+ { d:'trig', t:'mc', a:3,
+   q:String.raw`In triangle \(ABC\), angle \(C\) is a right angle, \(AB=39\), and \(\cos A=\frac{5}{13}\). What is the length of \(\overline{BC}\)?`,
+   o:['12', '15', '24', '36'],
+   e:String.raw`\(\cos A=\frac{AC}{AB}=\frac{5}{13}\). Гипотенуза \(39=13\cdot3\), значит \(AC=5\cdot3=15\).<p>\(BC=\sqrt{39^2-15^2}=36\). Быстрее через тройку 5–12–13, умноженную на 3: 15–36–39.</p><p>Ловушка 15: это \(AC\), прилежащий катет. Ловушка 12: забыть умножить на 3.</p>` },
+
+ { d:'trig', t:'spr', acc:['15'],
+   q:String.raw`Triangle \(ABC\) is similar to triangle \(DEF\), where \(A\) corresponds to \(D\) and angles \(C\) and \(F\) are right angles. If \(\tan A=\frac34\) and \(DF=20\), what is the length of \(\overline{EF}\)?`,
+   e:String.raw`Соответственные углы подобных треугольников равны, поэтому \(\tan D=\tan A=\frac34\).<p>В \(\triangle DEF\) прямой угол \(F\): \(\tan D=\frac{EF}{DF}=\frac{EF}{20}=\frac34\Rightarrow EF=15\).</p><p>Ловушка 26.7: перевернуть отношение. Ловушка 25: это гипотенуза \(DE\).</p>` },
+
+ { d:'trig', t:'mc', a:1,
+   q:String.raw`In a right triangle, one of the acute angles has measure \(\theta^\circ\), and \(\cos\theta^\circ=0.6\). What is the value of \(\sin(90^\circ-\theta^\circ)\)?`,
+   o:['0.4', '0.6', '0.75', '0.8'],
+   e:String.raw`\(90^\circ-\theta^\circ\) — это второй острый угол. Его противолежащий катет — прилежащий для \(\theta\), поэтому \(\sin(90^\circ-\theta^\circ)=\cos\theta^\circ=0.6\).<p>Ловушка 0.8: это \(\sin\theta^\circ\), синус <b>самого</b> угла. Ловушка 0.4: \(1-0.6\), такого правила нет.</p>` },
+
+ { d:'trig', t:'spr', acc:['10'],
+   q:String.raw`<svg class="fig" viewBox="0 0 388 197" style="max-width:435px" role="img" aria-label="Geometric figure"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><polygon points="34,162.9 257.3,34 354,162.9"/><line x1="257.3" y1="34" x2="257.3" y2="162.9"/><polyline points="257.3,152.9 267.3,152.9 267.3,162.9" stroke-width="1.1"/><path d="M68 162.9 A34 34 0 0 0 63.4 145.9" stroke-width="1.1"/></g><text x="82.3" y="155" text-anchor="middle" style="font-size:15px;font-style:normal">30°</text><text x="18" y="172.7" text-anchor="middle" style="font-size:15px;font-style:italic">A</text><text x="257.3" y="23" text-anchor="middle" style="font-size:15px;font-style:italic">B</text><text x="370" y="172.7" text-anchor="middle" style="font-size:15px;font-style:italic">C</text><text x="257.3" y="183.9" text-anchor="middle" style="font-size:15px;font-style:italic">D</text><text x="137.6" y="89.4" text-anchor="middle" style="font-size:15px;font-style:normal">16</text><text x="305.6" y="180.9" text-anchor="middle" style="font-size:15px;font-style:normal">6</text></svg>In triangle \(ABC\), \(\overline{BD}\) is perpendicular to \(\overline{AC}\), \(AB=16\), \(DC=6\), and the measure of angle \(A\) is \(30^\circ\). What is the length of \(\overline{BC}\)?`,
+   e:String.raw`В \(\triangle ABD\): \(BD=16\sin30^\circ=8\), это катет напротив \(30^\circ\), половина гипотенузы.<p>В \(\triangle BDC\): \(BC=\sqrt{BD^2+DC^2}=\sqrt{64+36}=10\).</p><p>Высота \(BD\) общая для двух треугольников, поэтому сначала ищем её.</p>` },
+
+ { d:'trig', t:'mc', a:1,
+   q:String.raw`From a point on level ground 60 meters from the base of a tower, the angle of elevation to the top of the tower is \(28^\circ\). To the nearest tenth of a meter, what is the height of the tower?`,
+   o:['28.2', '31.9', '53.0', '112.8'],
+   e:String.raw`Высота — противолежащий катет, расстояние 60 м — прилежащий. \(\tan28^\circ=\frac{h}{60}\Rightarrow h=60\tan28^\circ\approx31.9\).<p>Ловушка 28.2: взять синус (60 — не гипотенуза). Ловушка 112.8: разделить на тангенс. Проверь, что калькулятор в режиме Degrees.</p>` },
+
+ { d:'trig', t:'mc', a:0,
+   q:'In a right triangle, the length of one leg is 3 times the length of the other leg. What is the cosine of the larger acute angle of the triangle?',
+   o:[String.raw`\(\frac{\sqrt{10}}{10}\)`, String.raw`\(\frac13\)`, String.raw`\(\frac{3\sqrt{10}}{10}\)`, String.raw`\(3\)`],
+   e:String.raw`Пусть катеты \(a\) и \(3a\). Гипотенуза \(\sqrt{a^2+9a^2}=a\sqrt{10}\).<p>Больший угол лежит напротив большего катета \(3a\), прилежащий к нему катет — \(a\). \(\cos=\frac{a}{a\sqrt{10}}=\frac{1}{\sqrt{10}}=\frac{\sqrt{10}}{10}\approx0.316\).</p><p>Ловушка \(\frac{3\sqrt{10}}{10}\): это косинус <b>меньшего</b> угла. Чем больше острый угол, тем меньше его косинус.</p>` }
+];
+const N = Q.length;
+console.assert(N === 16, 'Geometry Set 2 must have 16 problems');
+
+/* =====================================================================
+   STATE
+   ===================================================================== */
+const $ = id => document.getElementById(id);
+let st = fresh();
+let viewing = null;     // finished attempt shown read-only
+let filter = 'all';
+function fresh() { return { v: 1, ans: Array(N).fill(null), checked: Array(N).fill(false) }; }
+function valid(p) {
+  return p && p.v === 1 && Array.isArray(p.ans) && p.ans.length === N && Array.isArray(p.checked) && p.checked.length === N;
+}
+function save() {
+  if (viewing) return;
+  const any = st.ans.some(answered) || st.checked.some(Boolean);
+  SatStore.setProgress(HW_ID, any ? Object.assign({ savedAt: Date.now() }, st) : null);
+}
+
+/* =====================================================================
+   HELPERS
+   ===================================================================== */
+function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+function math(el) {
+  if (window.renderMathInElement) renderMathInElement(el, { delimiters: [{ left: '\\[', right: '\\]', display: true }, { left: '\\(', right: '\\)', display: false }], throwOnError: false });
+  else setTimeout(() => math(el), 250);
+}
+function answered(v) { return v !== null && v !== undefined && v !== ''; }
+function parseNum(s) {
+  s = String(s || '').trim();
+  if (/^-?(\d+\.?\d*|\.\d+)$/.test(s)) return parseFloat(s);
+  const m = s.match(/^(-?)(\d+\.?\d*|\.\d+)\/(\d+\.?\d*|\.\d+)$/);
+  if (m && parseFloat(m[3]) !== 0) return (m[1] ? -1 : 1) * parseFloat(m[2]) / parseFloat(m[3]);
+  return NaN;
+}
+function isCorrect(q, v) {
+  if (!answered(v)) return false;
+  if (q.t === 'mc') return v === q.a;
+  const n = parseNum(v); if (isNaN(n)) return false;
+  return q.acc.some(a => Math.abs(parseNum(a) - n) < 1e-9);
+}
+function toast(msg) { const t = $('toast'); t.textContent = msg; t.hidden = false; clearTimeout(toast._t); toast._t = setTimeout(() => { t.hidden = true; }, 3500); }
+function fmtDate(ts) { try { return new Date(ts).toLocaleString('ru-RU', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }); } catch (e) { return new Date(ts).toISOString().slice(0, 16).replace('T', ' '); } }
+function curAns(i) { return viewing ? viewing.ans[i] : st.ans[i]; }
+function isLocked(i) { return viewing ? true : st.checked[i]; }
+
+/* =====================================================================
+   RENDER
+   ===================================================================== */
+function cardHTML(i) {
+  const q = Q[i], a = curAns(i), locked = isLocked(i), ok = isCorrect(q, a);
+  let body = '';
+  if (q.t === 'mc') {
+    body = q.o.map((t, k) => {
+      let cls = 'opt';
+      if (locked) { if (k === q.a) cls += ' correct'; else if (k === a) cls += ' wrong'; }
+      else if (k === a) cls += ' sel';
+      return '<button class="' + cls + '" data-k="' + k + '"' + (locked ? ' disabled' : '') + '><span class="l">' + LETTERS[k] + '</span><span>' + t + '</span></button>';
+    }).join('');
+  } else {
+    body = '<div class="spr"><input inputmode="decimal" autocomplete="off" spellcheck="false" aria-label="Ответ" value="' + esc(a || '') + '"' + (locked ? ' disabled' : '') + '><span class="pv"></span></div>' +
+      (locked ? '' : '<div class="spr-hint">Целое число, десятичная дробь (2.5) или дробь (5/2)</div>');
+  }
+  let foot = '';
+  if (locked) {
+    const skip = !answered(a);
+    const right = q.t === 'mc' ? LETTERS[q.a] : q.acc[0];
+    foot = '<div class="qfoot"><span class="verdict ' + (ok ? 'ok' : 'no') + '">' +
+      (ok ? '✓ Верно' : (skip ? '– Нет ответа' : '✕ Неверно') + ' · правильный ответ: ' + esc(right)) + '</span></div>' +
+      '<div class="expl"><b>Разбор.</b> ' + q.e + '</div>';
+  } else {
+    foot = '<div class="qfoot"><button class="btn small" data-check' + (answered(a) ? '' : ' disabled') + '>Проверить</button></div>';
+  }
+  return '<div class="qhead"><span class="qno">' + (i + 1) + '</span><span class="qtag">' + DOM[q.d] + '</span>' +
+    '<span class="qkind">' + (q.t === 'mc' ? 'выбор ответа' : 'свой ответ') + '</span></div>' +
+    '<div class="qtext">' + q.q + '</div>' + body + foot;
+}
+function renderCard(i) {
+  const el = $('q' + i);
+  const locked = isLocked(i), ok = isCorrect(Q[i], curAns(i));
+  el.className = 'q' + (locked ? (ok ? ' done-ok' : ' done-no') : '');
+  el.innerHTML = cardHTML(i);
+  wireCard(i);
+  math(el);
+  applyFilter();
+}
+function wireCard(i) {
+  const el = $('q' + i), q = Q[i];
+  if (isLocked(i)) return;
+  if (q.t === 'mc') {
+    el.querySelectorAll('.opt').forEach(b => b.addEventListener('click', () => {
+      const k = +b.dataset.k;
+      st.ans[i] = st.ans[i] === k ? null : k;
+      save(); renderCard(i);
+    }));
+  } else {
+    const inp = el.querySelector('input'), pv = el.querySelector('.pv'), chk = el.querySelector('[data-check]');
+    const upd = () => {
+      const f = inp.value.match(/^(-?)([\d.]+)\/([\d.]+)$/);
+      pv.innerHTML = f ? '= \\(' + f[1] + '\\frac{' + f[2] + '}{' + f[3] + '}\\)' : '';
+      math(pv);
+    };
+    inp.addEventListener('input', () => {
+      let v = inp.value.replace(/[^0-9./-]/g, '').replace(/(?!^)-/g, '').replace(/\/(?=.*\/)/g, '');
+      v = v.slice(0, v.startsWith('-') ? 6 : 5);
+      inp.value = v; st.ans[i] = v || null; save(); upd();
+      chk.disabled = !v || isNaN(parseNum(v));
+    });
+    inp.addEventListener('keydown', e => { if (e.key === 'Enter' && !chk.disabled) chk.click(); });
+    upd();
+    if (answered(st.ans[i]) && isNaN(parseNum(st.ans[i]))) chk.disabled = true;
+  }
+  const chk = el.querySelector('[data-check]');
+  if (chk) chk.addEventListener('click', () => {
+    if (!answered(st.ans[i])) return;
+    st.checked[i] = true; save(); renderCard(i); updProgress();
+  });
+}
+function renderAll() {
+  const list = $('qlist'); list.innerHTML = '';
+  for (let i = 0; i < N; i++) {
+    const d = document.createElement('div'); d.id = 'q' + i; list.appendChild(d);
+    renderCard(i);
+  }
+  $('submit-row').hidden = !!viewing;
+  $('intro-card').hidden = !!viewing;
+  updProgress();
+}
+function updProgress() {
+  const checked = i => viewing ? true : st.checked[i];
+  let done = 0, ok = 0;
+  for (let i = 0; i < N; i++) if (checked(i)) { done++; if (isCorrect(Q[i], curAns(i))) ok++; }
+  $('prog-left').innerHTML = viewing ? 'Просмотр сданной попытки' : 'Проверено: <b>' + done + ' / ' + N + '</b>';
+  $('prog-right').innerHTML = 'Верно: <b>' + ok + '</b>' + (done - ok ? ' · ошибок: <b>' + (done - ok) + '</b>' : '');
+  $('tr-ok').style.width = (ok / N * 100) + '%';
+  $('tr-no').style.width = ((done - ok) / N * 100) + '%';
+}
+function applyFilter() {
+  let shown = 0;
+  for (let i = 0; i < N; i++) {
+    const el = $('q' + i); if (!el) continue;
+    const locked = isLocked(i), ok = isCorrect(Q[i], curAns(i));
+    const vis = filter === 'all' || (filter === 'open' && !locked) || (filter === 'wrong' && locked && !ok);
+    el.hidden = !vis; if (vis) shown++;
+  }
+  $('empty-note').hidden = shown > 0;
+}
+$('filters').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  filter = b.dataset.f;
+  [...$('filters').children].forEach(x => x.classList.toggle('on', x === b));
+  applyFilter();
+});
+
+/* ---------- отчёт учителю (Google Sheets) ---------- */
+function hwPayload(a) {
+  const items = Q.map((q, i) => {
+    const v = a.ans[i];
+    return { n: i + 1, d: DOM[q.d], s: q.t === 'mc' ? 'Multiple choice' : 'Student-produced response',
+      y: !answered(v) ? '' : (q.t === 'mc' ? LETTERS[v] : String(v)), k: q.t === 'mc' ? LETTERS[q.a] : q.acc[0],
+      ok: isCorrect(q, v) ? 1 : 0, x: SatStore.plain(q.q.replace(/<svg[\s\S]*?<\/svg>/g, ' '), 240) };
+  });
+  return {
+    id: SatStore.attemptId(HW_ID, a.id), kind: 'math', test: 'Math Geometry Set 2', testId: HW_ID, type: 'HW',
+    score: a.correct + '/' + a.total, correct: a.correct, total: a.total, minutes: null,
+    summary: SatStore.summarize(items), finishedAt: new Date(a.finishedAt).toISOString(),
+    details: { v: 1, items: items, domains: SatStore.domains(items) }
+  };
+}
+
+/* =====================================================================
+   SUBMIT / RESULTS / HISTORY
+   ===================================================================== */
+function showResult(a) {
+  viewing = a;
+  const pct = Math.round(a.correct / a.total * 100);
+  $('res-date').textContent = 'Сдано ' + fmtDate(a.finishedAt);
+  $('res-score').textContent = a.correct + '/' + a.total;
+  $('res-sub').textContent = pct + '% · ' + (pct >= 85 ? 'Отличная работа!' : pct >= 60 ? 'Хорошо — разбери ошибки ниже.' : 'Стоит разобрать ошибки и решить ещё раз.');
+  const s = {}; ORDER.forEach(d => s[d] = { c: 0, n: 0 });
+  Q.forEach((q, i) => { s[q.d].n++; if (isCorrect(q, a.ans[i])) s[q.d].c++; });
+  $('res-domains').innerHTML = ORDER.map(d => '<div class="drow"><div class="dl"><span>' + DOM[d] + '</span><b>' + s[d].c + ' / ' + s[d].n + '</b></div><div class="bar"><i style="width:' + Math.round(s[d].c / s[d].n * 100) + '%"></i></div></div>').join('');
+  $('result-card').hidden = false;
+  SatStore.sendBox($('res-send'), () => hwPayload(a));
+  $('btn-redo').textContent = (st.ans.some(answered) || st.checked.some(Boolean)) ? 'Вернуться к текущей попытке' : 'Решить заново';
+  filter = a.correct < a.total ? 'wrong' : 'all';
+  [...$('filters').children].forEach(x => x.classList.toggle('on', x.dataset.f === filter));
+  renderAll();
+  window.scrollTo(0, 0);
+}
+function backToWork() {
+  viewing = null; $('result-card').hidden = true;
+  filter = 'all'; [...$('filters').children].forEach(x => x.classList.toggle('on', x.dataset.f === 'all'));
+  renderAll(); renderHistory();
+}
+$('btn-submit').addEventListener('click', () => {
+  const open = st.checked.filter(c => !c).length;
+  const msg = (open ? 'Не проверено задач: ' + open + '. Они будут проверены сейчас (без ответа — считается ошибкой).\n\n' : '') + 'Сдать сет?';
+  if (!confirm(msg)) return;
+  const correct = Q.reduce((c, q, i) => c + (isCorrect(q, st.ans[i]) ? 1 : 0), 0);
+  const att = { id: String(Date.now()), finishedAt: Date.now(), ans: st.ans.slice(), correct: correct, total: N, score: correct + '/' + N };
+  SatStore.addAttempt(HW_ID, att);   // also clears saved progress
+  SatStore.report(hwPayload(att));   // результат — учителю
+  st = fresh();
+  renderHistory();
+  showResult(att);
+});
+$('btn-reset').addEventListener('click', () => {
+  if (!confirm('Стереть все ответы этой попытки и начать заново?')) return;
+  st = fresh(); SatStore.clearProgress(HW_ID); renderAll(); window.scrollTo(0, 0);
+});
+$('btn-redo').addEventListener('click', () => { backToWork(); window.scrollTo(0, 0); });
+function renderHistory() {
+  const at = SatStore.getAttempts(HW_ID).slice().reverse();
+  $('history-card').hidden = !at.length;
+  if (!at.length) return;
+  $('history-body').innerHTML = '<table class="hist"><tr><th>Дата</th><th>Результат</th><th></th></tr>' +
+    at.map(a => '<tr><td>' + esc(fmtDate(a.finishedAt)) + '</td><td class="sc">' + a.correct + '/' + a.total + '</td>' +
+      '<td class="go"><button class="btn ghost small" data-open="' + esc(a.id) + '">Смотреть</button></td></tr>').join('') + '</table>';
+  $('history-body').querySelectorAll('[data-open]').forEach(b => b.addEventListener('click', () => {
+    const a = SatStore.getAttempts(HW_ID).find(x => x.id === b.dataset.open);
+    if (a) showResult(a);
+  }));
+}
+
+/* =====================================================================
+   LOGIN + RESTORE
+   ===================================================================== */
+SatStore.requireLogin().then(() => {
+  const p = SatStore.getProgress(HW_ID);
+  if (valid(p)) {
+    st = { v: 1, ans: p.ans, checked: p.checked.map(Boolean) };
+    const n = st.checked.filter(Boolean).length;
+    if (n) toast('Прогресс восстановлен: проверено ' + n + ' из ' + N);
+  } else if (p) SatStore.clearProgress(HW_ID);
+  renderAll();
+  renderHistory();
+});
+</script>
+</body>
+</html>
